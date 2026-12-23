@@ -1,0 +1,250 @@
+/* ВНС+ — зрозумілий інтерфейс для vns.lpnu.ua.
+   Розширення лише читає сторінки ВНС і стандартні запити Moodle, які робить сама ВНС.
+   Нічого не надсилає стороннім сервісам і нічого не змінює на сервері. */
+(() => {
+  if (window.__vns2) return; window.__vns2 = true;
+  const root = document.documentElement;
+  const hasChrome = typeof chrome !== 'undefined' && !!chrome.storage?.sync;
+  const DEF = { on: true, theme: 'auto', size: 0, dash: true, search: true };
+  let P = { ...DEF };
+
+  const apply = () => {
+    root.classList.toggle('vns2-off', !P.on);
+    const dark = P.theme === 'dark' || (P.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    root.dataset.vnsTheme = dark ? 'dark' : 'light';
+    root.dataset.vnsSize = String(P.size || 0);
+  };
+  const load = () => new Promise(res => hasChrome ? chrome.storage.sync.get(DEF, v => res({ ...DEF, ...v })) : res({ ...DEF, ...(window.__vns2prefs || {}) }));
+  const whenReady = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
+  load().then(p => { P = p; apply(); whenReady(start); });
+  if (hasChrome) chrome.storage.onChanged.addListener(() => load().then(p => { const was = P; P = p; apply(); if (P.on && (!was.on || P.dash !== was.dash || P.search !== was.search)) location.reload(); }));
+  matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', apply);
+
+  /* ---------- утиліти ---------- */
+  const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+  const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const COLORS = ['#2346C7', '#0F6B63', '#5B3DC4', '#1F4E8C', '#8A3B5B', '#2F6B3A', '#7A4A12', '#164E73', '#4B3F8C', '#0B5E85'];
+  const colorFor = id => COLORS[Math.abs(Number(id) || 0) % COLORS.length];
+  const MON = ['січ', 'лют', 'бер', 'кві', 'тра', 'чер', 'лип', 'сер', 'вер', 'жов', 'лис', 'гру'];
+  const MONF = ['січня', 'лютого', 'березня', 'квітня', 'травня', 'червня', 'липня', 'серпня', 'вересня', 'жовтня', 'листопада', 'грудня'];
+  const DOW = ['неділя', 'понеділок', 'вівторок', 'середа', 'четвер', 'пʼятниця', 'субота'];
+  const pad = n => String(n).padStart(2, '0');
+  const fmtDT = d => `${d.getDate()} ${MONF[d.getMonth()]}, ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  function rel(d) {
+    const ms = d - Date.now(), a = Math.abs(ms), m = Math.round(a / 6e4), h = Math.round(a / 36e5), dd = Math.round(a / 864e5);
+    const t = m < 60 ? `${m} хв` : h < 36 ? `${h} год` : `${dd} дн.`;
+    return ms >= 0 ? `через ${t}` : `${t} тому`;
+  }
+  const norm = s => String(s || '').toLowerCase().replace(/[ʼ’'`]/g, "'").replace(/\s+/g, ' ').trim();
+  const loggedIn = () => !!$('#usernavigation .usermenu .userbutton, #usernavigation .usertext, .usermenu .avatars');
+  const sesskey = () => ($('input[name=sesskey]') || {}).value || ($('a[href*="sesskey="]')?.href.match(/sesskey=([^&]+)/) || [])[1];
+  const userKey = () => ($('#usernavigation .usertext')?.textContent || 'u').trim();
+
+  async function ajax(methodname, args) {
+    const sk = sesskey(); if (!sk) throw new Error('no sesskey');
+    const r = await fetch(`/lib/ajax/service.php?sesskey=${encodeURIComponent(sk)}&info=${methodname}`, { method: 'POST', credentials: 'same-origin', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify([{ index: 0, methodname, args }]) });
+    const j = await r.json();
+    if (!Array.isArray(j) || j[0].error) throw new Error(j?.[0]?.exception?.message || 'ajax');
+    return j[0].data;
+  }
+  const cache = {
+    get(k, maxAgeMs) { try { const v = JSON.parse(localStorage.getItem('vns2:' + k)); if (v && Date.now() - v.t < maxAgeMs && v.u === userKey()) return v.d; } catch (e) {} return null; },
+    set(k, d) { try { localStorage.setItem('vns2:' + k, JSON.stringify({ t: Date.now(), u: userKey(), d })); } catch (e) {} },
+  };
+  let coursesP = null;
+  const getCourses = () => coursesP || (coursesP = (async () => {
+    const c = cache.get('courses', 30 * 60e3); if (c) return c;
+    const d = await ajax('core_course_get_enrolled_courses_by_timeline_classification', { offset: 0, limit: 0, classification: 'all', sort: 'fullname' });
+    const now = Date.now() / 1000;
+    const list = (d.courses || []).map(c => ({ id: c.id, name: c.fullnamedisplay || c.fullname, short: c.shortname, cat: c.coursecategory, url: c.viewurl, progress: c.hasprogress ? Math.round(c.progress) : null,
+      past: !!(c.enddate && c.enddate < now), hidden: !!c.hiddenbycourse, last: c.timeaccess || 0 }));
+    cache.set('courses', list); return list;
+  })().catch(e => { coursesP = null; throw e; }));
+
+  function start() {
+    if (!document.body) return;
+    nav();
+    coursePage();
+    if (!P.on || !loggedIn()) return;
+    if (P.search) palette();
+    if (P.dash) dash();
+    deadlinesBadge();
+  }
+
+  /* ---------- верхня навігація ---------- */
+  function nav() {
+    const bar = $('nav.navbar.fixed-top .container-fluid'), brand = bar?.querySelector('.navbar-brand');
+    if (!bar || !brand || bar.querySelector('.vns2-nav') || !loggedIn()) return;
+    const links = [['/my/', 'Головна', /^\/my\/(index\.php)?$/], ['/my/courses.php', 'Мої курси', /^\/my\/courses\.php|^\/course\/view\.php|^\/mod\//],
+      ['/calendar/view.php?view=upcoming', 'Календар', /^\/calendar\//], ['/grade/report/overview/index.php', 'Оцінки', /^\/grade\//],
+      ['/message/index.php', 'Повідомлення', /^\/message\//], ['/user/files.php', 'Мої файли', /^\/user\/files/], ['/course/index.php', 'Каталог', /^\/course\/(index|search)\.php/]];
+    const n = document.createElement('nav'); n.className = 'vns2-nav'; n.setAttribute('aria-label', 'Розділи ВНС');
+    n.innerHTML = links.map(([h, t, rx]) => `<a href="${h}"${rx.test(location.pathname) ? ' class="on" aria-current="page"' : ''}>${t}</a>`).join('');
+    brand.after(n);
+  }
+
+  /* ---------- сторінка курсу: обкладинка і пошук у курсі ---------- */
+  function coursePage() {
+    const m = /^page-course-view-/.test(document.body.id) && document.body.className.match(/\bcourse-(\d+)\b/);
+    if (!m) return;
+    document.body.classList.add('vns2-coursepage');
+    document.body.style.setProperty('--vc', colorFor(m[1]));
+    if (!P.on || document.body.classList.contains('editing')) return;
+    const content = $('.course-content'), acts = $$('li.activity', content || document);
+    if (!content || acts.length < 6 || $('.vns2-csearch')) return;
+    const box = document.createElement('div'); box.className = 'vns2-csearch';
+    box.innerHTML = `<input type="search" class="form-control" placeholder="Знайти в цьому курсі: лекцію, завдання, тест…" aria-label="Пошук у курсі"><span aria-live="polite"></span>`;
+    content.before(box);
+    const inp = $('input', box), info = $('span', box);
+    const items = acts.map(li => ({ li, text: norm(li.querySelector('.activityname, .instancename, .activity-altcontent')?.textContent || li.textContent) }));
+    const secs = $$('li.section.course-section', content);
+    inp.addEventListener('input', () => {
+      const q = norm(inp.value); let n = 0;
+      for (const it of items) { const ok = !q || it.text.includes(q); it.li.classList.toggle('vns2-hide', !ok); if (ok && q) n++; }
+      for (const s of secs) {
+        const any = !q || $$('li.activity', s).some(li => !li.classList.contains('vns2-hide'));
+        s.classList.toggle('vns2-hide', !any);
+        if (q && any) $$('.collapse', s).forEach(c => c.classList.add('show'));
+      }
+      info.textContent = q ? (n ? `знайдено: ${n}` : 'нічого не знайдено') : '';
+    });
+  }
+
+  /* ---------- головна (/my/) ---------- */
+  async function dash() {
+    if (document.body.id !== 'page-my-index' || document.body.classList.contains('editing')) return;
+    const main = $('#region-main'); if (!main || $('.vns2-dash', main)) return;
+    const box = document.createElement('section'); box.className = 'vns2-dash'; box.setAttribute('aria-label', 'Огляд');
+    const full = ($('#usernavigation .usertext')?.textContent || '').trim(), name = full.split(/\s+/).slice(-1)[0] || '';
+    const now = new Date(), hr = now.getHours(), greet = hr < 5 ? 'Доброї ночі' : hr < 12 ? 'Доброго ранку' : hr < 18 ? 'Доброго дня' : 'Доброго вечора';
+    box.innerHTML = `<div class="vns2-hello"><div><h2>${greet}${name ? ', ' + esc(name) : ''}</h2><p>${DOW[now.getDay()]}, ${now.getDate()} ${MONF[now.getMonth()]}</p></div></div>
+      <div class="vns2-grid"><div class="vns2-card vns2-next" id="vns2Next"><span class="lbl">Найважливіше зараз</span><p class="vns2-empty">Завантажуємо…</p></div>
+      <div class="vns2-card"><h3>⏰ Дедлайни <a class="more" href="/calendar/view.php?view=upcoming">Усі в календарі</a></h3><div id="vns2Ev"><p class="vns2-empty">Завантажуємо…</p></div></div></div>
+      <div class="vns2-quick"><a href="/grade/report/overview/index.php">⭐ Мої оцінки</a><a href="/calendar/view.php?view=month">📅 Календар місяця</a><a href="/message/index.php">💬 Повідомлення</a><a href="/user/files.php">🗂️ Особисті файли</a>${P.search ? '<a href="#" data-vns2-search>🔎 Пошук по всіх курсах</a>' : ''}</div>
+      <div class="vns2-tools"><div class="vns2-sec-title">Мої курси</div><div class="vns2-seg" role="group" aria-label="Які курси показати"><button type="button" data-f="now" class="on">Поточні</button><button type="button" data-f="all">Усі</button><button type="button" data-f="past">Минулі</button></div></div>
+      <div class="vns2-courses" id="vns2Courses"><p class="vns2-empty">Завантажуємо…</p></div>`;
+    main.prepend(box);
+    $('[data-vns2-search]', box)?.addEventListener('click', e => { e.preventDefault(); openPalette(); });
+    const evBox = $('#vns2Ev', box), nextBox = $('#vns2Next', box), cBox = $('#vns2Courses', box);
+
+    try {
+      const ev = await upcoming();
+      const late = ev.filter(e => e.at < now), soon = ev.filter(e => e.at >= now), list = [...late, ...soon].slice(0, 6);
+      evBox.innerHTML = list.map(e => {
+        const h = (e.at - now) / 36e5;
+        const pill = e.at < now ? '<span class="vns2-pill bad">прострочено</span>' : `<span class="vns2-pill${h < 48 ? ' warn' : ''}">${rel(e.at)}</span>`;
+        return `<a class="vns2-ev" href="${esc(e.url)}"><span class="d"><b>${e.at.getDate()}</b><small>${MON[e.at.getMonth()]}</small></span><span class="x"><b>${esc(e.name)}</b><small>${esc(e.course)} · ${pad(e.at.getHours())}:${pad(e.at.getMinutes())}</small></span>${pill}</a>`;
+      }).join('') || '<p class="vns2-empty">Найближчим часом нічого здавати не треба 🎉</p>';
+      const n = late[0] || soon[0];
+      nextBox.innerHTML = n ? `<span class="lbl">${late[0] ? 'Прострочено, варто надолужити' : 'Найважливіше зараз'}</span><a class="t" href="${esc(n.url)}">${esc(n.name)}</a>
+        <div class="meta">${esc(n.course)}</div><div class="meta">Термін: ${fmtDT(n.at)} · ${rel(n.at)}</div>
+        <a class="btn btn-primary" href="${esc(n.url)}">${esc(n.action || 'Відкрити')}</a>`
+        : `<span class="lbl">Найважливіше зараз</span><span class="t">Усе здано вчасно</span><div class="meta">Нових дедлайнів немає. Можна переглянути матеріали курсів.</div>`;
+    } catch (e) { evBox.innerHTML = '<p class="vns2-empty">Не вдалося завантажити дедлайни. Оновіть сторінку.</p>'; nextBox.innerHTML = '<span class="lbl">Найважливіше зараз</span><p class="vns2-empty">Дані тимчасово недоступні.</p>'; }
+
+    let cs = [];
+    const draw = f => {
+      const l = cs.filter(c => f === 'all' ? true : f === 'past' ? c.past : !c.past && !c.hidden).sort((a, b) => (b.last - a.last) || a.name.localeCompare(b.name));
+      cBox.innerHTML = l.map(c => `<a class="vns2-course${c.past ? ' past' : ''}" href="${esc(c.url)}"><span class="cv" style="--vc:${colorFor(c.id)}"><span>${esc(c.cat || '')}</span></span>
+        <span class="bd"><b>${esc(c.name)}</b><small>${esc(c.short || '')}</small>${c.progress != null ? `<small>Пройдено ${c.progress}%</small><span class="vns2-bar"><i style="width:${c.progress}%"></i></span>` : ''}</span></a>`).join('')
+        || `<p class="vns2-empty">${f === 'past' ? 'Минулих курсів немає.' : 'Курсів немає.'}</p>`;
+    };
+    $$('.vns2-seg button', box).forEach(b => b.addEventListener('click', () => { $$('.vns2-seg button', box).forEach(x => x.classList.toggle('on', x === b)); draw(b.dataset.f); }));
+    try { cs = await getCourses(); draw('now'); } catch (e) { cBox.innerHTML = '<p class="vns2-empty">Не вдалося завантажити курси.</p>'; }
+  }
+
+  async function upcoming() {
+    const d = await ajax('core_calendar_get_action_events_by_timesort', { limitnum: 25, timesortfrom: Math.floor(Date.now() / 1000) - 30 * 86400, limittononsuspendedevents: true });
+    return (d.events || []).filter(e => e.action?.actionable !== false).map(e => ({ at: new Date(e.timesort * 1000), name: e.activityname || e.name, course: e.course?.fullnamedisplay || e.course?.fullname || '', url: e.action?.url || e.url, action: e.action?.name, mod: e.modulename }));
+  }
+
+  /* лічильник дедлайнів на значку розширення (рахується лише у вашому браузері) */
+  async function deadlinesBadge() {
+    if (!hasChrome || !chrome.runtime?.id) return;
+    try {
+      let ev = cache.get('ev', 10 * 60e3);
+      if (!ev) { ev = (await upcoming()).map(e => ({ at: +e.at })); cache.set('ev', ev); }
+      const now = Date.now(), late = ev.filter(e => e.at < now).length, week = ev.filter(e => e.at >= now && e.at - now < 7 * 864e5).length;
+      chrome.runtime.sendMessage({ type: 'badge', late, week }, () => void chrome.runtime.lastError);
+    } catch (e) {}
+  }
+
+  /* ---------- пошук по всіх курсах (Ctrl+K) ---------- */
+  let pal = null, index = null, indexing = null, coursesList = [];
+  function palette() {
+    const un = $('#usernavigation'); if (!un || $('.vns2-sbtn')) return;
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'vns2-sbtn'; b.setAttribute('aria-label', 'Пошук по всіх курсах');
+    b.innerHTML = `<svg width="16" height="16" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="6"/><path d="m14 14 4 4"/></svg><span class="t">Пошук</span><kbd>${/Mac/.test(navigator.platform) ? '⌘' : 'Ctrl'} K</kbd>`;
+    b.addEventListener('click', openPalette);
+    un.prepend(b);
+    document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && !e.altKey && e.code === 'KeyK') { e.preventDefault(); openPalette(); } });
+  }
+  const ICON = { assign: '📝', quiz: '✅', forum: '💬', resource: '📄', folder: '📁', url: '🔗', page: '📃', glossary: '📖', choice: '🗳️', feedback: '📋', wiki: '🧩', lesson: '📘', workshop: '👥', bigbluebuttonbn: '🎥', h5pactivity: '🧪', scorm: '📦', book: '📚', data: '🗃️' };
+
+  async function buildIndex() {
+    const cached = cache.get('index', 6 * 3600e3); if (cached) return cached;
+    const cs = (await getCourses()).filter(c => !c.past), out = [];
+    await Promise.all(cs.map(async c => {
+      try {
+        const html = await (await fetch(`/course/view.php?id=${c.id}`, { credentials: 'same-origin' })).text();
+        const doc = new DOMParser().parseFromString(html, 'text/html');
+        for (const sec of doc.querySelectorAll('li.section.course-section')) {
+          const sname = (sec.querySelector('.sectionname')?.textContent || '').trim();
+          for (const li of sec.querySelectorAll('li.activity')) {
+            const mod = (li.className.match(/modtype_(\w+)/) || [])[1] || '';
+            const a = li.querySelector('.activityname a, a.aalink');
+            if (!a || mod === 'label') continue;
+            const t = (a.querySelector('.instancename')?.childNodes[0]?.textContent || a.textContent).trim();
+            if (t) out.push({ t, u: a.getAttribute('href'), m: mod, c: c.name, s: sname });
+          }
+        }
+      } catch (e) {}
+    }));
+    cache.set('index', out); return out;
+  }
+
+  function openPalette() {
+    if (!pal) {
+      pal = document.createElement('div'); pal.className = 'vns2-pal'; pal.hidden = true;
+      pal.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="Пошук по ВНС"><input type="search" placeholder="Назва лекції, завдання, тесту або курсу…" aria-label="Що шукаємо" autocomplete="off"><div class="res" role="listbox"></div>
+        <div class="foot"><span>↑ ↓ вибрати</span><span>Enter відкрити</span><span>Esc закрити</span><a href="#" data-r style="margin-left:auto">Оновити список</a></div></div>`;
+      document.body.append(pal);
+      const inp = $('input', pal), res = $('.res', pal);
+      let sel = 0;
+      const mark = () => { const l = $$('a', res); l.forEach((a, i) => a.classList.toggle('sel', i === sel)); l[sel]?.scrollIntoView({ block: 'nearest' }); };
+      const show = () => {
+        const words = norm(inp.value).split(' ').filter(Boolean);
+        const cs = coursesList.filter(c => !c.past);
+        const cm = words.length ? cs.filter(c => words.every(w => norm(c.name + ' ' + c.short).includes(w))).slice(0, 5) : cs.slice(0, 8);
+        let html = cm.length ? `<div class="h">Курси</div>` + cm.map(c => `<a href="${esc(c.url)}" role="option"><span class="ic">📚</span><span><b>${esc(c.name)}</b><small>${esc(c.short || '')}</small></span></a>`).join('') : '';
+        if (words.length) {
+          html += `<div class="h">Матеріали й завдання</div>`;
+          if (!index) html += `<p class="vns2-empty" style="padding:.3rem .8rem">Збираємо список із ваших курсів. Це потрібно лише раз і триває кілька секунд…</p>`;
+          else {
+            const hits = index.filter(x => words.every(w => norm(x.t + ' ' + x.c + ' ' + x.s).includes(w))).slice(0, 30);
+            html += hits.map(x => `<a href="${esc(x.u)}" role="option"><span class="ic">${ICON[x.m] || '📄'}</span><span><b>${esc(x.t)}</b><small>${esc(x.c)}${x.s ? ' · ' + esc(x.s) : ''}</small></span></a>`).join('')
+              || '<p class="vns2-empty" style="padding:.3rem .8rem">Нічого не знайдено. Спробуйте інше слово.</p>';
+          }
+        } else if (!cm.length) html = '<p class="vns2-empty" style="padding:.8rem">Почніть вводити назву.</p>';
+        res.innerHTML = html; sel = 0; mark();
+      };
+      inp.addEventListener('input', show);
+      inp.addEventListener('keydown', e => {
+        const l = $$('a', res);
+        if (e.key === 'ArrowDown') { e.preventDefault(); sel = Math.min(l.length - 1, sel + 1); mark(); }
+        else if (e.key === 'ArrowUp') { e.preventDefault(); sel = Math.max(0, sel - 1); mark(); }
+        else if (e.key === 'Enter' && l[sel]) { e.preventDefault(); location.href = l[sel].href; }
+      });
+      const close = () => { pal.hidden = true; };
+      pal.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      pal.addEventListener('click', e => { if (e.target === pal) close(); });
+      const loadAll = () => {
+        getCourses().then(c => { coursesList = c; show(); }).catch(() => {});
+        if (!index && !indexing) indexing = buildIndex().then(i => { index = i; indexing = null; show(); }).catch(() => { indexing = null; });
+      };
+      $('[data-r]', pal).addEventListener('click', e => { e.preventDefault(); ['index', 'courses', 'ev'].forEach(k => localStorage.removeItem('vns2:' + k)); index = null; coursesP = null; loadAll(); show(); });
+      pal.__load = loadAll; pal.__show = show;
+    }
+    pal.hidden = false; const inp = $('input', pal); inp.value = ''; pal.__load(); pal.__show(); setTimeout(() => inp.focus(), 0);
+  }
+})();

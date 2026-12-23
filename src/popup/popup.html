@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="uk">
+<head><meta charset="utf-8"><title>ВНС+</title><link rel="stylesheet" href="popup.css"></head>
+<body>
+  <header><div class="logo" aria-hidden="true">В+</div><div><b>ВНС+</b><small>Зрозумілий інтерфейс для ВНС Політехніки</small></div></header>
+  <label class="row big"><span>Нове оформлення</span><input type="checkbox" id="on" role="switch"></label>
+  <div id="opts">
+    <div class="group"><span class="lbl">Тема</span>
+      <div class="seg" role="radiogroup" aria-label="Тема"><button data-theme="auto">Як у системі</button><button data-theme="light">Світла</button><button data-theme="dark">Темна</button></div></div>
+    <div class="group"><span class="lbl">Розмір тексту</span>
+      <div class="seg" role="radiogroup" aria-label="Розмір тексту"><button data-size="0">Звичайний</button><button data-size="1">Більший</button><button data-size="2">Великий</button></div></div>
+    <label class="row"><span>Новий головний екран<small>Дедлайни, «що зараз найважливіше», курси</small></span><input type="checkbox" id="dash" role="switch"></label>
+    <label class="row"><span>Пошук по всіх курсах<small>Кнопка «Пошук» і Ctrl + K</small></span><input type="checkbox" id="search" role="switch"></label>
+  </div>
+  <a class="open" href="https://vns.lpnu.ua/my/" target="_blank" rel="noopener">Відкрити ВНС</a>
+  <p class="note">Незалежний безкоштовний проєкт студента. Не є офіційним сервісом НУ «Львівська політехніка». Дані не покидають ваш браузер.</p>
+  <script src="popup.js"></script>
+</body>
+</html>

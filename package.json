@@ -1,0 +1,9 @@
+{
+  "name": "vns-plus",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ВНС+ — зручна ВНС Львівської політехніки",
+  "scripts": { "build": "sh build.sh" },
+  "devDependencies": { "esbuild": "^0.24.0" },
+  "license": "MIT"
+}
