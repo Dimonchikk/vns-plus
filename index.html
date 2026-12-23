@@ -86,13 +86,18 @@ section{padding:6rem 0 0}
 .steps li{counter-increment:s;background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem 1.2rem 1.1rem 4rem;position:relative}
 .steps li::before{content:counter(s);position:absolute;left:1.15rem;top:1.05rem;width:1.9rem;height:1.9rem;border-radius:10px;background:var(--brand);color:#fff;font-family:var(--display);font-weight:600;font-size:.9rem;display:grid;place-items:center}
 .steps code{font-size:.9em;background:var(--sunk);padding:.1rem .4rem;border-radius:6px}
-.store{background:var(--ink);color:#fff;border-radius:22px;padding:2rem;position:relative;overflow:hidden}
+.store{background:var(--ink);color:#fff;border-radius:22px;padding:1.8rem 2rem;position:relative;overflow:hidden}
 .store::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:32px 32px;pointer-events:none}
 .store h3{font-family:var(--display);font-weight:600;font-size:1.35rem;margin-bottom:.6rem}
 .store p{color:rgba(255,255,255,.78)}
 .store .btn{margin-top:1.4rem;position:relative;z-index:1}
 .store .btn.primary{background:#fff;color:var(--ink)}.store .btn.primary:hover{background:var(--brand-soft)}
-.store img{width:min(260px,100%);border-radius:14px;margin-top:1.6rem;display:block;position:relative;z-index:1;box-shadow:0 20px 40px -20px rgba(0,0,0,.6)}
+.side{display:grid;gap:1rem}
+.popup{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:1.4rem;display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:1.4rem;align-items:center}
+.popup img{width:100%;height:auto;display:block;border-radius:14px;border:1px solid var(--line);box-shadow:0 18px 36px -22px rgba(20,32,51,.45)}
+.popup figcaption{color:var(--ink2);font-size:.96rem}
+.popup figcaption b{display:block;color:var(--ink);font-size:1.05rem;margin-bottom:.4rem}
+@media (max-width:520px){.popup{grid-template-columns:minmax(0,1fr)}.popup img{max-width:240px;margin-inline:auto}}
 
 /* приватність, питання */
 .privacy{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
@@ -212,11 +217,16 @@ footer a{color:var(--ink2)}
           <li>Натисніть <b>«Завантажити розпаковане»</b> і виберіть розпаковану папку.</li>
           <li>Відкрийте <a href="https://vns.lpnu.ua/my/">vns.lpnu.ua</a>. Щоб значок був під рукою, закріпіть ВНС+ через іконку пазла.</li>
         </ol>
-        <div class="store">
-          <h3>Скоро в Chrome Web Store</h3>
-          <p>Після публікації розширення ставитиметься однією кнопкою й оновлюватиметься саме. Ручна версія теж оновлюється: просто завантажте новий архів.</p>
-          <a class="btn primary" href="https://github.com/Dimonchikk/vns-plus/releases">Усі версії на GitHub</a>
-          <img src="docs/img/popup.webp" width="362" height="520" loading="lazy" alt="Налаштування розширення: тема, розмір тексту, головний екран і пошук">
+        <div class="side">
+          <div class="store">
+            <h3>Скоро в Chrome Web Store</h3>
+            <p>Після публікації розширення ставитиметься однією кнопкою й оновлюватиметься саме. Ручну версію оновити просто: завантажте новий архів.</p>
+            <a class="btn primary" href="https://github.com/Dimonchikk/vns-plus/releases">Усі версії на GitHub</a>
+          </div>
+          <figure class="popup">
+            <img src="docs/img/popup.webp" width="330" height="570" loading="lazy" alt="Вікно налаштувань ВНС+: перемикач оформлення, тема, розмір тексту, головний екран і пошук">
+            <figcaption><b>Усе налаштовується в одному вікні</b>Натисніть значок ВНС+ біля адресного рядка: тема, розмір тексту, головний екран і пошук. Перемикач угорі вимикає оформлення повністю.</figcaption>
+          </figure>
         </div>
       </div>
     </div>
