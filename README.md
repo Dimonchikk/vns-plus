@@ -118,7 +118,7 @@ sh build.sh          # збирає dist/ і vns-plus.zip
 | `src/popup/` | Вікно налаштувань |
 | `test/` | Автотести в Playwright на копіях сторінок ВНС, без доступу до справжнього сайту |
 
-Нова версія: змініть `version` у `src/manifest.json`, створіть тег `vX.Y.Z`, і GitHub Actions сам збере архів та випустить реліз.
+Нова версія: змініть `version` у `src/manifest.json` і запуште в `main`. GitHub Actions сам збере архів і випустить реліз з новим номером.
 
 ## 🤝 Допомогти
 

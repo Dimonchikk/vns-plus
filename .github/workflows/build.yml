@@ -23,9 +23,22 @@ jobs:
       - run: node --check dist/content.js && node --check dist/background.js && node --check dist/popup/popup.js
       - uses: actions/upload-artifact@v4
         with: { name: vns-plus, path: vns-plus.zip }
+      - name: Is this version released?
+        id: ver
+        if: github.event_name == 'push'
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          V=$(node -p "require('./src/manifest.json').version")
+          echo "tag=v$V" >> "$GITHUB_OUTPUT"
+          if gh release view "v$V" >/dev/null 2>&1; then echo "new=no" >> "$GITHUB_OUTPUT"; else echo "new=yes" >> "$GITHUB_OUTPUT"; fi
       - name: Release
-        if: startsWith(github.ref, 'refs/tags/v')
+        if: github.event_name == 'push' && steps.ver.outputs.new == 'yes'
         uses: softprops/action-gh-release@v2
         with:
+          tag_name: ${{ steps.ver.outputs.tag }}
+          name: ВНС+ ${{ steps.ver.outputs.tag }}
+          target_commitish: ${{ github.sha }}
           files: vns-plus.zip
           generate_release_notes: true
+          body: |
+            **Як встановити:** завантажте `vns-plus.zip`, розпакуйте, відкрийте `chrome://extensions`, увімкніть «Режим розробника» і натисніть «Завантажити розпаковане».
