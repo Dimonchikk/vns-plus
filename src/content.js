@@ -81,7 +81,27 @@
     if (!P.on || !loggedIn()) return;
     if (P.search) palette();
     if (P.dash) dash();
+    institutes();
     deadlinesBadge();
+  }
+
+  /* ---------- блок інститутів: замість широкої таблиці з прокруткою — сітка плиток ---------- */
+  function institutes() {
+    if (document.body.id !== 'page-my-index') return;
+    for (const tbl of $$('.block_html table')) {
+      if (tbl.dataset.vns2) continue;
+      const items = $$('td', tbl).map(td => {
+        const a = td.querySelector('a[href]'), img = td.querySelector('img');
+        const name = (td.innerText || '').replace(/\s+/g, ' ').trim();
+        return a && name ? { href: a.href, src: img?.src || '', name } : null;
+      }).filter(Boolean);
+      if (items.length < 3) continue;
+      tbl.dataset.vns2 = '1';
+      const g = document.createElement('div'); g.className = 'vns2-inst';
+      g.innerHTML = items.map(i => `<a href="${esc(i.href)}">${i.src ? `<img src="${esc(i.src)}" alt="" loading="lazy">` : '<span class="ph"></span>'}<span>${esc(i.name)}</span></a>`).join('');
+      tbl.after(g); tbl.hidden = true;
+      const wrap = tbl.closest('.no-overflow'); if (wrap) wrap.classList.add('vns2-noscroll');
+    }
   }
 
   /* ---------- верхня навігація ---------- */

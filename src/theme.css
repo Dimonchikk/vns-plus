@@ -348,12 +348,19 @@
   & .vns2-sec-title { font-family: var(--v-display); font-weight: 600; font-size: 1.2rem; margin: 1.8rem 0 .2rem; display: flex; align-items: center; gap: .6rem; }
   & .vns2-sec-title::before { content: ""; width: 5px; height: 1.1em; border-radius: 3px; background: var(--v-brand); flex: 0 0 auto; }
 
+  & .vns2-noscroll { overflow: visible !important; }
+  &[data-vns-theme="dark"] nav.navbar img.logo { border-radius: 50%; }
+  & .vns2-inst { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 230px), 1fr)); gap: .6rem; }
+  & .vns2-inst a { display: flex; align-items: center; gap: .75rem; padding: .6rem .75rem; border-radius: 12px; background: var(--v-sunk); color: var(--v-ink) !important; text-decoration: none; font-size: .86rem; font-weight: 600; line-height: 1.25; transition: background .15s; min-height: 3.6rem; }
+  & .vns2-inst a:hover { background: var(--v-brand-soft); color: var(--v-brand-ink) !important; }
+  & .vns2-inst img, & .vns2-inst .ph { flex: 0 0 40px; width: 40px; height: 40px; object-fit: contain; border-radius: 10px; background: #fff; padding: 3px; margin: 0 !important; }
+  & .vns2-inst span { min-width: 0; }
   /* блок інститутів на головній — компактна сітка */
   & .block_html table, & [data-block="html"] table, & .block_html tr, & .block_html td { border: 0 !important; background: transparent !important; box-shadow: none !important; }
   & [data-block="html"] td { border: 0 !important; border-radius: 14px; transition: background .15s; padding: .6rem !important; }
   & [data-block="html"] td:hover { background: var(--v-brand-tint); }
   & [data-block="html"] td a { font-size: .86rem; text-decoration: none; font-weight: 550; }
-  & body#page-my-index .block_html img, & body#page-my-index [data-block="html"] img { width: 56px !important; height: 56px !important; max-width: 56px !important; object-fit: contain; display: block; margin: 0 auto .35rem !important; }
+  & body#page-my-index .block_html table img, & body#page-my-index [data-block="html"] table img { width: 56px !important; height: 56px !important; max-width: 56px !important; object-fit: contain; display: block; margin: 0 auto .35rem !important; }
   & body#page-my-index .block_html td, & body#page-my-index [data-block="html"] td { vertical-align: top; text-align: center; line-height: 1.25; }
   & body#page-my-index .block_html td a, & body#page-my-index [data-block="html"] td a, & body#page-my-index .block_html td span { font-size: .8rem !important; }
   & body#page-my-index .block_html table { width: 100% !important; table-layout: fixed; }
@@ -423,6 +430,14 @@
   & .vns2-pal .res a small { color: var(--v-muted); font-size: .8rem; }
   & .vns2-pal .res .h { padding: .7rem .8rem .3rem; font-size: .78rem; font-weight: 650; color: var(--v-muted); }
   & .vns2-pal .foot { border-top: 1px solid var(--v-line); padding: .55rem 1rem; font-size: .78rem; color: var(--v-muted); display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  /* шапка діяльності (дати здачі) і світлі фони Moodle */
+  & .activity-header { background: var(--v-surface) !important; border: 1px solid var(--v-line) !important; border-radius: var(--v-r) !important; box-shadow: var(--v-sh); padding: .9rem 1.2rem !important; color: var(--v-ink2); }
+  & .activity-header strong, & .activity-header .activity-dates strong { color: var(--v-muted); font-weight: 600; }
+  &[data-vns-theme="dark"] .bg-light, &[data-vns-theme="dark"] .bg-white, &[data-vns-theme="dark"] .message-app, &[data-vns-theme="dark"] .btn.btn-submit, &[data-vns-theme="dark"] .card, &[data-vns-theme="dark"] .list-group-item, &[data-vns-theme="dark"] .dropdown-menu, &[data-vns-theme="dark"] .modal-content, &[data-vns-theme="dark"] .popover, &[data-vns-theme="dark"] .filemanager .fp-content, &[data-vns-theme="dark"] .generalbox, &[data-vns-theme="dark"] .box.py-3 { background-color: var(--v-surface) !important; color: var(--v-ink); border-color: var(--v-line) !important; }
+  &[data-vns-theme="dark"] .table, &[data-vns-theme="dark"] .generaltable { --bs-table-bg: transparent; --bs-table-color: var(--v-ink); --bs-table-striped-bg: var(--v-sunk); --bs-table-striped-color: var(--v-ink); --bs-table-hover-bg: var(--v-sunk); color: var(--v-ink); }
+  &[data-vns-theme="dark"] .form-control, &[data-vns-theme="dark"] .form-select, &[data-vns-theme="dark"] .custom-select { background-color: var(--v-sunk) !important; color: var(--v-ink) !important; border-color: var(--v-line2) !important; }
+  &[data-vns-theme="dark"] .text-muted, &[data-vns-theme="dark"] .dimmed_text { color: var(--v-muted) !important; }
 
   /* ---------- адаптивність ---------- */
   /* дві колонки блоків на середньому екрані: обидві зліва, щоб основна частина мала місце */
