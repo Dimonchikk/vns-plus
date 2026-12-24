@@ -502,8 +502,22 @@
   & body#page-calendar-view .blockcolumn .block .card-title { width: auto; border: 0 !important; padding: 0 !important; margin: 0 !important; font-size: .92rem !important; }
   & body#page-calendar-view .blockcolumn .block .card-text { margin: 0 !important; }
   & body#page-calendar-view .calendar_filters { margin: 0 !important; }
-  & body#page-calendar-view .calendar_filters ul { display: flex; flex-wrap: wrap; gap: .3rem .9rem; margin: 0; padding: 0; list-style: none; }
-  & body#page-calendar-view .calendar_filters li { margin: 0 !important; font-size: .85rem; }
+  & .calendar_filters ul { display: flex; flex-wrap: wrap; gap: .4rem; margin: 0; padding: 0; list-style: none; }
+  & .calendar_filters li { margin: 0 !important; }
+  & .calendar_filters a { display: inline-flex; align-items: center; gap: .45rem; padding: .28rem .75rem .28rem .3rem; border-radius: 999px; border: 1px solid var(--v-line); background: var(--v-surface); color: var(--v-ink) !important; text-decoration: none !important; font-size: .84rem; font-weight: 600; transition: background .12s, border-color .12s, opacity .12s; }
+  & .calendar_filters a:hover { border-color: var(--v-brand); background: var(--v-brand-tint); }
+  & .calendar_filters a > span:first-child { display: inline-flex; align-items: center; justify-content: center; width: 1.55rem; height: 1.55rem; border-radius: 50%; }
+  & .calendar_filters a > span:first-child .icon { margin: 0 !important; font-size: .8rem; color: var(--v-ink2); }
+  & .calendar_filters .eventname { font-size: 0; }
+  & .calendar_filters .eventname::after { font-size: .84rem; }
+  & .calendar_filters a[data-eventtype="site"] .eventname::after { content: "Загальні"; }
+  & .calendar_filters a[data-eventtype="category"] .eventname::after { content: "Категорія"; }
+  & .calendar_filters a[data-eventtype="course"] .eventname::after { content: "Курси"; }
+  & .calendar_filters a[data-eventtype="group"] .eventname::after { content: "Групи"; }
+  & .calendar_filters a[data-eventtype="user"] .eventname::after { content: "Мої"; }
+  & .calendar_filters a[data-eventtype="other"] .eventname::after { content: "Інші"; }
+  & .calendar_filters a[data-eventtype-hidden="true"] { opacity: .5; background: transparent; }
+  & .calendar_filters a[data-eventtype-hidden="true"] .eventname::after { text-decoration: line-through; }
   & body#page-calendar-view .blockcolumn .footer { display: none; }
   & body#page-calendar-view #page-header h1 { font-size: 1.6rem !important; }
   & body#page-calendar-view #page-header > div, & body#page-calendar-view #page-header .card-body { padding-top: .6rem !important; padding-bottom: .4rem !important; }
