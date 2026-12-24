@@ -446,6 +446,28 @@
   & .calendarmonth ul li a { color: var(--v-ink2) !important; }
   & .calendarmonth ul li a:hover { color: var(--v-brand) !important; }
 
+  /* повідомлення: відступ від меню і нормальна висота */
+  & body.path-message .message-app { margin-top: 1.5rem; min-height: calc(100vh - var(--v-nav-h) - 4rem); border: 1px solid var(--v-line) !important; border-radius: var(--v-r) !important; overflow: hidden; background: var(--v-surface) !important; box-shadow: var(--v-sh); }
+  & body.path-message .message-app .panel-header-container, & body.path-message .message-app .footer-container { border-color: var(--v-line) !important; }
+  & body.path-message #page-footer { margin-top: 2rem; }
+
+  /* сповіщення */
+  & .notification-area { border: 1px solid var(--v-line) !important; border-radius: var(--v-r); overflow: hidden; background: var(--v-surface); box-shadow: var(--v-sh); margin-top: .5rem; }
+  & .notification-area .control-area { border-right: 1px solid var(--v-line) !important; }
+  & .notification-area .content-item-container { border-bottom: 1px solid var(--v-line) !important; padding: .7rem .9rem !important; background: transparent !important; }
+  & .notification-area .content-item-container:hover, & .notification-area .content-item-container.selected { background: var(--v-brand-tint) !important; }
+  & .notification-area .content-item-container.unread { box-shadow: inset 3px 0 0 var(--v-brand); }
+  & .notification-area .content-area { padding: 1.2rem 1.4rem; }
+
+  /* каталог курсів: категорії картками */
+  & .course_category_tree .subcategories { display: grid; gap: .6rem; }
+  & .course_category_tree .category > .info { display: flex; align-items: center; gap: .6rem; padding: .8rem 1rem; border-radius: 14px; background: var(--v-surface); border: 1px solid var(--v-line); box-shadow: var(--v-sh); }
+  & .course_category_tree .category > .info:hover { border-color: var(--v-brand); }
+  & .course_category_tree .categoryname { margin: 0 !important; font-size: 1rem !important; font-weight: 650; font-family: var(--v-ui); background-position: 0 center !important; }
+  & .course_category_tree .categoryname a { color: var(--v-ink) !important; text-decoration: none; }
+  & .course_category_tree .category > .content { padding-left: 1.2rem; margin-top: .5rem; }
+  & .course_category_tree .collapsible-actions { margin-bottom: .6rem; }
+
   /* шапка діяльності (дати здачі) і світлі фони Moodle */
   & .activity-header { background: var(--v-surface) !important; border: 1px solid var(--v-line) !important; border-radius: var(--v-r) !important; box-shadow: var(--v-sh); padding: .9rem 1.2rem !important; color: var(--v-ink2); }
   & .activity-header strong, & .activity-header .activity-dates strong { color: var(--v-muted); font-weight: 600; }
@@ -455,6 +477,8 @@
   &[data-vns-theme="dark"] .text-muted, &[data-vns-theme="dark"] .dimmed_text { color: var(--v-muted) !important; }
   &[data-vns-theme="dark"] .vns2-df { background-color: var(--v-surface) !important; color: var(--v-ink) !important; border-color: var(--v-line) !important; }
   /* таблиці й тести Moodle мають власні світлі фони — у темній темі прибираємо */
+  &[data-vns-theme="dark"] .user-grade td, &[data-vns-theme="dark"] .user-grade th { background-color: transparent !important; color: var(--v-ink); }
+  &[data-vns-theme="dark"] .user-grade th.category, &[data-vns-theme="dark"] .user-grade td.level1 { background-color: var(--v-sunk) !important; }
   &[data-vns-theme="dark"] .generaltable td, &[data-vns-theme="dark"] .generaltable th, &[data-vns-theme="dark"] table.quizreviewsummary td, &[data-vns-theme="dark"] table.quizreviewsummary th, &[data-vns-theme="dark"] .quizattemptsummary td, &[data-vns-theme="dark"] .quizattemptsummary th { background-color: transparent !important; color: var(--v-ink) !important; border-color: var(--v-line) !important; }
   &[data-vns-theme="dark"] table.quizreviewsummary th, &[data-vns-theme="dark"] .generaltable thead th { background-color: var(--v-sunk) !important; }
   &[data-vns-theme="dark"] .generaltable tbody tr:hover > * { background-color: var(--v-sunk) !important; }
@@ -504,7 +528,7 @@
     & .activityiconcontainer.content { background-color: #1C2843 !important; }
     & .activityiconcontainer.communication { background-color: #2A2140 !important; }
     & .activityiconcontainer.administration, & .activityiconcontainer.interactivecontent { background-color: #13323A !important; }
-    & img.logo { filter: brightness(0) invert(1); opacity: .9; }
+    & img.logo { filter: none; opacity: 1; background: #fff; border-radius: 50%; }
     & .editor_atto_content, & .tox-edit-area__iframe { background: #fff; }
   }
 

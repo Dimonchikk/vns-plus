@@ -83,6 +83,7 @@
     if (P.dash) dash();
     institutes();
     darkFix();
+    for (const h of $$('.activity-header')) if (!h.textContent.trim() && !h.querySelector('img, button, a')) h.hidden = true;
     deadlinesBadge();
   }
 
@@ -96,16 +97,22 @@
         const m = getComputedStyle(e).backgroundColor.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/);
         if (m && (m[4] === undefined || +m[4] > .6) && +m[1] + +m[2] + +m[3] > 690) e.classList.add('vns2-df');
       }
-      /* темний текст викладача (червоний, синій, чорний) — світліший відтінок того самого кольору */
-      for (const e of scope.querySelectorAll('[style*="color"], font[color]')) {
-        if (e.dataset.vns2c || e.closest('.vns2-nav, .vns2-pal, .vns2-dash, .vns2-inst, .vns2-course')) continue;
-        const m = getComputedStyle(e).color.match(/(\d+), (\d+), (\d+)/); if (!m) continue;
-        let [r, g, b] = m.slice(1).map(n => n / 255);
-        const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
-        const lum = .2126 * r + .7152 * g + .0722 * b; if (lum > .42) continue;
-        let h = 0, s = 0; const d = mx - mn;
+      /* текст, який погано видно на темному тлі (вшиті кольори Moodle і викладачів) — світліший відтінок того самого кольору */
+      const lum = rgb => { const v = rgb.map(x => { x /= 255; return x <= .03928 ? x / 12.92 : ((x + .055) / 1.055) ** 2.4; }); return .2126 * v[0] + .7152 * v[1] + .0722 * v[2]; };
+      const bgL = el => { for (; el; el = el.parentElement) { const m = getComputedStyle(el).backgroundColor.match(/[\d.]+/g); if (m && (m[3] === undefined || +m[3] > .5)) return lum(m.slice(0, 3).map(Number)); } return 0; };
+      let n = 0;
+      for (const e of scope.querySelectorAll('*')) {
+        if (++n > 6000) break;
+        if (e.dataset.vns2c || !e.firstChild || e.closest('.vns2-nav, .vns2-pal, .vns2-dash, .vns2-inst, .vns2-course, .vns2-csearch, svg, .accesshide, .sr-only, .visually-hidden')) continue;
+        if (![...e.childNodes].some(t => t.nodeType === 3 && t.textContent.trim())) continue;
+        const m = getComputedStyle(e).color.match(/[\d.]+/g); if (!m) continue;
+        const rgb = m.slice(0, 3).map(Number), fl = lum(rgb), bl = bgL(e);
+        if ((Math.max(fl, bl) + .05) / (Math.min(fl, bl) + .05) >= 3.2 || bl > .4) continue;
+        let [r, g, b] = rgb.map(x => x / 255); const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2, d = mx - mn;
+        let h = 0, s = 0;
         if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = Math.round(h * 60 + 360) % 360; }
-        e.dataset.vns2c = e.style.getPropertyValue('color') || '-'; e.style.setProperty('color', s < .15 ? 'var(--v-ink)' : `hsl(${h} ${Math.round(Math.min(s, .85) * 100)}% 72%)`, 'important');
+        e.dataset.vns2c = e.style.getPropertyValue('color') || '-';
+        e.style.setProperty('color', s < .15 ? 'var(--v-ink2)' : `hsl(${h} ${Math.round(Math.min(s, .85) * 100)}% 72%)`, 'important');
       }
     };
     run();
