@@ -83,8 +83,37 @@
     if (P.dash) dash();
     institutes();
     darkFix();
+    calMore();
     for (const h of $$('.activity-header')) if (!h.textContent.trim() && !h.querySelector('img, button, a')) h.hidden = true;
     deadlinesBadge();
+  }
+
+  /* ---------- календар місяця: клітинки однакової висоти, а прихованим подіям — значок «+N» ---------- */
+  function calMore() {
+    const run = () => {
+      for (const td of $$('.calendarmonth td[data-region="day"]')) {
+        const box = td.querySelector(':scope > div.d-md-block') || td.querySelector(':scope > div');
+        const items = $$('li[data-region="event-item"]', box || td);
+        const m = (td.querySelector(':scope > .visually-hidden')?.textContent || '').match(/\d+/);
+        const total = Math.max(m ? +m[0] : 0, items.length);
+        let shown = 0;
+        if (box) { const lim = box.getBoundingClientRect().bottom + 1; for (const li of items) { const r = li.getBoundingClientRect(); const ok = r.height > 0 && r.bottom <= lim; li.classList.toggle('vns2-cut', r.height > 0 && !ok); if (ok) shown++; } }
+        const hidden = total - shown;
+        let b = td.querySelector('.vns2-more');
+        if (hidden > 0) {
+          if (!b) { b = document.createElement('a'); b.className = 'vns2-more'; td.append(b); }
+          const h = td.querySelector('a.day[href]')?.href || '#', tx = '+' + hidden;
+          if (b.getAttribute('href') !== h) b.href = h;
+          if (b.textContent !== tx) { b.textContent = tx; b.title = `Ще ${hidden} — відкрити день`; }
+        } else if (b) b.remove();
+      }
+    };
+    if (!$('.calendarmonth')) return;
+    run();
+    let t; const later = () => { clearTimeout(t); t = setTimeout(run, 250); };
+    const mc = $('.maincalendar') || document.body;
+    new MutationObserver(ms => { if (ms.some(x => x.type === 'childList' && !x.target.closest?.('.vns2-more') && ![...x.addedNodes, ...x.removedNodes].every(n => n.classList?.contains('vns2-more')))) later(); }).observe(mc, { childList: true, subtree: true });
+    addEventListener('resize', later);
   }
 
   /* ---------- темна тема: світлі фони, вшиті в CSS окремих модулів Moodle ---------- */
