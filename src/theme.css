@@ -67,7 +67,7 @@
   & #usernavigation .divider { display: none !important; }
   & .count-container { background: var(--v-bad) !important; border-radius: 999px; font-weight: 700; }
   & #page-wrapper #page, & #page-wrapper > #page { margin-top: var(--v-nav-h) !important; }
-  & body.drawer-open-left #page, & #page { padding-inline: clamp(.5rem, 2vw, 1.75rem); }
+  & body.drawer-open-left #page, & #page { padding-inline: clamp(.75rem, 3vw, 2.75rem); }
   & #page-wrapper::after { min-height: 0; }
 
   /* наша навігація, вставлена скриптом */
@@ -114,16 +114,16 @@
   & body.vns2-coursepage #page-header .btn { background: rgba(255,255,255,.14); color: #fff; border-color: rgba(255,255,255,.3); }
 
   /* ---------- колонки й блоки ---------- */
-  & #page-content { gap: 1.25rem; flex-wrap: nowrap !important; align-items: flex-start; }
+  & #page-content { gap: clamp(1.25rem, 2vw, 2rem); flex-wrap: nowrap !important; align-items: flex-start; }
   & #region-main-box { flex: 1 1 auto !important; min-width: 0; max-width: none !important; padding: 0 !important; }
   & .blockcolumn:not(.has-blocks) { display: none !important; }
   & #region-main { background: transparent !important; border: 0 !important; padding: 0 !important; box-shadow: none !important; }
   & .blockcolumn { flex: 0 0 290px !important; max-width: 290px !important; padding: 0 !important; }
   & .block.card, & section.block {
     background: var(--v-surface) !important; border: 1px solid var(--v-line) !important; border-radius: var(--v-r) !important;
-    box-shadow: var(--v-sh); margin-bottom: 1rem !important;
+    box-shadow: var(--v-sh); margin-bottom: 1.4rem !important;
   }
-  & .block .card-body { padding: 1.1rem 1.15rem !important; }
+  & .block .card-body { padding: 1.35rem 1.4rem !important; }
   & .block .card-title, & .block h3.card-title { font-family: var(--v-ui); font-size: 1rem !important; font-weight: 700; color: var(--v-ink); display: flex !important; width: 100%; align-items: center; gap: .55rem; padding-bottom: .7rem; margin-bottom: .8rem !important; border-bottom: 1px solid var(--v-line); }
   & .block .card-title::before, & .block h3.card-title::before { content: ""; width: 4px; height: 1.05em; border-radius: 3px; background: var(--v-brand); flex: 0 0 auto; }
   & .block .card-text { font-size: .92rem; color: var(--v-ink2); }
@@ -212,10 +212,10 @@
   & .message-app .message.received { background: var(--v-sunk) !important; }
 
   /* ---------- сторінка курсу ---------- */
-  & .course-content ul.topics, & .course-content ul.weeks, & ul.topics, & ul.weeks { gap: 1rem; display: flex; flex-direction: column; }
+  & .course-content ul.topics, & .course-content ul.weeks, & ul.topics, & ul.weeks { gap: 1.4rem; display: flex; flex-direction: column; }
   & .course-content li.section.course-section, & li.section.course-section {
     background: var(--v-surface); border: 1px solid var(--v-line) !important; border-radius: 20px; box-shadow: var(--v-sh);
-    padding: 1rem clamp(.9rem, 2vw, 1.4rem) .6rem !important; margin: 0 !important;
+    padding: 1.3rem clamp(1rem, 2.4vw, 1.8rem) .9rem !important; margin: 0 !important;
   }
   & .course-section .course-section-header { align-items: center; }
   & li.section.course-section > .section-item { border: 0 !important; padding: 0 !important; background: none !important; margin: 0 !important; }
@@ -300,13 +300,13 @@
   & .tool_usertours-resettourcontainer { display: none; }
 
   /* ---------- наш дашборд (/my/) ---------- */
-  & .vns2-dash { margin-bottom: 1.5rem; container-type: inline-size; }
+  & .vns2-dash { margin-bottom: 2rem; container-type: inline-size; }
   & body#page-my-index #page-header h1, & body#page-my-index #page-navbar { display: none; }
   & body#page-my-index #page-header > div { padding-bottom: 0 !important; }
   & .vns2-hello { display: flex; align-items: flex-end; justify-content: space-between; flex-wrap: wrap; gap: .5rem 1rem; margin-bottom: 1.1rem; }
   & .vns2-hello h2 { font-size: clamp(1.45rem, 1.1rem + 1.2vw, 2rem); margin: 0; }
   & .vns2-hello p { margin: 0; color: var(--v-muted); }
-  & .vns2-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1rem; align-items: start; }
+  & .vns2-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 1.4rem; align-items: start; }
   & .vns2-card { background: var(--v-surface); border: 1px solid var(--v-line); border-radius: var(--v-r); box-shadow: var(--v-sh); padding: 1.15rem 1.25rem; }
   & .vns2-card h3 { font-size: 1.02rem; margin: 0 0 .7rem; display: flex; align-items: center; gap: .5rem; }
   & .vns2-card h3 .more { margin-left: auto; font-size: .85rem; font-weight: 600; }
@@ -329,7 +329,7 @@
   & .vns2-pill.bad { background: var(--v-bad-soft); color: var(--v-bad); }
   & .vns2-pill.warn { background: var(--v-warn-soft); color: var(--v-warn); }
   & .vns2-pill.ok { background: var(--v-ok-soft); color: var(--v-ok); }
-  & .vns2-courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 1rem; margin-top: 1rem; }
+  & .vns2-courses { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1.4rem; margin-top: 1.2rem; }
   & .vns2-course { background: var(--v-surface); border: 1px solid var(--v-line); border-radius: var(--v-r); overflow: hidden; text-decoration: none; color: var(--v-ink); display: flex; flex-direction: column; box-shadow: var(--v-sh); transition: border-color .15s, transform .15s; }
   & .vns2-course:hover { border-color: var(--v-brand); color: var(--v-ink); }
   & .vns2-course .cv {
@@ -364,7 +364,7 @@
   & .vns2-seg { display: inline-flex; background: var(--v-sunk); border-radius: 12px; padding: 3px; gap: 2px; }
   & .vns2-seg button { border: 0; background: transparent; padding: .35rem .75rem; border-radius: 9px; font: inherit; font-size: .86rem; font-weight: 600; color: var(--v-ink2); cursor: pointer; }
   & .vns2-seg button.on { background: var(--v-surface); color: var(--v-ink); box-shadow: var(--v-sh); }
-  & .vns2-quick { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+  & .vns2-quick { display: flex; flex-wrap: wrap; gap: .65rem; margin-top: 1.5rem; }
   & .vns2-quick a { display: inline-flex; align-items: center; gap: .45rem; padding: .55rem .9rem; border-radius: 12px; background: var(--v-surface); border: 1px solid var(--v-line); color: var(--v-ink); text-decoration: none; font-weight: 600; font-size: .9rem; }
   & .vns2-quick a:hover { border-color: var(--v-brand); color: var(--v-brand); }
 
@@ -425,6 +425,13 @@
   & .vns2-pal .foot { border-top: 1px solid var(--v-line); padding: .55rem 1rem; font-size: .78rem; color: var(--v-muted); display: flex; gap: 1rem; flex-wrap: wrap; }
 
   /* ---------- адаптивність ---------- */
+  /* дві колонки блоків на середньому екрані: обидві зліва, щоб основна частина мала місце */
+  @media (min-width: 861px) and (max-width: 1599px) {
+    & #page-content:has(> .columnleft.has-blocks):has(> .columnright.has-blocks) { display: grid !important; grid-template-columns: minmax(250px, 300px) minmax(0, 1fr); grid-template-rows: auto 1fr; align-items: start; }
+    & #page-content:has(> .columnleft.has-blocks):has(> .columnright.has-blocks) > .columnleft { grid-column: 1; grid-row: 1; max-width: none !important; width: 100%; }
+    & #page-content:has(> .columnleft.has-blocks):has(> .columnright.has-blocks) > .columnright { grid-column: 1; grid-row: 2; max-width: none !important; width: 100%; }
+    & #page-content:has(> .columnleft.has-blocks):has(> .columnright.has-blocks) > #region-main-box { grid-column: 2; grid-row: 1 / span 2; }
+  }
   @media (max-width: 1100px) {
     & .vns2-grid { grid-template-columns: minmax(0, 1fr); }
     & .blockcolumn { flex-basis: 250px !important; max-width: 250px !important; }
