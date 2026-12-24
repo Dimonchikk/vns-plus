@@ -80,7 +80,9 @@
   /* фокус: без квадратних рамок Moodle після кліку, акуратне кільце лише з клавіатури */
   & a:focus, & button:focus, & .btn:focus, & .nav-link:focus, & .vns2-chip:focus, & .vns2-seg button:focus { box-shadow: none !important; outline: none !important; }
   & a:focus-visible, & button:focus-visible, & .btn:focus-visible, & .nav-link:focus-visible, & [tabindex]:focus-visible { outline: 2px solid var(--v-brand) !important; outline-offset: 2px; box-shadow: none !important; }
-  & .vns2-nav a:focus, & .vns2-nav a:active { background-clip: padding-box; }
+  & .vns2-nav a, & .vns2-nav a:focus, & .vns2-nav a:active, & .vns2-nav a:focus-visible { outline: none !important; box-shadow: none !important; border: 0 !important; }
+  & .vns2-nav a:focus-visible { box-shadow: inset 0 0 0 2px var(--v-brand) !important; }
+  & .vns2-nav a:active { background: var(--v-brand-soft); }
   & nav.navbar .navbar-nav.d-none.d-md-flex { display: none !important; } /* старий перемикач мови — переносимо в меню */
 
   /* ---------- заголовок сторінки ---------- */
