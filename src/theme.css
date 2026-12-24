@@ -451,6 +451,18 @@
   &[data-vns-theme="dark"] .table, &[data-vns-theme="dark"] .generaltable { --bs-table-bg: transparent; --bs-table-color: var(--v-ink); --bs-table-striped-bg: var(--v-sunk); --bs-table-striped-color: var(--v-ink); --bs-table-hover-bg: var(--v-sunk); color: var(--v-ink); }
   &[data-vns-theme="dark"] .form-control, &[data-vns-theme="dark"] .form-select, &[data-vns-theme="dark"] .custom-select { background-color: var(--v-sunk) !important; color: var(--v-ink) !important; border-color: var(--v-line2) !important; }
   &[data-vns-theme="dark"] .text-muted, &[data-vns-theme="dark"] .dimmed_text { color: var(--v-muted) !important; }
+  &[data-vns-theme="dark"] .vns2-df { background-color: var(--v-surface) !important; color: var(--v-ink) !important; border-color: var(--v-line) !important; }
+  /* таблиці й тести Moodle мають власні світлі фони — у темній темі прибираємо */
+  &[data-vns-theme="dark"] .generaltable td, &[data-vns-theme="dark"] .generaltable th, &[data-vns-theme="dark"] table.quizreviewsummary td, &[data-vns-theme="dark"] table.quizreviewsummary th, &[data-vns-theme="dark"] .quizattemptsummary td, &[data-vns-theme="dark"] .quizattemptsummary th { background-color: transparent !important; color: var(--v-ink) !important; border-color: var(--v-line) !important; }
+  &[data-vns-theme="dark"] table.quizreviewsummary th, &[data-vns-theme="dark"] .generaltable thead th { background-color: var(--v-sunk) !important; }
+  &[data-vns-theme="dark"] .generaltable tbody tr:hover > * { background-color: var(--v-sunk) !important; }
+  &[data-vns-theme="dark"] .que .info, &[data-vns-theme="dark"] .que .formulation, &[data-vns-theme="dark"] .que .outcome, &[data-vns-theme="dark"] .que .comment, &[data-vns-theme="dark"] .que .history, &[data-vns-theme="dark"] .que .specificfeedback, &[data-vns-theme="dark"] .que .generalfeedback, &[data-vns-theme="dark"] .que .rightanswer, &[data-vns-theme="dark"] #mod_quiz_navblock .qnbutton { background-color: var(--v-surface) !important; color: var(--v-ink) !important; border-color: var(--v-line) !important; }
+  &[data-vns-theme="dark"] .que .formulation { background-color: var(--v-brand-tint) !important; }
+  &[data-vns-theme="dark"] .que .outcome, &[data-vns-theme="dark"] .que .comment { background-color: var(--v-brass-soft) !important; }
+  &[data-vns-theme="dark"] .que .correct { background-color: var(--v-ok-soft) !important; }
+  &[data-vns-theme="dark"] .que .incorrect { background-color: var(--v-bad-soft) !important; }
+  &[data-vns-theme="dark"] .que .partiallycorrect { background-color: var(--v-warn-soft) !important; }
+  &[data-vns-theme="dark"] .que *, &[data-vns-theme="dark"] .que .formulation * { color: inherit; }
 
   /* ---------- адаптивність ---------- */
   /* дві колонки блоків на середньому екрані: обидві зліва, щоб основна частина мала місце */

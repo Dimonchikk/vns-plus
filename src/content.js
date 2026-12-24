@@ -82,7 +82,24 @@
     if (P.search) palette();
     if (P.dash) dash();
     institutes();
+    darkFix();
     deadlinesBadge();
+  }
+
+  /* ---------- темна тема: світлі фони, вшиті в CSS окремих модулів Moodle ---------- */
+  function darkFix() {
+    const run = () => {
+      if (root.dataset.vnsTheme !== 'dark' || !P.on) return;
+      const scope = $('#page') || document.body;
+      for (const e of scope.querySelectorAll('div, section, td, th, li, table, span.btn, p, fieldset, form, label, dl, dd, dt')) {
+        if (e.classList.contains('vns2-df') || e.closest('.vns2-nav, .vns2-pal, .vns2-dash, .vns2-csearch, .vns2-inst, .vns2-course') || e.offsetHeight < 12) continue;
+        const m = getComputedStyle(e).backgroundColor.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/);
+        if (m && (m[4] === undefined || +m[4] > .6) && +m[1] + +m[2] + +m[3] > 690) e.classList.add('vns2-df');
+      }
+    };
+    run();
+    let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(run, 400); }).observe(document.body, { childList: true, subtree: true });
+    matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => setTimeout(run, 50));
   }
 
   /* ---------- блок інститутів: замість широкої таблиці з прокруткою — сітка плиток ---------- */
