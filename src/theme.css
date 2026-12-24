@@ -80,6 +80,8 @@
   /* фокус: без квадратних рамок Moodle після кліку, акуратне кільце лише з клавіатури */
   & a:focus, & a.focus, & button:focus, & button.focus, & .btn:focus, & .btn.focus, & .nav-link:focus, & .nav-link.focus, & .nav-link:focus-visible, & .aabtn:focus, & .aabtn.focus, & [role="button"]:focus, & [role="button"].focus, & .vns2-chip:focus, & .vns2-seg button:focus { box-shadow: none !important; outline: none !important; }
   & [role="treeitem"].focus > :first-child, & [role="treeitem"]:focus > :first-child { box-shadow: none !important; }
+  & .aalink:focus, & .aalink.focus, & a.autolink:focus, & a.autolink.focus, & .arrow_link:focus, & .arrow_link.focus, & a:not([class]):focus, & a:not([class]).focus, & .activityinstance > a:focus { background-color: transparent !important; color: var(--v-brand) !important; }
+  & .overlay-icon-container { background: color-mix(in srgb, var(--v-canvas) 55%, transparent) !important; border-radius: var(--v-r); }
   & a:focus-visible, & button:focus-visible, & .btn:focus-visible, & .nav-link:focus-visible, & [tabindex]:focus-visible { outline: 2px solid var(--v-brand) !important; outline-offset: 2px; box-shadow: none !important; }
   & .vns2-nav a, & .vns2-nav a:focus, & .vns2-nav a:active, & .vns2-nav a:focus-visible { outline: none !important; box-shadow: none !important; border: 0 !important; }
   & .vns2-nav a:focus-visible { box-shadow: inset 0 0 0 2px var(--v-brand) !important; }
@@ -430,6 +432,17 @@
   & .vns2-pal .res a small { color: var(--v-muted); font-size: .8rem; }
   & .vns2-pal .res .h { padding: .7rem .8rem .3rem; font-size: .78rem; font-weight: 650; color: var(--v-muted); }
   & .vns2-pal .foot { border-top: 1px solid var(--v-line); padding: .55rem 1rem; font-size: .78rem; color: var(--v-muted); display: flex; gap: 1rem; flex-wrap: wrap; }
+
+  /* календар: сьогоднішній день і наведення */
+  & .calendarmonth td { border-color: var(--v-line) !important; transition: background .12s; }
+  & .calendarmonth td.weekend { background: color-mix(in srgb, var(--v-sunk) 55%, transparent); }
+  & .calendarmonth td.clickable:hover, & .calendarmonth td.day:hover { background: var(--v-brand-tint) !important; }
+  & .calendarmonth td.today, & .calendarmonth td.today:hover { background: var(--v-brand-soft) !important; box-shadow: inset 0 0 0 2px var(--v-brand); }
+  & .calendarmonth td.today .day-number-circle { display: inline-flex !important; align-items: center; gap: .4rem; width: auto !important; height: auto !important; min-width: 0; padding: .12rem .6rem !important; border-radius: 999px !important; background: var(--v-brand) !important; color: var(--v-surface) !important; font-weight: 700; line-height: 1.4; }
+  & .calendarmonth td.today .day-number { color: inherit !important; background: transparent !important; padding: 0 !important; width: auto !important; height: auto !important; display: inline !important; }
+  & .calendarmonth td.today .d-none .day-number-circle::after { content: "Сьогодні"; font-size: .72rem; font-weight: 650; }
+  & .calendarmonth ul li a { color: var(--v-ink2) !important; }
+  & .calendarmonth ul li a:hover { color: var(--v-brand) !important; }
 
   /* шапка діяльності (дати здачі) і світлі фони Moodle */
   & .activity-header { background: var(--v-surface) !important; border: 1px solid var(--v-line) !important; border-radius: var(--v-r) !important; box-shadow: var(--v-sh); padding: .9rem 1.2rem !important; color: var(--v-ink2); }
