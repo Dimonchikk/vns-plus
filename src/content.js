@@ -35,6 +35,19 @@
     const t = m < 60 ? `${m} хв` : h < 36 ? `${h} год` : `${dd} дн.`;
     return ms >= 0 ? `через ${t}` : `${t} тому`;
   }
+  /* категорії: однаковий колір для одного типу роботи */
+  const CATS = { mat: 'Матеріали', task: 'Завдання', lab: 'Лабораторні', test: 'Тести', talk: 'Обговорення' };
+  const ONE = { mat: 'Матеріал', task: 'Завдання', lab: 'Лабораторна', test: 'Тест', talk: 'Обговорення' };
+  const catOf = (mod, name) => {
+    if (!mod || mod === 'label' || mod === 'subsection') return '';
+    if (mod === 'quiz') return 'test';
+    if (/лаб(оратор)?/i.test(name || '')) return 'lab';
+    if (mod === 'assign' || mod === 'workshop') return 'task';
+    if (['forum', 'glossary', 'wiki', 'choice', 'feedback', 'chat', 'data', 'survey', 'questionnaire'].includes(mod)) return 'talk';
+    return 'mat';
+  };
+  const chipsHtml = (counts, sel) => `<button type="button" data-c="" class="vns2-chip${!sel ? ' on' : ''}" aria-pressed="${!sel}">Усе <b>${Object.values(counts).reduce((a, b) => a + b, 0)}</b></button>` +
+    Object.keys(CATS).filter(k => counts[k]).map(k => `<button type="button" data-c="${k}" class="vns2-chip k-${k}${sel === k ? ' on' : ''}" aria-pressed="${sel === k}"><i></i>${CATS[k]} <b>${counts[k]}</b></button>`).join('');
   const norm = s => String(s || '').toLowerCase().replace(/[ʼ’'`]/g, "'").replace(/\s+/g, ' ').trim();
   const loggedIn = () => !!$('#usernavigation .usermenu .userbutton, #usernavigation .usertext, .usermenu .avatars');
   const sesskey = () => ($('input[name=sesskey]') || {}).value || ($('a[href*="sesskey="]')?.href.match(/sesskey=([^&]+)/) || [])[1];
@@ -83,7 +96,7 @@
     brand.after(n);
   }
 
-  /* ---------- сторінка курсу: обкладинка і пошук у курсі ---------- */
+  /* ---------- сторінка курсу: обкладинка, кольори типів, фільтр і пошук ---------- */
   function coursePage() {
     const m = /^page-course-view-/.test(document.body.id) && document.body.className.match(/\bcourse-(\d+)\b/);
     if (!m) return;
@@ -91,22 +104,43 @@
     document.body.style.setProperty('--vc', colorFor(m[1]));
     if (!P.on || document.body.classList.contains('editing')) return;
     const content = $('.course-content'), acts = $$('li.activity', content || document);
-    if (!content || acts.length < 6 || $('.vns2-csearch')) return;
-    const box = document.createElement('div'); box.className = 'vns2-csearch';
-    box.innerHTML = `<input type="search" class="form-control" placeholder="Знайти в цьому курсі: лекцію, завдання, тест…" aria-label="Пошук у курсі"><span aria-live="polite"></span>`;
-    content.before(box);
-    const inp = $('input', box), info = $('span', box);
-    const items = acts.map(li => ({ li, text: norm(li.querySelector('.activityname, .instancename, .activity-altcontent')?.textContent || li.textContent) }));
-    const secs = $$('li.section.course-section', content);
-    inp.addEventListener('input', () => {
-      const q = norm(inp.value); let n = 0;
-      for (const it of items) { const ok = !q || it.text.includes(q); it.li.classList.toggle('vns2-hide', !ok); if (ok && q) n++; }
-      for (const s of secs) {
-        const any = !q || $$('li.activity', s).some(li => !li.classList.contains('vns2-hide'));
-        s.classList.toggle('vns2-hide', !any);
-        if (q && any) $$('.collapse', s).forEach(c => c.classList.add('show'));
+    if (!content || !acts.length || $('.vns2-csearch')) return;
+    const items = acts.map(li => {
+      const mod = (li.className.match(/modtype_(\w+)/) || [])[1] || '';
+      const nameEl = li.querySelector('.instancename'), name = (nameEl?.childNodes[0]?.textContent || li.querySelector('.activityname')?.textContent || '').trim();
+      const k = catOf(mod, name);
+      if (k) {
+        li.classList.add('vns2-c-' + k);
+        const t = li.querySelector('.activityname'); if (t && !t.querySelector('.vns2-tag')) t.insertAdjacentHTML('beforeend', `<span class="vns2-tag k-${k}">${ONE[k]}</span>`);
       }
-      info.textContent = q ? (n ? `знайдено: ${n}` : 'нічого не знайдено') : '';
+      return { li, k, text: norm(li.querySelector('.activityname, .instancename, .activity-altcontent')?.textContent || li.textContent) };
+    });
+    const counts = {}; items.forEach(it => { if (it.k) counts[it.k] = (counts[it.k] || 0) + 1; });
+    if (acts.length < 4 && Object.keys(counts).length < 2) return;
+    const box = document.createElement('div'); box.className = 'vns2-csearch';
+    box.innerHTML = `<div class="vns2-crow"><input type="search" class="form-control" placeholder="Знайти в цьому курсі: лекцію, завдання, тест…" aria-label="Пошук у курсі"><span class="info" aria-live="polite"></span></div>
+      <div class="vns2-chips" role="group" aria-label="Показати лише">${chipsHtml(counts, '')}</div>`;
+    content.before(box);
+    const inp = $('input', box), info = $('.info', box), secs = $$('li.section.course-section', content);
+    let sel = '';
+    const run = () => {
+      const q = norm(inp.value); let n = 0;
+      for (const it of items) {
+        const ok = (!q || it.text.includes(q)) && (!sel || it.k === sel);
+        it.li.classList.toggle('vns2-hide', !ok); if (ok && (q || sel)) n++;
+      }
+      for (const s of secs) {
+        const any = !(q || sel) || $$('li.activity', s).some(li => !li.classList.contains('vns2-hide'));
+        s.classList.toggle('vns2-hide', !any);
+        if ((q || sel) && any) $$('.collapse', s).forEach(c => c.classList.add('show'));
+      }
+      info.textContent = q || sel ? (n ? `показано: ${n}` : 'нічого не знайдено') : '';
+    };
+    inp.addEventListener('input', run);
+    box.querySelector('.vns2-chips').addEventListener('click', e => {
+      const b = e.target.closest('.vns2-chip'); if (!b) return;
+      sel = sel === b.dataset.c ? '' : b.dataset.c;
+      box.querySelector('.vns2-chips').innerHTML = chipsHtml(counts, sel); run();
     });
   }
 
@@ -206,23 +240,26 @@
   function openPalette() {
     if (!pal) {
       pal = document.createElement('div'); pal.className = 'vns2-pal'; pal.hidden = true;
-      pal.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="Пошук по ВНС"><input type="search" placeholder="Назва лекції, завдання, тесту або курсу…" aria-label="Що шукаємо" autocomplete="off"><div class="res" role="listbox"></div>
+      pal.innerHTML = `<div class="box" role="dialog" aria-modal="true" aria-label="Пошук по ВНС"><input type="search" placeholder="Назва лекції, завдання, тесту або курсу…" aria-label="Що шукаємо" autocomplete="off"><div class="vns2-chips pc" role="group" aria-label="Тип"></div><div class="res" role="listbox"></div>
         <div class="foot"><span>↑ ↓ вибрати</span><span>Enter відкрити</span><span>Esc закрити</span><a href="#" data-r style="margin-left:auto">Оновити список</a></div></div>`;
       document.body.append(pal);
       const inp = $('input', pal), res = $('.res', pal);
-      let sel = 0;
+      let sel = 0, pcat = '';
+      const chips = $('.vns2-chips', pal);
+      chips.addEventListener('click', e => { const b = e.target.closest('.vns2-chip'); if (!b) return; pcat = pcat === b.dataset.c ? '' : b.dataset.c; show(); inp.focus(); });
       const mark = () => { const l = $$('a', res); l.forEach((a, i) => a.classList.toggle('sel', i === sel)); l[sel]?.scrollIntoView({ block: 'nearest' }); };
       const show = () => {
         const words = norm(inp.value).split(' ').filter(Boolean);
         const cs = coursesList.filter(c => !c.past);
-        const cm = words.length ? cs.filter(c => words.every(w => norm(c.name + ' ' + c.short).includes(w))).slice(0, 5) : cs.slice(0, 8);
+        if (index) { const cnt = {}; index.forEach(x => { const k = catOf(x.m, x.t); if (k) cnt[k] = (cnt[k] || 0) + 1; }); chips.innerHTML = chipsHtml(cnt, pcat); } else chips.innerHTML = '';
+        const cm = pcat ? [] : words.length ? cs.filter(c => words.every(w => norm(c.name + ' ' + c.short).includes(w))).slice(0, 5) : cs.slice(0, 8);
         let html = cm.length ? `<div class="h">Курси</div>` + cm.map(c => `<a href="${esc(c.url)}" role="option"><span class="ic">📚</span><span><b>${esc(c.name)}</b><small>${esc(c.short || '')}</small></span></a>`).join('') : '';
-        if (words.length) {
-          html += `<div class="h">Матеріали й завдання</div>`;
+        if (words.length || pcat) {
+          html += `<div class="h">${pcat ? CATS[pcat] + ' з усіх курсів' : 'Матеріали й завдання'}</div>`;
           if (!index) html += `<p class="vns2-empty" style="padding:.3rem .8rem">Збираємо список із ваших курсів. Це потрібно лише раз і триває кілька секунд…</p>`;
           else {
-            const hits = index.filter(x => words.every(w => norm(x.t + ' ' + x.c + ' ' + x.s).includes(w))).slice(0, 30);
-            html += hits.map(x => `<a href="${esc(x.u)}" role="option"><span class="ic">${ICON[x.m] || '📄'}</span><span><b>${esc(x.t)}</b><small>${esc(x.c)}${x.s ? ' · ' + esc(x.s) : ''}</small></span></a>`).join('')
+            const hits = index.filter(x => (!pcat || catOf(x.m, x.t) === pcat) && words.every(w => norm(x.t + ' ' + x.c + ' ' + x.s).includes(w))).slice(0, pcat ? 80 : 30);
+            html += hits.map(x => { const k = catOf(x.m, x.t); return `<a href="${esc(x.u)}" role="option"><span class="ic">${ICON[x.m] || '📄'}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.c)}${x.s ? ' · ' + esc(x.s) : ''}</small></span>${k ? `<span class="vns2-tag k-${k}">${ONE[k]}</span>` : ''}</a>`; }).join('')
               || '<p class="vns2-empty" style="padding:.3rem .8rem">Нічого не знайдено. Спробуйте інше слово.</p>';
           }
         } else if (!cm.length) html = '<p class="vns2-empty" style="padding:.8rem">Почніть вводити назву.</p>';
@@ -243,8 +280,8 @@
         if (!index && !indexing) indexing = buildIndex().then(i => { index = i; indexing = null; show(); }).catch(() => { indexing = null; });
       };
       $('[data-r]', pal).addEventListener('click', e => { e.preventDefault(); ['index', 'courses', 'ev'].forEach(k => localStorage.removeItem('vns2:' + k)); index = null; coursesP = null; loadAll(); show(); });
-      pal.__load = loadAll; pal.__show = show;
+      pal.__load = loadAll; pal.__show = show; pal.__reset = () => { pcat = ''; };
     }
-    pal.hidden = false; const inp = $('input', pal); inp.value = ''; pal.__load(); pal.__show(); setTimeout(() => inp.focus(), 0);
+    pal.hidden = false; const inp = $('input', pal); inp.value = ''; pal.__reset?.(); pal.__load(); pal.__show(); setTimeout(() => inp.focus(), 0);
   }
 })();

@@ -24,7 +24,7 @@ def course(cid):
         secs = [F.section(k, n, [act(100 * k + j, 'assign' if ('Практична' in t or 'Лабораторна' in t or 'Курсовий' in t) else 'quiz' if 'Тест' in t else 'resource', t, 'assessment' if ('Практична' in t or 'Лабораторна' in t or 'Тест' in t or 'Курсовий' in t) else 'content') for j, t in enumerate(ts)]) for k, (n, ts) in enumerate(TOPICS[cid])]
         return F.page('page-course-view-topics', f'format-topics path-course path-course-view course-{cid}', 'Курс', f'<div class="course-content"><ul class="topics section-list">{"".join(secs)}</ul></div>')
     s = [F.section(0, 'Загальне', [act(1, 'forum', 'Оголошення викладача', 'collaboration'), act(2, 'page', 'Відомості про викладачів'), act(3, 'resource', 'Робоча програма навчальної дисципліни'), act(4, 'glossary', 'Терміни та визначення', 'collaboration')]),
-         F.section(1, 'Розділ 1. Металеві конструкції', [act(10, 'resource', 'Лекція 1.1. Навантаження і впливи'), act(11, 'resource', 'Лекція 1.2. Сталі та їх властивості'), act(12, 'assign', 'Практична робота 1. Збір навантажень', 'assessment'), act(13, 'quiz', 'Тест: Модуль 1', 'assessment')]),
+         F.section(1, 'Розділ 1. Металеві конструкції', [act(10, 'resource', 'Лекція 1.1. Навантаження і впливи'), act(11, 'resource', 'Лекція 1.2. Сталі та їх властивості'), act(12, 'assign', 'Практична робота 1. Збір навантажень', 'assessment'), act(13, 'quiz', 'Тест: Модуль 1', 'assessment'), act(14, 'assign', 'Лабораторна робота 1. Випробування сталевої балки', 'assessment')]),
          F.section(2, 'Розділ 2. Залізобетонні конструкції', [act(20, 'resource', 'Лекція 2.1. Згинальні елементи'), act(21, 'folder', 'Нормативні документи (ДБН)'), act(22, 'assign', 'Курсовий проєкт', 'assessment')])]
     main = f'<div class="course-content"><ul class="topics section-list">{"".join(s)}</ul></div>'
     return F.page('page-course-view-topics', f'format-topics path-course path-course-view course-{cid}', 'Будівельні конструкції', main, F.NEWS.replace('Фоменко Андрій', 'Викладач курсу').replace('Регламентні роботи', 'Консультація перенесена на пʼятницю'))
@@ -51,11 +51,25 @@ with sync_playwright() as p:
     eid = sw.url.split('/')[2]
     pg = ctx.new_page()
     pg.goto('https://vns.lpnu.ua/my/'); pg.wait_for_timeout(1500); pg.screenshot(path=f'{OUT}/dashboard.png')
+    pg.locator('.vns2-grid').screenshot(path=f'{OUT}/crop-deadlines.png')
+    pg.evaluate("scrollTo(0, document.querySelector('.vns2-tools').getBoundingClientRect().top + scrollY - 100)"); pg.wait_for_timeout(200)
+    b=pg.evaluate("(()=>{const a=document.querySelector('.vns2-tools').getBoundingClientRect(),c=document.querySelector('.vns2-courses').getBoundingClientRect();return {x:c.x-16,y:a.y-16,width:c.width+32,height:c.bottom-a.y+32}})()")
+    pg.screenshot(path=f'{OUT}/crop-courses.png', clip=b)
     pg.keyboard.press('Control+k'); pg.wait_for_timeout(300); pg.keyboard.type('лекція'); pg.wait_for_timeout(1500); pg.screenshot(path=f'{OUT}/search.png')
+    pg.locator('.vns2-pal .box').screenshot(path=f'{OUT}/crop-search.png')
+    pg.fill('.vns2-pal input', ''); pg.click('.vns2-pal .vns2-chip.k-test'); pg.wait_for_timeout(400)
+    pg.locator('.vns2-pal .box').screenshot(path=f'{OUT}/crop-tests.png')
     pg.keyboard.press('Escape')
     pg.goto('https://vns.lpnu.ua/course/view.php?id=10518'); pg.wait_for_timeout(1000); pg.screenshot(path=f'{OUT}/course.png')
+    pg.wait_for_timeout(200)
+    b=pg.evaluate("(()=>{const a=document.querySelector('.vns2-csearch').getBoundingClientRect();const l=document.querySelectorAll('li.section.course-section')[1].getBoundingClientRect();return {x:a.x-16,y:a.y-16,width:a.width+32,height:l.bottom-a.y+32}})()")
+    pg.screenshot(path=f'{OUT}/crop-course.png', clip=b)
+    pg.click('.vns2-chip.k-test'); pg.wait_for_timeout(300)
+    b=pg.evaluate("(()=>{const a=document.querySelector('.vns2-csearch').getBoundingClientRect();const l=[...document.querySelectorAll('li.section.course-section:not(.vns2-hide)')].pop().getBoundingClientRect();return {x:a.x-16,y:a.y-16,width:a.width+32,height:l.bottom-a.y+32}})()")
+    pg.screenshot(path=f'{OUT}/crop-course-tests.png', clip=b); pg.click('.vns2-chip[data-c=""]')
     pp = ctx.new_page(); pp.set_viewport_size({'width': 362, 'height': 600}); pp.goto(f'chrome-extension://{eid}/popup/popup.html'); pp.wait_for_timeout(300)
     pp.click('[data-theme=dark]'); pg.wait_for_timeout(500); pg.bring_to_front(); pg.screenshot(path=f'{OUT}/course-dark.png')
+    pg.goto('https://vns.lpnu.ua/my/'); pg.wait_for_timeout(1500); pg.locator('.vns2-grid').screenshot(path=f'{OUT}/crop-dark.png')
     pp.click('[data-theme=light]'); pp.wait_for_timeout(200); pp.screenshot(path=f'{OUT}/popup.png', full_page=True)
     m = ctx.new_page(); m.set_viewport_size({'width': 390, 'height': 844}); m.goto('https://vns.lpnu.ua/my/'); m.wait_for_timeout(1500); m.screenshot(path=f'{OUT}/mobile.png')
     ctx.close()

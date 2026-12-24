@@ -20,7 +20,7 @@ def section(i, name, acts):
 <div class="content course-content-item-content collapse show"><ul class="section m-0 p-0 img-text d-block">{''.join(acts)}</ul></div></div></li>'''
 def course(cid, title):
     s = [section(0, 'Загальне', [act(1, 'forum', 'Новини', 'collaboration'), act(2, 'page', 'Відомості про викладачів'), act(3, 'resource', 'Робоча програма')]),
-         section(1, 'Розділ 1. Металеві конструкції', [act(10, 'resource', 'Лекція 1.1. Навантаження і впливи'), act(11, 'resource', 'Лекція 1.2'), act(12, 'assign', 'Практична робота 1', 'assessment'), act(13, 'quiz', 'Тест модуль 1', 'assessment')]),
+         section(1, 'Розділ 1. Металеві конструкції', [act(10, 'resource', 'Лекція 1.1. Навантаження і впливи'), act(11, 'resource', 'Лекція 1.2'), act(12, 'assign', 'Практична робота 1', 'assessment'), act(13, 'quiz', 'Тест модуль 1', 'assessment'), act(14, 'assign', 'Лабораторна робота 1', 'assessment')]),
          section(2, 'Розділ 2. Залізобетон', [act(20, 'resource', 'Лекція 2.1. Згинальні елементи'), act(21, 'folder', 'Нормативні документи'), act(22, 'assign', 'Курсовий проєкт', 'assessment')])]
     main = f'<div class="course-content"><ul class="topics section-list">{"".join(s)}</ul></div>'
     return page(f'page-course-view-topics', f'format-topics path-course path-course-view course-{cid}', title, main, NEWS)

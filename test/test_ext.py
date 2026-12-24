@@ -60,9 +60,14 @@ with sync_playwright() as p:
     check('курс: обкладинка-креслення', pg.evaluate("document.body.classList.contains('vns2-coursepage')") and pg.evaluate("getComputedStyle(document.querySelector('#page-header .card')).backgroundImage").startswith('linear-gradient'))
     check('курс: «Мої курси» активні в меню', pg.locator('.vns2-nav a.on').inner_text() == 'Мої курси')
     pg.fill('.vns2-csearch input', 'лекція 2'); 
-    check('пошук у курсі: фільтрує', pg.locator('li.activity:not(.vns2-hide)').count() == 1 and 'знайдено: 1' in pg.inner_text('.vns2-csearch'))
+    check('пошук у курсі: фільтрує', pg.locator('li.activity:not(.vns2-hide)').count() == 1 and 'показано: 1' in pg.inner_text('.vns2-csearch'))
     check('пошук у курсі: ховає порожні розділи', pg.locator('li.section.course-section:not(.vns2-hide)').count() == 1)
     pg.fill('.vns2-csearch input', ''); check('пошук у курсі: скидання', pg.locator('li.activity.vns2-hide').count() == 0)
+    check('кольори: тест/лаб/завдання/матеріал', pg.locator('li.vns2-c-test').count()==1 and pg.locator('li.vns2-c-lab').count()==1 and pg.locator('li.vns2-c-task').count()==2 and pg.locator('li.vns2-c-mat').count()>=5)
+    check('кольори: мітка типу', pg.locator('li.vns2-c-lab .vns2-tag').inner_text()=='Лабораторна')
+    pg.click('.vns2-chip.k-test'); check('фільтр Тести', pg.locator('li.activity:not(.vns2-hide)').count()==1 and pg.locator('li.vns2-c-test:not(.vns2-hide)').count()==1)
+    pg.click('.vns2-chip.k-test'); check('фільтр знято повторним кліком', pg.locator('li.activity.vns2-hide').count()==0)
+    pg.click('.vns2-chip.k-task'); n=pg.locator('li.activity:not(.vns2-hide)').count(); pg.click('.vns2-chip[data-c=""]'); check('фільтр Завдання і «Усе»', n==2 and pg.locator('li.activity.vns2-hide').count()==0)
     pg.screenshot(path='/tmp/ext_course.png', full_page=True)
     # значок
     pg.wait_for_timeout(400)

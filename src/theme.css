@@ -333,13 +333,37 @@
   & .vns2-quick a:hover { border-color: var(--v-brand); color: var(--v-brand); }
   & .vns2-course.past { opacity: .72; }
 
+  /* кольори типів робіт: матеріали, завдання, лабораторні, тести, обговорення */
+  --k-mat: #2B5FD9; --k-mat-soft: #E7EEFB; --k-task: #C26A00; --k-task-soft: #FCEFD9; --k-lab: #0B8576; --k-lab-soft: #DDF4F0;
+  --k-test: #7A3BD1; --k-test-soft: #EFE6FB; --k-talk: #5F6B7E; --k-talk-soft: #ECEEF2;
+  &[data-vns-theme="dark"] { --k-mat: #8BA8FF; --k-mat-soft: #1C2843; --k-task: #F2B35B; --k-task-soft: #3A2A12; --k-lab: #4FD1BD; --k-lab-soft: #11332F; --k-test: #C49BFF; --k-test-soft: #2C1F45; --k-talk: #AAB4C3; --k-talk-soft: #232C3B; }
+  & li.activity[class*="vns2-c-"] .activity-item { box-shadow: inset 3px 0 0 var(--kc); border-radius: 4px 13px 13px 4px; }
+  & li.activity[class*="vns2-c-"] .activityiconcontainer { background-color: var(--kcs) !important; }
+  & li.vns2-c-mat { --kc: var(--k-mat); --kcs: var(--k-mat-soft); } & li.vns2-c-task { --kc: var(--k-task); --kcs: var(--k-task-soft); }
+  & li.vns2-c-lab { --kc: var(--k-lab); --kcs: var(--k-lab-soft); } & li.vns2-c-test { --kc: var(--k-test); --kcs: var(--k-test-soft); }
+  & li.vns2-c-talk { --kc: var(--k-talk); --kcs: var(--k-talk-soft); }
+  & .vns2-tag { display: inline-flex; align-items: center; margin-left: .55rem; padding: .1rem .55rem; border-radius: 999px; font-size: .74rem; font-weight: 650; line-height: 1.5; vertical-align: .1em; white-space: nowrap; background: var(--kcs); color: var(--kc); }
+  & .vns2-tag.k-mat, & .vns2-chip.k-mat { --kc: var(--k-mat); --kcs: var(--k-mat-soft); } & .vns2-tag.k-task, & .vns2-chip.k-task { --kc: var(--k-task); --kcs: var(--k-task-soft); }
+  & .vns2-tag.k-lab, & .vns2-chip.k-lab { --kc: var(--k-lab); --kcs: var(--k-lab-soft); } & .vns2-tag.k-test, & .vns2-chip.k-test { --kc: var(--k-test); --kcs: var(--k-test-soft); }
+  & .vns2-tag.k-talk, & .vns2-chip.k-talk { --kc: var(--k-talk); --kcs: var(--k-talk-soft); }
+  & .activityname { display: inline-flex; flex-wrap: wrap; align-items: center; row-gap: .2rem; }
+  & .vns2-chips { display: flex; flex-wrap: wrap; gap: .45rem; }
+  & .vns2-chip { --kc: var(--v-ink2); --kcs: var(--v-sunk); display: inline-flex; align-items: center; gap: .45rem; border: 1px solid var(--v-line); background: var(--v-surface); color: var(--v-ink); border-radius: 999px; padding: .38rem .8rem; font: inherit; font-size: .88rem; font-weight: 600; cursor: pointer; transition: background .12s, border-color .12s; }
+  & .vns2-chip i { width: .62rem; height: .62rem; border-radius: 50%; background: var(--kc); }
+  & .vns2-chip b { font-weight: 650; color: var(--v-muted); font-size: .8rem; }
+  & .vns2-chip:hover { border-color: var(--kc); }
+  & .vns2-chip.on { background: var(--kcs); border-color: var(--kc); color: var(--kc); }
+  & .vns2-chip.on b { color: inherit; }
+  & .vns2-chip:not([class*="k-"]).on { background: var(--v-ink); border-color: var(--v-ink); color: var(--v-surface); }
+
   /* пошук у курсі */
-  & .vns2-csearch { display: flex; gap: .6rem; align-items: center; margin: 0 0 1rem; position: sticky; top: calc(var(--v-nav-h) + .5rem); z-index: 5; }
+  & .vns2-csearch { display: flex; flex-direction: column; gap: .7rem; margin: 0 0 1rem; position: sticky; top: calc(var(--v-nav-h) + .5rem); z-index: 5; background: color-mix(in srgb, var(--v-canvas) 88%, transparent); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); padding: .5rem; margin-inline: -.5rem; border-radius: 18px; }
+  & .vns2-csearch .vns2-crow { display: flex; gap: .6rem; align-items: center; margin: 0; }
   & .vns2-csearch input { flex: 1; min-width: 0; height: 2.9rem; padding-left: 2.6rem !important; box-shadow: var(--v-sh2);
     background: var(--v-surface) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='18' fill='none' stroke='%23667085' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='8' cy='8' r='6'/%3E%3Cpath d='m13 13 4 4'/%3E%3C/svg%3E") no-repeat .9rem center !important; }
   & ::placeholder { color: var(--v-faint) !important; opacity: 1; }
   & ul.topics, & ul.weeks, & ul.section, & .course-content ul { list-style: none; padding-left: 0; }
-  & .vns2-csearch span { color: var(--v-muted); font-size: .86rem; white-space: nowrap; }
+  & .vns2-csearch .info { color: var(--v-muted); font-size: .86rem; white-space: nowrap; }
   & .vns2-hide { display: none !important; }
   & mark.vns2-hl { background: var(--v-brass-soft); color: inherit; border-radius: 4px; padding: 0 .1em; }
 
@@ -357,6 +381,10 @@
   & .vns2-pal .res a img { width: 22px; height: 22px; flex: none; }
   & .vns2-pal .res a .ic { width: 22px; text-align: center; flex: none; }
   & .vns2-pal .res a b { font-weight: 600; display: block; }
+  & .vns2-pal .res a .tx { flex: 1; min-width: 0; }
+  & .vns2-pal .vns2-chips.pc { padding: .65rem 1rem; border-bottom: 1px solid var(--v-line); }
+  & .vns2-pal .vns2-chips.pc:empty { display: none; }
+  & .vns2-pal .vns2-chip { font-size: .82rem; padding: .3rem .7rem; }
   & .vns2-pal .res a small { color: var(--v-muted); font-size: .8rem; }
   & .vns2-pal .res .h { padding: .7rem .8rem .3rem; font-size: .78rem; font-weight: 650; color: var(--v-muted); }
   & .vns2-pal .foot { border-top: 1px solid var(--v-line); padding: .55rem 1rem; font-size: .78rem; color: var(--v-muted); display: flex; gap: 1rem; flex-wrap: wrap; }
@@ -382,6 +410,8 @@
   /* ---------- темна тема: перефарбування жорстко заданих кольорів Moodle ---------- */
   &[data-vns-theme="dark"] {
     & .text-dark, & .text-body { color: var(--v-ink) !important; }
+    & .btn-primary, & .vns2-next .btn-primary { background: #4A6CF0 !important; border-color: #4A6CF0 !important; color: #fff !important; }
+    & .btn-primary:hover { background: #5B7BFF !important; border-color: #5B7BFF !important; }
     & .list-group-item { background: var(--v-surface); color: var(--v-ink); border-color: var(--v-line); }
     & .nav-tabs .nav-link.active, & .nav-pills .nav-link.active { background: var(--v-brand-soft); color: var(--v-brand-ink); border-color: var(--v-line); }
     & .nav-tabs { border-color: var(--v-line); }
