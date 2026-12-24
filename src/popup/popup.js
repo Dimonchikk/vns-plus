@@ -1,6 +1,7 @@
 const DEF = { on: true, theme: 'light', size: 0, dash: true, search: true };
 const $ = s => document.querySelector(s);
 chrome.storage.sync.get(DEF, p => {
+  if (p.theme !== 'dark') p.theme = 'light';
   const draw = () => {
     $('#on').checked = p.on; $('#dash').checked = p.dash; $('#search').checked = p.search;
     $('#opts').classList.toggle('off', !p.on);

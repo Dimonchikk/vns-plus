@@ -10,7 +10,7 @@
 
   const apply = () => {
     root.classList.toggle('vns2-off', !P.on);
-    const dark = P.theme === 'dark' || (P.theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
+    const dark = P.theme === 'dark';
     root.dataset.vnsTheme = dark ? 'dark' : 'light';
     root.dataset.vnsSize = String(P.size || 0);
   };
