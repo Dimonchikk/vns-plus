@@ -89,17 +89,29 @@
   /* ---------- темна тема: світлі фони, вшиті в CSS окремих модулів Moodle ---------- */
   function darkFix() {
     const run = () => {
-      if (root.dataset.vnsTheme !== 'dark' || !P.on) return;
+      if (root.dataset.vnsTheme !== 'dark' || !P.on) { for (const e of $$('[data-vns2c]')) { const o = e.dataset.vns2c; o === '-' ? e.style.removeProperty('color') : e.style.setProperty('color', o); delete e.dataset.vns2c; } return; }
       const scope = $('#page') || document.body;
-      for (const e of scope.querySelectorAll('div, section, td, th, li, table, span.btn, p, fieldset, form, label, dl, dd, dt')) {
+      for (const e of scope.querySelectorAll('div, section, td, th, li, table, span[style], span.btn, font, mark, p, fieldset, form, label, dl, dd, dt')) {
         if (e.classList.contains('vns2-df') || e.closest('.vns2-nav, .vns2-pal, .vns2-dash, .vns2-csearch, .vns2-inst, .vns2-course') || e.offsetHeight < 12) continue;
         const m = getComputedStyle(e).backgroundColor.match(/rgba?\((\d+), (\d+), (\d+)(?:, ([\d.]+))?/);
         if (m && (m[4] === undefined || +m[4] > .6) && +m[1] + +m[2] + +m[3] > 690) e.classList.add('vns2-df');
+      }
+      /* темний текст викладача (червоний, синій, чорний) — світліший відтінок того самого кольору */
+      for (const e of scope.querySelectorAll('[style*="color"], font[color]')) {
+        if (e.dataset.vns2c || e.closest('.vns2-nav, .vns2-pal, .vns2-dash, .vns2-inst, .vns2-course')) continue;
+        const m = getComputedStyle(e).color.match(/(\d+), (\d+), (\d+)/); if (!m) continue;
+        let [r, g, b] = m.slice(1).map(n => n / 255);
+        const mx = Math.max(r, g, b), mn = Math.min(r, g, b), l = (mx + mn) / 2;
+        const lum = .2126 * r + .7152 * g + .0722 * b; if (lum > .42) continue;
+        let h = 0, s = 0; const d = mx - mn;
+        if (d) { s = d / (1 - Math.abs(2 * l - 1)); h = mx === r ? ((g - b) / d) % 6 : mx === g ? (b - r) / d + 2 : (r - g) / d + 4; h = Math.round(h * 60 + 360) % 360; }
+        e.dataset.vns2c = e.style.getPropertyValue('color') || '-'; e.style.setProperty('color', s < .15 ? 'var(--v-ink)' : `hsl(${h} ${Math.round(Math.min(s, .85) * 100)}% 72%)`, 'important');
       }
     };
     run();
     let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(run, 400); }).observe(document.body, { childList: true, subtree: true });
     matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', () => setTimeout(run, 50));
+    if (hasChrome) chrome.storage.onChanged.addListener(() => setTimeout(run, 150));
   }
 
   /* ---------- блок інститутів: замість широкої таблиці з прокруткою — сітка плиток ---------- */
@@ -139,6 +151,10 @@
     if (!m) return;
     document.body.classList.add('vns2-coursepage');
     document.body.style.setProperty('--vc', colorFor(m[1]));
+    /* декоративні лінії з підкреслень у написах викладача */
+    for (const el of $$('li.modtype_label p, li.modtype_label div, li.modtype_label span, li.modtype_label hr')) {
+      if (el.tagName === 'HR' || (/^[\s_\-—–=.]{8,}$/.test(el.textContent) && !el.querySelector('img'))) el.classList.add('vns2-rule');
+    }
     if (!P.on || document.body.classList.contains('editing')) return;
     const content = $('.course-content'), acts = $$('li.activity', content || document);
     if (!content || !acts.length || $('.vns2-csearch')) return;

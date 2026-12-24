@@ -241,6 +241,8 @@
   }
   & .activityiconcontainer img.activityicon, & .activityiconcontainer .icon { filter: none; width: 22px !important; height: 22px !important; max-width: none; margin: 0 !important; }
   & .activityiconcontainer.content { background-color: #E7EEFB !important; }
+  &[data-vns-theme="dark"] .activityiconcontainer img.activityicon, &[data-vns-theme="dark"] .activityiconcontainer .icon { filter: brightness(0) invert(.9) !important; }
+  & .vns2-rule { display: none !important; }
   & .activityiconcontainer.assessment { background-color: var(--v-brass-soft) !important; }
   & .activityiconcontainer.collaboration { background-color: var(--v-ok-soft) !important; }
   & .activityiconcontainer.communication { background-color: #F1E9FB !important; }
