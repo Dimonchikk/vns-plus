@@ -155,7 +155,7 @@
       <div class="vns2-grid"><div class="vns2-card vns2-next" id="vns2Next"><span class="lbl">Найважливіше зараз</span><p class="vns2-empty">Завантажуємо…</p></div>
       <div class="vns2-card"><h3>⏰ Дедлайни <a class="more" href="/calendar/view.php?view=upcoming">Усі в календарі</a></h3><div id="vns2Ev"><p class="vns2-empty">Завантажуємо…</p></div></div></div>
       <div class="vns2-quick"><a href="/grade/report/overview/index.php">⭐ Мої оцінки</a><a href="/calendar/view.php?view=month">📅 Календар місяця</a><a href="/message/index.php">💬 Повідомлення</a><a href="/user/files.php">🗂️ Особисті файли</a>${P.search ? '<a href="#" data-vns2-search>🔎 Пошук по всіх курсах</a>' : ''}</div>
-      <div class="vns2-tools"><div class="vns2-sec-title">Мої курси</div><div class="vns2-seg" role="group" aria-label="Які курси показати"><button type="button" data-f="now" class="on">Поточні</button><button type="button" data-f="all">Усі</button><button type="button" data-f="past">Минулі</button></div></div>
+      <div class="vns2-tools"><div class="vns2-sec-title">Мої курси</div><div class="vns2-seg" role="group" aria-label="Які курси показати"><button type="button" data-f="all" class="on">Усі</button><button type="button" data-f="now">Поточні</button><button type="button" data-f="past">Минулі</button></div></div>
       <div class="vns2-courses" id="vns2Courses"><p class="vns2-empty">Завантажуємо…</p></div>`;
     main.prepend(box);
     $('[data-vns2-search]', box)?.addEventListener('click', e => { e.preventDefault(); openPalette(); });
@@ -183,8 +183,10 @@
         <span class="bd"><b>${esc(c.name)}</b><small>${esc(c.short || '')}</small>${c.progress != null ? `<small>Пройдено ${c.progress}%</small><span class="vns2-bar"><i style="width:${c.progress}%"></i></span>` : ''}</span></a>`).join('')
         || `<p class="vns2-empty">${f === 'past' ? 'Минулих курсів немає.' : 'Курсів немає.'}</p>`;
     };
-    $$('.vns2-seg button', box).forEach(b => b.addEventListener('click', () => { $$('.vns2-seg button', box).forEach(x => x.classList.toggle('on', x === b)); draw(b.dataset.f); }));
-    try { cs = await getCourses(); draw('now'); } catch (e) { cBox.innerHTML = '<p class="vns2-empty">Не вдалося завантажити курси.</p>'; }
+    $$('.vns2-seg button', box).forEach(b => b.addEventListener('click', () => { $$('.vns2-seg button', box).forEach(x => x.classList.toggle('on', x === b)); draw(b.dataset.f); try { localStorage.setItem('vns2:cf', b.dataset.f); } catch (e) {} }));
+    let f0 = 'all'; try { f0 = localStorage.getItem('vns2:cf') || 'all'; } catch (e) {}
+    $$('.vns2-seg button', box).forEach(x => x.classList.toggle('on', x.dataset.f === f0));
+    try { cs = await getCourses(); draw(f0); } catch (e) { cBox.innerHTML = '<p class="vns2-empty">Не вдалося завантажити курси.</p>'; }
   }
 
   async function upcoming() {
@@ -216,8 +218,8 @@
   const ICON = { assign: '📝', quiz: '✅', forum: '💬', resource: '📄', folder: '📁', url: '🔗', page: '📃', glossary: '📖', choice: '🗳️', feedback: '📋', wiki: '🧩', lesson: '📘', workshop: '👥', bigbluebuttonbn: '🎥', h5pactivity: '🧪', scorm: '📦', book: '📚', data: '🗃️' };
 
   async function buildIndex() {
-    const cached = cache.get('index', 6 * 3600e3); if (cached) return cached;
-    const cs = (await getCourses()).filter(c => !c.past), out = [];
+    const cached = cache.get('index2', 6 * 3600e3); if (cached) return cached;
+    const cs = await getCourses(), out = [];
     await Promise.all(cs.map(async c => {
       try {
         const html = await (await fetch(`/course/view.php?id=${c.id}`, { credentials: 'same-origin' })).text();
@@ -234,7 +236,7 @@
         }
       } catch (e) {}
     }));
-    cache.set('index', out); return out;
+    cache.set('index2', out); return out;
   }
 
   function openPalette() {
@@ -250,7 +252,7 @@
       const mark = () => { const l = $$('a', res); l.forEach((a, i) => a.classList.toggle('sel', i === sel)); l[sel]?.scrollIntoView({ block: 'nearest' }); };
       const show = () => {
         const words = norm(inp.value).split(' ').filter(Boolean);
-        const cs = coursesList.filter(c => !c.past);
+        const cs = coursesList;
         if (index) { const cnt = {}; index.forEach(x => { const k = catOf(x.m, x.t); if (k) cnt[k] = (cnt[k] || 0) + 1; }); chips.innerHTML = chipsHtml(cnt, pcat); } else chips.innerHTML = '';
         const cm = pcat ? [] : words.length ? cs.filter(c => words.every(w => norm(c.name + ' ' + c.short).includes(w))).slice(0, 5) : cs.slice(0, 8);
         let html = cm.length ? `<div class="h">Курси</div>` + cm.map(c => `<a href="${esc(c.url)}" role="option"><span class="ic">📚</span><span><b>${esc(c.name)}</b><small>${esc(c.short || '')}</small></span></a>`).join('') : '';
@@ -279,7 +281,7 @@
         getCourses().then(c => { coursesList = c; show(); }).catch(() => {});
         if (!index && !indexing) indexing = buildIndex().then(i => { index = i; indexing = null; show(); }).catch(() => { indexing = null; });
       };
-      $('[data-r]', pal).addEventListener('click', e => { e.preventDefault(); ['index', 'courses', 'ev'].forEach(k => localStorage.removeItem('vns2:' + k)); index = null; coursesP = null; loadAll(); show(); });
+      $('[data-r]', pal).addEventListener('click', e => { e.preventDefault(); ['index2', 'courses', 'ev'].forEach(k => localStorage.removeItem('vns2:' + k)); index = null; coursesP = null; loadAll(); show(); });
       pal.__load = loadAll; pal.__show = show; pal.__reset = () => { pcat = ''; };
     }
     pal.hidden = false; const inp = $('input', pal); inp.value = ''; pal.__reset?.(); pal.__load(); pal.__show(); setTimeout(() => inp.focus(), 0);

@@ -367,7 +367,6 @@
   & .vns2-quick { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
   & .vns2-quick a { display: inline-flex; align-items: center; gap: .45rem; padding: .55rem .9rem; border-radius: 12px; background: var(--v-surface); border: 1px solid var(--v-line); color: var(--v-ink); text-decoration: none; font-weight: 600; font-size: .9rem; }
   & .vns2-quick a:hover { border-color: var(--v-brand); color: var(--v-brand); }
-  & .vns2-course.past { opacity: .72; }
 
   /* кольори типів робіт: матеріали, завдання, лабораторні, тести, обговорення */
   --k-mat: #2B5FD9; --k-mat-soft: #E7EEFB; --k-task: #C26A00; --k-task-soft: #FCEFD9; --k-lab: #0B8576; --k-lab-soft: #DDF4F0;
