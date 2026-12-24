@@ -78,7 +78,8 @@
   & .vns2-nav a:hover { background: var(--v-sunk); color: var(--v-ink) !important; }
   & .vns2-nav a.on { background: var(--v-brand-soft); color: var(--v-brand-ink) !important; }
   /* фокус: без квадратних рамок Moodle після кліку, акуратне кільце лише з клавіатури */
-  & a:focus, & button:focus, & .btn:focus, & .nav-link:focus, & .vns2-chip:focus, & .vns2-seg button:focus { box-shadow: none !important; outline: none !important; }
+  & a:focus, & a.focus, & button:focus, & button.focus, & .btn:focus, & .btn.focus, & .nav-link:focus, & .nav-link.focus, & .nav-link:focus-visible, & .aabtn:focus, & .aabtn.focus, & [role="button"]:focus, & [role="button"].focus, & .vns2-chip:focus, & .vns2-seg button:focus { box-shadow: none !important; outline: none !important; }
+  & [role="treeitem"].focus > :first-child, & [role="treeitem"]:focus > :first-child { box-shadow: none !important; }
   & a:focus-visible, & button:focus-visible, & .btn:focus-visible, & .nav-link:focus-visible, & [tabindex]:focus-visible { outline: 2px solid var(--v-brand) !important; outline-offset: 2px; box-shadow: none !important; }
   & .vns2-nav a, & .vns2-nav a:focus, & .vns2-nav a:active, & .vns2-nav a:focus-visible { outline: none !important; box-shadow: none !important; border: 0 !important; }
   & .vns2-nav a:focus-visible { box-shadow: inset 0 0 0 2px var(--v-brand) !important; }
