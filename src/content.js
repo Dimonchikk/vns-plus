@@ -145,7 +145,7 @@
     const bar = $('nav.navbar.fixed-top .container-fluid'), brand = bar?.querySelector('.navbar-brand');
     if (!bar || !brand || bar.querySelector('.vns2-nav') || !loggedIn()) return;
     const links = [['/my/', 'Головна', /^\/my\/(index\.php)?$/], ['/my/courses.php', 'Мої курси', /^\/my\/courses\.php|^\/course\/view\.php|^\/mod\//],
-      ['/calendar/view.php?view=upcoming', 'Календар', /^\/calendar\//], ['/grade/report/overview/index.php', 'Оцінки', /^\/grade\//],
+      ['/calendar/view.php?view=month', 'Календар', /^\/calendar\//], ['/grade/report/overview/index.php', 'Оцінки', /^\/grade\//],
       ['/message/index.php', 'Повідомлення', /^\/message\//], ['/user/files.php', 'Мої файли', /^\/user\/files/], ['/course/index.php', 'Каталог', /^\/course\/(index|search)\.php/]];
     const n = document.createElement('nav'); n.className = 'vns2-nav'; n.setAttribute('aria-label', 'Розділи ВНС');
     n.innerHTML = links.map(([h, t, rx]) => `<a href="${h}"${rx.test(location.pathname) ? ' class="on" aria-current="page"' : ''}>${t}</a>`).join('');
@@ -213,7 +213,7 @@
     const now = new Date(), hr = now.getHours(), greet = hr < 5 ? 'Доброї ночі' : hr < 12 ? 'Доброго ранку' : hr < 18 ? 'Доброго дня' : 'Доброго вечора';
     box.innerHTML = `<div class="vns2-hello"><div><h2>${greet}${name ? ', ' + esc(name) : ''}</h2><p>${DOW[now.getDay()]}, ${now.getDate()} ${MONF[now.getMonth()]}</p></div></div>
       <div class="vns2-grid"><div class="vns2-card vns2-next" id="vns2Next"><span class="lbl">Найважливіше зараз</span><p class="vns2-empty">Завантажуємо…</p></div>
-      <div class="vns2-card"><h3>⏰ Дедлайни <a class="more" href="/calendar/view.php?view=upcoming">Усі в календарі</a></h3><div id="vns2Ev"><p class="vns2-empty">Завантажуємо…</p></div></div></div>
+      <div class="vns2-card"><h3>⏰ Дедлайни <a class="more" href="/calendar/view.php?view=month">Усі в календарі</a></h3><div id="vns2Ev"><p class="vns2-empty">Завантажуємо…</p></div></div></div>
       <div class="vns2-quick"><a href="/grade/report/overview/index.php">⭐ Мої оцінки</a><a href="/calendar/view.php?view=month">📅 Календар місяця</a><a href="/message/index.php">💬 Повідомлення</a><a href="/user/files.php">🗂️ Особисті файли</a>${P.search ? '<a href="#" data-vns2-search>🔎 Пошук по всіх курсах</a>' : ''}</div>
       <div class="vns2-tools"><div class="vns2-sec-title">Мої курси</div><div class="vns2-seg" role="group" aria-label="Які курси показати"><button type="button" data-f="all" class="on">Усі</button><button type="button" data-f="now">Поточні</button><button type="button" data-f="past">Минулі</button></div></div>
       <div class="vns2-courses" id="vns2Courses"><p class="vns2-empty">Завантажуємо…</p></div>`;
