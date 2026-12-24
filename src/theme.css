@@ -450,6 +450,24 @@
   & body.path-message .message-app { margin-top: 1.5rem; min-height: calc(100vh - var(--v-nav-h) - 4rem); border: 1px solid var(--v-line) !important; border-radius: var(--v-r) !important; overflow: hidden; background: var(--v-surface) !important; box-shadow: var(--v-sh); }
   & body.path-message .message-app .panel-header-container, & body.path-message .message-app .footer-container { border-color: var(--v-line) !important; }
   & body.path-message #page-footer { margin-top: 2rem; }
+  & .message-app .panel-header-container { padding: 1rem !important; border-color: var(--v-line) !important; }
+  & .message-app .simplesearchform { flex-wrap: nowrap; }
+  & .message-app .simplesearchform .form-control { height: 2.65rem; border-radius: 12px 0 0 12px !important; border: 1px solid var(--v-line) !important; border-right: 0 !important; background: var(--v-sunk) !important; box-shadow: none !important; }
+  & .message-app .simplesearchform .form-control:focus { background: var(--v-surface) !important; border-color: var(--v-brand) !important; }
+  & .message-app .simplesearchform .btn-submit { display: inline-flex; align-items: center; padding: 0 .85rem; border-radius: 0 12px 12px 0 !important; border: 1px solid var(--v-line) !important; border-left: 0 !important; background: var(--v-sunk) !important; color: var(--v-muted) !important; }
+  & .message-app [data-region="view-overview"] .ms-2 a, & .message-app .text-end a { color: var(--v-muted) !important; text-decoration: none; font-weight: 600; font-size: .9rem; }
+  & .message-app [data-region="view-overview"] .ms-2 a:hover, & .message-app .text-end a:hover { color: var(--v-brand) !important; }
+  & .message-app .section.card { border: 0 !important; background: transparent !important; box-shadow: none !important; margin: 0 !important; }
+  & .message-app .section > .card-header { background: transparent !important; border: 0 !important; border-bottom: 1px solid var(--v-line) !important; padding: 0 !important; }
+  & .message-app .section > .card-header .btn { display: flex; align-items: center; gap: .45rem; padding: .8rem 1rem !important; border: 0 !important; border-radius: 0 !important; box-shadow: none !important; outline: none !important; color: var(--v-ink) !important; font-weight: 650; text-decoration: none !important; background: transparent; }
+  & .message-app .section > .card-header .btn:hover { background: var(--v-sunk) !important; }
+  & .message-app .section > .card-header .btn[aria-expanded="true"] { color: var(--v-brand) !important; }
+  & .message-app .section > .card-header .btn small, & .message-app .section > .card-header .btn .text-muted { color: var(--v-muted) !important; font-weight: 500; }
+  & .message-app .section .icon { color: var(--v-muted); }
+  & .message-app .section .collapse { border-color: var(--v-line) !important; }
+  & .message-app .list-group-item { border: 0 !important; border-radius: 12px !important; margin: .2rem .45rem; background: transparent !important; }
+  & .message-app .list-group-item:hover, & .message-app .list-group-item.active, & .message-app .list-group-item[aria-current="true"] { background: var(--v-brand-tint) !important; color: var(--v-ink) !important; }
+  & .message-app .border-end, & .message-app .border-bottom, & .message-app .border-top { border-color: var(--v-line) !important; }
 
   /* сповіщення */
   & .notification-area { border: 1px solid var(--v-line) !important; border-radius: var(--v-r); overflow: hidden; background: var(--v-surface); box-shadow: var(--v-sh); margin-top: .5rem; }
