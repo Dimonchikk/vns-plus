@@ -77,6 +77,10 @@
   & .vns2-nav a { color: var(--v-ink2) !important; text-decoration: none; font-weight: 550; font-size: .93rem; padding: .5rem .8rem; border-radius: 12px; white-space: nowrap; }
   & .vns2-nav a:hover { background: var(--v-sunk); color: var(--v-ink) !important; }
   & .vns2-nav a.on { background: var(--v-brand-soft); color: var(--v-brand-ink) !important; }
+  /* фокус: без квадратних рамок Moodle після кліку, акуратне кільце лише з клавіатури */
+  & a:focus, & button:focus, & .btn:focus, & .nav-link:focus, & .vns2-chip:focus, & .vns2-seg button:focus { box-shadow: none !important; outline: none !important; }
+  & a:focus-visible, & button:focus-visible, & .btn:focus-visible, & .nav-link:focus-visible, & [tabindex]:focus-visible { outline: 2px solid var(--v-brand) !important; outline-offset: 2px; box-shadow: none !important; }
+  & .vns2-nav a:focus, & .vns2-nav a:active { background-clip: padding-box; }
   & nav.navbar .navbar-nav.d-none.d-md-flex { display: none !important; } /* старий перемикач мови — переносимо в меню */
 
   /* ---------- заголовок сторінки ---------- */
@@ -117,13 +121,25 @@
     box-shadow: var(--v-sh); margin-bottom: 1rem !important;
   }
   & .block .card-body { padding: 1.1rem 1.15rem !important; }
-  & .block .card-title, & .block h3.card-title { font-family: var(--v-ui); font-size: 1rem !important; font-weight: 700; color: var(--v-ink); display: flex; width: 100%; align-items: center; gap: .55rem; padding-bottom: .7rem; margin-bottom: .8rem !important; border-bottom: 1px solid var(--v-line); }
+  & .block .card-title, & .block h3.card-title { font-family: var(--v-ui); font-size: 1rem !important; font-weight: 700; color: var(--v-ink); display: flex !important; width: 100%; align-items: center; gap: .55rem; padding-bottom: .7rem; margin-bottom: .8rem !important; border-bottom: 1px solid var(--v-line); }
   & .block .card-title::before, & .block h3.card-title::before { content: ""; width: 4px; height: 1.05em; border-radius: 3px; background: var(--v-brand); flex: 0 0 auto; }
   & .block .card-text { font-size: .92rem; color: var(--v-ink2); }
-  & .block_news_items li.post { padding: .55rem 0; border-top: 1px solid var(--v-line); }
-  & .block_news_items li.post:first-child { border-top: 0; }
-  & .block_news_items .date, & .block_news_items .name { color: var(--v-muted); font-size: .82rem; }
-  & .block_news_items .head { display: flex; flex-wrap: wrap; gap: .1rem .5rem; }
+  & .block_news_items ul.unlist { display: grid; gap: .35rem; margin: 0; padding: 0; }
+  & .block_news_items li.post { position: relative; display: flex; flex-direction: column; gap: .3rem; padding: .65rem .75rem .65rem 1.05rem; border: 0; border-radius: 12px; background: var(--v-sunk); transition: background .15s; }
+  & .block_news_items li.post::before { content: ""; position: absolute; left: .45rem; top: .8rem; bottom: .8rem; width: 3px; border-radius: 3px; background: var(--v-line2); }
+  & .block_news_items li.post:first-child::before { background: var(--v-brass); }
+  & .block_news_items li.post:hover { background: var(--v-brand-tint); }
+  & .block_news_items li.post:hover::before { background: var(--v-brand); }
+  & .block_news_items .info { order: -1; }
+  & .block_news_items .info a { display: block; font-weight: 650; font-size: .93rem; line-height: 1.3; color: var(--v-ink) !important; text-decoration: none; }
+  & .block_news_items .info a::after { content: ""; position: absolute; inset: 0; border-radius: inherit; }
+  & .block_news_items li.post:hover .info a { color: var(--v-brand) !important; }
+  & .block_news_items .head { display: flex; flex-wrap: wrap; align-items: center; gap: .15rem .4rem; }
+  & .block_news_items .date, & .block_news_items .name { color: var(--v-muted); font-size: .78rem; line-height: 1.3; }
+  & .block_news_items .name::before { content: "·"; margin-right: .4rem; color: var(--v-faint); }
+  & .block_news_items .footer { margin-top: .7rem; }
+  & .block_news_items .footer a { display: inline-flex; align-items: center; gap: .35rem; font-size: .86rem; font-weight: 600; text-decoration: none; padding: .4rem .75rem; border-radius: 10px; background: var(--v-brand-soft); color: var(--v-brand) !important; }
+  & .block_news_items .footer a:hover { background: var(--v-brand); color: #fff !important; }
   & .block_online_users .listentry { padding: .2rem 0; }
   & .block_navigation .block_tree a, & .block_navigation .block_tree span.tree_item { color: var(--v-ink2); }
   & .block_navigation .block_tree p.hasicon { border-radius: 8px; }
