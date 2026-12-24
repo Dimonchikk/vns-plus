@@ -5,7 +5,7 @@
   if (window.__vns2) return; window.__vns2 = true;
   const root = document.documentElement;
   const hasChrome = typeof chrome !== 'undefined' && !!chrome.storage?.sync;
-  const DEF = { on: true, theme: 'auto', size: 0, dash: true, search: true };
+  const DEF = { on: true, theme: 'light', size: 0, dash: true, search: true };
   let P = { ...DEF };
 
   const apply = () => {
