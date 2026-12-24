@@ -183,9 +183,18 @@
     padding: .55rem .8rem; font-size: .95rem;
   }
   & .form-control:focus, & .form-select:focus { border-color: var(--v-brand) !important; box-shadow: 0 0 0 4px var(--v-brand-soft) !important; }
-  & .form-select, & select.custom-select, & select.form-control { padding-right: 2.3rem !important; background-position: right .7rem center !important; background-size: 12px 9px !important; min-width: 4.4rem; }
-  & .fdate_time_selector, & .fdate_selector { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
-  & .fdate_time_selector .form-select, & .fdate_selector .form-select { margin: 0 !important; }
+  & .form-select, & select.custom-select, & select.form-control { padding-right: 2rem !important; background-position: right .6rem center !important; background-size: 11px 8px !important; }
+  & .fdate_time_selector, & .fdate_selector { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem; }
+  & .fdate_time_selector > .fitem, & .fdate_selector > .fitem { margin: 0 !important; }
+  & .fdate_time_selector .form-select, & .fdate_selector .form-select { margin: 0 !important; padding-left: .65rem !important; }
+  & .fdate_time_selector > a, & .fdate_selector > a, & .fdate_time_selector .visibleifjs, & .fdate_selector .visibleifjs { display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; border-radius: 11px; background: var(--v-brand-soft); margin: 0 !important; }
+  /* «Показати додаткове…» і примітка про обовʼязкові поля */
+  & .modal fieldset.clearfix, & .modal fieldset.containsadvancedelements { border: 0 !important; }
+  & .moreless-actions, & .fitem.moreless-actions { margin: .2rem 0 0 !important; }
+  & .moreless-actions a, & a.moreless-toggler { display: inline-flex; align-items: center; gap: .35rem; padding: .35rem .8rem; border-radius: 999px; background: var(--v-brand-soft); color: var(--v-brand) !important; font-size: .86rem; font-weight: 600; text-decoration: none !important; }
+  & .moreless-actions a:hover, & a.moreless-toggler:hover { background: var(--v-brand); color: var(--v-surface) !important; }
+  & .fdescription.required, & .mform .fdescription.required { display: flex; align-items: center; gap: .4rem; margin: .8rem 0 0 !important; padding: 0 !important; border: 0 !important; color: var(--v-muted); font-size: .8rem; }
+  & .fdescription.required .icon { font-size: .8rem; margin: 0 !important; }
   /* вікна (модальні): без синьої рамки фокусу, акуратні кути */
   & .modal-dialog:focus, & .modal-dialog:focus-visible, & .modal-dialog.focus, & .modal:focus { outline: none !important; box-shadow: none !important; }
   & .modal-dialog[tabindex="0"]:focus .modal-content, & .modal-dialog[tabindex="0"].focus .modal-content { box-shadow: 0 24px 60px -20px rgba(20,32,51,.45) !important; }
