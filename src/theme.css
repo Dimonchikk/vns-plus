@@ -20,6 +20,7 @@
   --bs-link-color-rgb: 35,70,199; --bs-primary-rgb: 35,70,199; --bs-border-color: var(--v-line);
   --bs-border-radius: var(--v-r-sm); --bs-card-border-radius: var(--v-r);
 
+  &[data-vns-size="-1"] { --v-fs: 14.5px; }
   &[data-vns-size="1"] { --v-fs: 17.5px; }
   &[data-vns-size="2"] { --v-fs: 19px; }
 
