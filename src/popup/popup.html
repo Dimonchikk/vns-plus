@@ -2,17 +2,39 @@
 <html lang="uk">
 <head><meta charset="utf-8"><title>ВНС+</title><link rel="stylesheet" href="popup.css"></head>
 <body>
-  <header><div class="logo" aria-hidden="true">В+</div><div><b>ВНС+</b><small>Зрозумілий інтерфейс для ВНС Політехніки</small></div></header>
-  <label class="row big"><span>Нове оформлення</span><input type="checkbox" id="on" role="switch"></label>
+  <header>
+    <div class="logo" aria-hidden="true">В+</div>
+    <div class="t"><b>ВНС+</b><small>Зрозумілий інтерфейс для ВНС Політехніки</small></div>
+    <span class="ver" id="ver"></span>
+  </header>
+
+  <section class="card">
+    <label class="row big"><span class="ic" style="--c:#2346C7">✨</span><span class="tx">Нове оформлення<small id="onhint">Увімкнено на vns.lpnu.ua</small></span><input type="checkbox" id="on" role="switch"></label>
+  </section>
+
   <div id="opts">
-    <div class="group"><span class="lbl">Тема</span>
-      <div class="seg" role="radiogroup" aria-label="Тема"><button data-theme="light">Світла</button><button data-theme="dark">Темна</button></div></div>
-    <div class="group"><span class="lbl">Розмір тексту</span>
-      <div class="seg" role="radiogroup" aria-label="Розмір тексту"><button data-size="-1">Менший</button><button data-size="0">Звичайний</button><button data-size="1">Більший</button><button data-size="2">Великий</button></div></div>
-    <label class="row"><span>Новий головний екран<small>Дедлайни, «що зараз найважливіше», курси</small></span><input type="checkbox" id="dash" role="switch"></label>
-    <label class="row"><span>Пошук по всіх курсах<small>Кнопка «Пошук» і Ctrl + K</small></span><input type="checkbox" id="search" role="switch"></label>
+    <h2>Вигляд</h2>
+    <section class="card">
+      <div class="blk"><div class="cap"><span class="ic" style="--c:#7A5AF8">🎨</span><span>Тема</span></div>
+        <div class="seg" role="radiogroup" aria-label="Тема"><button data-theme="light">☀️ Світла</button><button data-theme="dark">🌙 Темна</button></div></div>
+      <div class="blk"><div class="cap"><span class="ic" style="--c:#0E9384">🔠</span><span>Розмір тексту</span></div>
+        <div class="seg sz" role="radiogroup" aria-label="Розмір тексту"><button data-size="-1" title="Менший"><i style="font-size:11px">А</i>Менший</button><button data-size="0" title="Звичайний"><i style="font-size:13px">А</i>Звичайний</button><button data-size="1" title="Більший"><i style="font-size:15px">А</i>Більший</button><button data-size="2" title="Великий"><i style="font-size:17px">А</i>Великий</button></div></div>
+    </section>
+
+    <h2>Функції</h2>
+    <section class="card">
+      <label class="row"><span class="ic" style="--c:#F79009">🏠</span><span class="tx">Новий головний екран<small>Дедлайни, «що зараз найважливіше», курси</small></span><input type="checkbox" id="dash" role="switch"></label>
+      <label class="row"><span class="ic" style="--c:#2E90FA">🔍</span><span class="tx">Пошук по всіх курсах<small>Кнопка «Пошук» і Ctrl + K</small></span><input type="checkbox" id="search" role="switch"></label>
+    </section>
   </div>
-  <a class="open" href="https://vns.lpnu.ua/my/" target="_blank" rel="noopener">Відкрити ВНС</a>
+
+  <nav class="quick" aria-label="Швидкі посилання">
+    <a href="https://vns.lpnu.ua/my/" target="_blank" rel="noopener"><span>🏠</span>Головна</a>
+    <a href="https://vns.lpnu.ua/my/courses.php" target="_blank" rel="noopener"><span>📚</span>Курси</a>
+    <a href="https://vns.lpnu.ua/calendar/view.php?view=month#semester" target="_blank" rel="noopener"><span>🗓️</span>Семестр</a>
+    <a href="https://vns.lpnu.ua/grade/report/overview/index.php" target="_blank" rel="noopener"><span>⭐</span>Оцінки</a>
+  </nav>
+
   <p class="note">Незалежний безкоштовний проєкт студента. Не є офіційним сервісом НУ «Львівська політехніка». Дані не покидають ваш браузер.</p>
   <script src="popup.js"></script>
 </body>
