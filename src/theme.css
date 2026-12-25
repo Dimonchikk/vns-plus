@@ -1163,3 +1163,19 @@
   & .notification-area .control-area .content-item-container > div:focus { outline: none !important; }
 }
 :root:not(.vns2-off) { & .notification-area .content-area > .content { flex: 0 0 auto !important; } & .notification-area .content-area > .footer { margin-top: 1.4rem !important; } }
+:root:not(.vns2-off) {
+  & .filemanager .fp-btn-delete .btn { background: var(--v-bad-soft) !important; border-color: transparent !important; color: var(--v-bad) !important; }
+  & .filemanager .fp-btn-delete .btn::after { content: "Видалити вибрані"; }
+  & .filemanager .fp-btn-delete .btn .icon { color: var(--v-bad) !important; }
+  & .file-picker .fp-file-delete, & .moodle-dialogue .fp-file-delete { background: var(--v-bad-soft) !important; color: var(--v-bad) !important; border-color: transparent !important; }
+  /* вікно підтвердження ВНС+ */
+  & .vns2-confirm { position: fixed; inset: 0; z-index: 99999; display: flex; align-items: center; justify-content: center; padding: 1rem; background: rgba(15,23,42,.45); backdrop-filter: blur(2px); }
+  & .vns2-confirm .box { width: min(24rem, 100%); padding: 1.5rem 1.4rem 1.2rem; border-radius: 18px; background: var(--v-surface); color: var(--v-ink); box-shadow: 0 24px 60px rgba(15,23,42,.3); text-align: center; }
+  & .vns2-confirm .ic { width: 3.2rem; height: 3.2rem; margin: 0 auto .8rem; display: flex; align-items: center; justify-content: center; border-radius: 50%; background: var(--v-bad-soft); font-size: 1.4rem; }
+  & .vns2-confirm h3 { margin: 0 0 .4rem; font-family: var(--v-display); font-size: 1.15rem; }
+  & .vns2-confirm p { margin: 0 0 1.2rem; color: var(--v-muted); font-size: .9rem; line-height: 1.5; }
+  & .vns2-confirm .bt { display: flex; gap: .6rem; }
+  & .vns2-confirm .bt button { flex: 1; padding: .7rem 1rem; border-radius: 12px; border: 1px solid var(--v-line); background: var(--v-surface); color: var(--v-ink); font: inherit; font-weight: 650; cursor: pointer; }
+  & .vns2-confirm .bt .yes { background: var(--v-bad); border-color: var(--v-bad); color: #fff; }
+  & .vns2-confirm .bt button:focus-visible { outline: 2px solid var(--v-brand); outline-offset: 2px; }
+}

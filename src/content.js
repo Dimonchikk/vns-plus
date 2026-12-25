@@ -195,7 +195,35 @@
       el.textContent = el.textContent.replace(/:?\s*\{\$an?->[^}]*\}/g, '').replace(/\s{2,}/g, ' ').trim() || 'Нагадування про термін';
     }
   }
+  /* підтвердження перед видаленням у менеджері файлів (файлів і папок) */
+  let delGuard = false;
+  function vConfirm(title, text, ok) {
+    return new Promise(res => {
+      const d = document.createElement('div'); d.className = 'vns2-confirm';
+      d.innerHTML = `<div class="box" role="alertdialog" aria-modal="true" aria-labelledby="vns2cf-t"><div class="ic">🗑️</div><h3 id="vns2cf-t">${esc(title)}</h3><p>${esc(text)}</p><div class="bt"><button type="button" class="no">Скасувати</button><button type="button" class="yes">${esc(ok)}</button></div></div>`;
+      const done = v => { d.remove(); document.removeEventListener('keydown', key, true); res(v); };
+      const key = e => { if (e.key === 'Escape') { e.preventDefault(); done(false); } };
+      d.addEventListener('click', e => { if (e.target === d || e.target.closest('.no')) done(false); else if (e.target.closest('.yes')) done(true); });
+      document.addEventListener('keydown', key, true);
+      document.body.append(d); d.querySelector('.no').focus();
+    });
+  }
+  function fmDeleteGuard() {
+    if (delGuard) return; delGuard = true;
+    document.addEventListener('click', async e => {
+      const b = e.target.closest('.fp-btn-delete a, .fp-btn-delete .btn, .fp-file-delete, button.fp-file-delete');
+      if (!b || b.dataset.vns2ok) return;
+      e.preventDefault(); e.stopImmediatePropagation();
+      const many = b.closest('.fp-btn-delete');
+      const isDir = !many && /папк|folder/i.test(b.closest('.moodle-dialogue, .fp-select')?.textContent || '') && !!b.closest('.fp-select')?.querySelector('.fp-dlg-dir, [data-type=folder]');
+      const ok = await vConfirm(many ? 'Видалити вибрані файли?' : 'Видалити цей файл?', 'Якщо це папка, разом з нею зникне все, що в ній лежить. Остаточно видалиться після «Зберегти зміни».', 'Видалити');
+      if (!ok) return;
+      b.dataset.vns2ok = 1; b.click(); delete b.dataset.vns2ok;
+    }, true);
+  }
   function fmLimits() {
+    fmDeleteGuard();
+    for (const b of $$('.filemanager .fp-btn-delete .btn')) if (!b.title) b.title = 'Видалити вибрані';
     for (const r of $$('.filemanager .fp-restrictions')) {
       if (r.querySelector('.vns2-lim')) continue;
       const t = r.textContent, one = t.match(/нових файлів:\s*([^,]+)/i)?.[1]?.trim(), all = t.match(/обмеження:\s*([^,\n]+)/i)?.[1]?.trim(), cnt = t.match(/кількість[^:]*:\s*(\d+)/i)?.[1];
