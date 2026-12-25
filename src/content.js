@@ -205,6 +205,7 @@
       [...r.childNodes].forEach(n => { if (n.nodeType === 3 || n.tagName === 'SPAN') n.remove?.(); });
       r.append(box);
     }
+    for (const m of $$('.filemanager .dndupload-message')) for (const n of m.childNodes) if (n.nodeType === 3 && /перетягнути/i.test(n.textContent)) n.textContent = 'Перетягніть файли сюди або натисніть «Додати файл»';
     for (const [s, t] of [['.fp-vb-icons', 'Показати плитками'], ['.fp-vb-details', 'Показати списком'], ['.fp-vb-tree', 'Показати деревом папок'], ['.fp-btn-add .btn', 'Додати файл'], ['.fp-btn-mkdir .btn', 'Створити папку'], ['.fp-btn-download .btn', 'Завантажити всі файли архівом']])
       for (const b of $$(s)) if (!b.title) b.title = t;
   }
