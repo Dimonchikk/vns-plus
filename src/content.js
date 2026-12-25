@@ -198,7 +198,7 @@
   function fmLimits() {
     for (const r of $$('.filemanager .fp-restrictions')) {
       if (r.querySelector('.vns2-lim')) continue;
-      const t = r.textContent, one = t.match(/нових файлів:\s*([^,]+)/i)?.[1]?.trim(), all = t.match(/загальне обмеження:\s*(.+)$/i)?.[1]?.trim(), cnt = t.match(/кількість[^:]*:\s*(\d+)/i)?.[1];
+      const t = r.textContent, one = t.match(/нових файлів:\s*([^,]+)/i)?.[1]?.trim(), all = t.match(/обмеження:\s*([^,\n]+)/i)?.[1]?.trim(), cnt = t.match(/кількість[^:]*:\s*(\d+)/i)?.[1];
       if (!one && !all) continue;
       const box = document.createElement('div'); box.className = 'vns2-lim';
       box.innerHTML = [one && `<span>📄 Один файл — до ${esc(one)}</span>`, all && `<span>📦 Разом — до ${esc(all)}</span>`, cnt && `<span>🔢 Не більше ${esc(cnt)} файлів</span>`].filter(Boolean).join('');
@@ -220,7 +220,7 @@
       i.dataset.v2 = 1; i.textContent = `${m[1]} онлайн за останні ${m[2]} хв`;
     }
     for (const li of $$('.block_online_users ul.list li')) {
-      if (li.querySelector('a')) continue; const m = li.textContent.match(/(\d+)/); if (m && !li.dataset.v2) { li.dataset.v2 = 1; li.textContent = `+ ще ${m[1]}`; }
+      if (li.querySelector('a')) continue; const m = li.textContent.match(/(\d+)/); if (m) li.remove();
     }
   }
 

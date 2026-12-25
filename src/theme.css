@@ -1106,3 +1106,10 @@
   & .filemanager .fp-restrictions .vns2-lim { display: flex; flex-wrap: wrap; gap: .4rem; }
   & .filemanager .fp-restrictions .vns2-lim span { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border-radius: 999px; background: var(--v-sunk); color: var(--v-ink2, var(--v-ink)); font-size: .78rem; font-weight: 600; }
 }
+:root:not(.vns2-off) {
+  & .filemanager .fp-toolbar { margin: 0 !important; float: none !important; }
+  & .filemanager .fp-viewbar { margin: 0 0 0 auto !important; float: none !important; }
+  & .filemanager .fp-pathbar { flex: 1 1 100% !important; width: 100% !important; float: none !important; }
+  & .filemanager .fp-pathbar:not(:has(.fp-path-folder:nth-child(2))) { display: none !important; }
+  & .filemanager { border: 0 !important; }
+}
