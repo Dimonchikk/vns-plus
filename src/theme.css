@@ -1348,7 +1348,7 @@
   & .vns2-hello { display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
   & .vns2-hello .vns2-editbtn { position: static !important; margin: 0 0 0 auto !important; }
   & .vns2-hello .vns2-editbtn .btn { padding: .45rem .9rem !important; border-radius: 10px !important; font-size: .82rem !important; background: var(--v-surface) !important; border: 1px solid var(--v-line) !important; color: var(--v-ink2, var(--v-ink)) !important; }
-  & body#page-my-index #page-header { display: none !important; }
+  & body#page-my-index:has(.vns2-hello .vns2-editbtn) #page-header { display: none !important; }
   /* шапка: пошук і група Telegram однієї висоти */
   & .vns2-sbtn, & .vns2-tg { height: 2.4rem; box-sizing: border-box; }
   & .vns2-sbtn { padding-top: 0 !important; padding-bottom: 0 !important; }
