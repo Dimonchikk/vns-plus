@@ -1313,3 +1313,15 @@
   & body#page-my-index #page-header { width: 100%; }
   & body#page-my-index #page-header .header-actions-container { left: auto !important; right: 0 !important; }
 }
+:root:not(.vns2-off) {
+  & .vns2-tg button.vns2-tgbtn { border: 0; font: inherit; font-size: .82rem; font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; }
+  & .vns2-tgpop { width: 300px; gap: .7rem; }
+  & .vns2-tgpop .hd { display: flex; align-items: center; gap: .65rem; }
+  & .vns2-tgpop .hd .ic { flex: none; width: 2.3rem; height: 2.3rem; display: grid; place-items: center; border-radius: 11px; background: var(--v-warn-soft); font-size: 1.15rem; }
+  & .vns2-tgpop .hd small { display: block; color: var(--v-muted); font-size: .74rem; }
+  & .vns2-tgpop p { margin: 0; font-size: .86rem; line-height: 1.5; color: var(--v-ink2, var(--v-ink)); }
+  & .vns2-tgpop .btn { display: inline-flex !important; align-items: center; justify-content: center; gap: .45rem; background: #229ED9 !important; border-color: #229ED9 !important; color: #fff !important; text-decoration: none !important; }
+  & .vns2-tgpop .btn:hover { background: #1B87C9 !important; }
+  & .vns2-tgpop .sec { text-align: center; font-size: .8rem; font-weight: 600; color: var(--v-brand) !important; text-decoration: none !important; }
+  & .vns2-tgpop .sec:hover { text-decoration: underline !important; }
+}

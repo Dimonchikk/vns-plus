@@ -247,8 +247,25 @@
   function topSupport() {
     const un = $('#usernavigation'); if (!un || $('.vns2-tg')) return;
     const g = document.createElement('div'); g.className = 'vns2-tg'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'ВНС+ у Telegram');
-    g.innerHTML = `<a class="vns2-tgbtn" href="https://t.me/vnsplus_support_bot?start=nav" target="_blank" rel="noopener" title="Помилка, ідея чи питання — напиши в Telegram">${TG_SVG}<span class="t">Підтримка</span></a><a class="vns2-tgbtn news" href="https://t.me/vnsplus_news" target="_blank" rel="noopener" title="Що нового й що виправлено у ВНС+"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="t">Що нового</span></a>`;
+    g.innerHTML = `<button type="button" class="vns2-tgbtn sup" aria-haspopup="dialog" title="ВНС+ ще в розробці — помилки й ідеї пишіть у підтримку">${TG_SVG}<span class="t">Підтримка</span></button><a class="vns2-tgbtn news" href="https://t.me/vnsplus_news" target="_blank" rel="noopener" title="Що нового й що виправлено у ВНС+"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="t">Що нового</span></a>`;
     const s = $('.vns2-sbtn', un); s ? s.after(g) : un.prepend(g);
+    $('.sup', g).addEventListener('click', e => supPop(e.currentTarget));
+  }
+  function supPop(anchor) {
+    let p = $('.vns2-tgpop'); if (p) { p.remove(); return; }
+    p = document.createElement('div'); p.className = 'vns2-schedpop vns2-tgpop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Підтримка ВНС+');
+    const v = hasChrome && chrome.runtime?.getManifest ? chrome.runtime.getManifest().version : '';
+    p.innerHTML = `<div class="hd"><span class="ic">🚧</span><div><b>ВНС+ ще в розробці</b><small>${v ? 'версія ' + esc(v) + ' · ' : ''}безкоштовний проєкт студента</small></div></div>
+      <p>Щось виглядає криво чи не працює? Маєш ідею, що додати? Напиши в підтримку — бот у Telegram. Можна зі скріншотом, так виправимо швидше.</p>
+      <a class="btn btn-primary" href="https://t.me/vnsplus_support_bot?start=nav" target="_blank" rel="noopener">${TG_SVG}Написати в підтримку</a>
+      <a class="sec" href="https://t.me/vnsplus_news" target="_blank" rel="noopener">📣 Що нового й що виправлено — канал новин</a>`;
+    document.body.append(p);
+    const r = anchor.getBoundingClientRect();
+    p.style.top = (r.bottom + 8) + 'px'; p.style.left = Math.max(8, Math.min(r.left, innerWidth - 310)) + 'px';
+    $$('a', p).forEach(a => a.addEventListener('click', () => setTimeout(() => p.remove(), 50)));
+    const key = e => { if (e.key === 'Escape') { p.remove(); document.removeEventListener('keydown', key); } };
+    document.addEventListener('keydown', key);
+    setTimeout(() => document.addEventListener('click', function off(e) { if (!p.contains(e.target) && !anchor.contains(e.target)) { p.remove(); document.removeEventListener('click', off); } }), 0);
   }
   function footerSupport() {
     topSupport();
