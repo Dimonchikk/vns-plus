@@ -87,15 +87,37 @@
       try {
         const doc = new DOMParser().parseFromString(await (await fetch(`/user/index.php?id=${co.id}&perpage=5000`, { credentials: 'same-origin' })).text(), 'text/html');
         const mine = uid && [...doc.querySelectorAll('tr')].find(tr => tr.querySelector(`a[href*="user/view.php?id=${uid}&"], a[href$="user/view.php?id=${uid}"], a[href*="profile.php?id=${uid}"]`));
-        const own = mine && (mine.textContent.match(GRX) || [])[1];
+        const cell = mine && [...mine.querySelectorAll('*')].filter(e => !e.children.length).map(e => e.textContent.trim()).map(t => (t.match(new RegExp('^(?:Група\\s+)?' + GRX.source + '$')) || [])[1]).find(Boolean);
+        const own = cell || '';
         if (own) { cache.set('group', own); return own; }
-        for (const m of doc.body.textContent.matchAll(new RegExp('Група\\s+' + GRX.source, 'g'))) votes[m[1]] = (votes[m[1]] || 0) + 1;
+        for (const e of doc.querySelectorAll('td *, td')) { if (e.children.length) continue; const m = e.textContent.trim().match(new RegExp('^Група\\s+' + GRX.source + '$')); if (m) votes[m[1]] = (votes[m[1]] || 0) + 1; }
       } catch (e) {}
     }
     const best = Object.entries(votes).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
     if (best) cache.set('group', best); return best;
   })().catch(() => ''));
   const scheduleUrl = g => 'https://lpnu.pp.ua/' + (g ? encodeURIComponent(g) : '');
+  /* віконце біля «Розклад»: група (визначена сама, можна виправити) і кнопка «Відкрити» */
+  function schedPop(anchor) {
+    let p = $('.vns2-schedpop');
+    if (p) { p.remove(); return; }
+    p = document.createElement('div'); p.className = 'vns2-schedpop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Розклад занять');
+    p.innerHTML = `<b>Розклад занять</b><label>Твоя група<input type="text" maxlength="16" placeholder="напр. БД-21сп" autocomplete="off" spellcheck="false"></label>
+      <small class="hint">Шукаємо твою групу…</small><button type="button" class="btn btn-primary">Відкрити розклад</button>`;
+    document.body.append(p);
+    const r = anchor.getBoundingClientRect();
+    p.style.top = (r.bottom + 8) + 'px'; p.style.left = Math.max(8, Math.min(r.left, innerWidth - 300)) + 'px';
+    const inp = $('input', p), hint = $('.hint', p), go = $('button', p);
+    getGroup().then(g => { if (!inp.value) inp.value = g || ''; hint.textContent = g ? (P.group ? 'Збережена група. Можна змінити.' : 'Визначили з ВНС. Якщо не так — виправ.') : 'Не вдалося визначити. Впиши свою групу.'; if (!g) inp.focus(); });
+    const open = () => {
+      const g = inp.value.trim(); if (!g) { inp.focus(); return; }
+      if (g !== (P.group || '')) { P.group = g; cache.set('group', g); groupP = Promise.resolve(g); if (hasChrome) chrome.storage.sync.set({ group: g }); }
+      window.open(scheduleUrl(g), '_blank', 'noopener'); p.remove();
+    };
+    go.addEventListener('click', open);
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') open(); if (e.key === 'Escape') p.remove(); });
+    setTimeout(() => document.addEventListener('click', function off(e) { if (!p.contains(e.target) && e.target !== anchor) { p.remove(); document.removeEventListener('click', off); } }), 0);
+  }
   function wireSchedule(a) {
     a.href = scheduleUrl(''); a.target = '_blank'; a.rel = 'noopener';
     getGroup().then(g => { if (g) { a.href = scheduleUrl(g); a.title = 'Розклад групи ' + g; } });
@@ -111,7 +133,7 @@
     institutes();
     darkFix();
     calMore();
-    for (const h of $$('.activity-header')) if (!h.textContent.trim() && !h.querySelector('img, button, a')) h.hidden = true;
+    for (const h of $$('.activity-header')) if (!h.innerText.trim()) h.hidden = true;
     deadlinesBadge();
   }
 
@@ -217,7 +239,8 @@
       ['/message/index.php', 'Повідомлення', /^\/message\//], ['/user/files.php', 'Мої файли', /^\/user\/files/], ['/course/index.php', 'Каталог', /^\/course\/(index|search)\.php/]];
     const n = document.createElement('nav'); n.className = 'vns2-nav'; n.setAttribute('aria-label', 'Розділи ВНС');
     n.innerHTML = links.map(([h, t, rx]) => `<a href="${h}"${rx.test(location.pathname) ? ' class="on" aria-current="page"' : ''}>${t}</a>`).join('');
-    const s = document.createElement('a'); s.textContent = 'Розклад'; s.className = 'vns2-sched'; wireSchedule(s); n.append(s);
+    const s = document.createElement('a'); s.href = '#'; s.textContent = 'Розклад'; s.className = 'vns2-sched'; s.setAttribute('aria-haspopup', 'dialog');
+    s.addEventListener('click', e => { e.preventDefault(); schedPop(s); }); n.append(s);
     brand.after(n);
   }
 
@@ -287,7 +310,7 @@
       <div class="vns2-tools"><div class="vns2-sec-title">Мої курси</div><div class="vns2-seg" role="group" aria-label="Які курси показати"><button type="button" data-f="all" class="on">Усі</button><button type="button" data-f="now">Поточні</button><button type="button" data-f="past">Минулі</button></div></div>
       <div class="vns2-courses" id="vns2Courses"><p class="vns2-empty">Завантажуємо…</p></div>`;
     main.prepend(box);
-    const sl = $('[data-vns2-sched]', box); if (sl) wireSchedule(sl);
+    const sl = $('[data-vns2-sched]', box); if (sl) sl.addEventListener('click', e => { e.preventDefault(); schedPop(sl); });
     $('[data-vns2-search]', box)?.addEventListener('click', e => { e.preventDefault(); openPalette(); });
     const evBox = $('#vns2Ev', box), nextBox = $('#vns2Next', box), cBox = $('#vns2Courses', box);
 

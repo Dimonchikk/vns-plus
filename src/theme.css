@@ -78,7 +78,13 @@
   & .vns2-nav a { color: var(--v-ink2) !important; text-decoration: none; font-weight: 550; font-size: .93rem; padding: .5rem .8rem; border-radius: 12px; white-space: nowrap; }
   & .vns2-nav a:hover { background: var(--v-sunk); color: var(--v-ink) !important; }
   & .vns2-nav a.on { background: var(--v-brand-soft); color: var(--v-brand-ink) !important; }
-  & .vns2-nav a.vns2-sched::after { content: "↗"; margin-left: .25rem; font-size: .8em; color: var(--v-muted); }
+  & .vns2-nav a.vns2-sched::after { content: "▾"; margin-left: .3rem; font-size: .75em; color: var(--v-muted); }
+  & .vns2-schedpop { position: fixed; z-index: 1100; width: 290px; display: flex; flex-direction: column; gap: .55rem; padding: 1rem; background: var(--v-surface); border: 1px solid var(--v-line); border-radius: 16px; box-shadow: 0 24px 50px -20px rgba(20,32,51,.45); font-family: var(--v-ui); color: var(--v-ink); }
+  & .vns2-schedpop b { font-family: var(--v-display); font-weight: 600; font-size: 1rem; }
+  & .vns2-schedpop label { display: flex; flex-direction: column; gap: .3rem; font-size: .8rem; font-weight: 600; color: var(--v-muted); margin: 0; }
+  & .vns2-schedpop input { font: inherit; font-size: 1rem !important; font-weight: 650; color: var(--v-ink) !important; padding: .5rem .7rem !important; }
+  & .vns2-schedpop .hint { font-size: .76rem; color: var(--v-muted); }
+  & .vns2-schedpop .btn { width: 100%; border-radius: 11px; font-weight: 650; padding: .55rem; }
   /* фокус: без квадратних рамок Moodle після кліку, акуратне кільце лише з клавіатури */
   & a:focus, & a.focus, & button:focus, & button.focus, & .btn:focus, & .btn.focus, & .nav-link:focus, & .nav-link.focus, & .nav-link:focus-visible, & .aabtn:focus, & .aabtn.focus, & [role="button"]:focus, & [role="button"].focus, & .vns2-chip:focus, & .vns2-seg button:focus { box-shadow: none !important; outline: none !important; }
   & [role="treeitem"].focus > :first-child, & [role="treeitem"]:focus > :first-child { box-shadow: none !important; }
@@ -189,6 +195,20 @@
   & .fdate_time_selector > .fitem, & .fdate_selector > .fitem { margin: 0 !important; }
   & .fdate_time_selector .form-select, & .fdate_selector .form-select { margin: 0 !important; padding-left: .65rem !important; }
   & .fdate_time_selector > a, & .fdate_selector > a, & .fdate_time_selector .visibleifjs, & .fdate_selector .visibleifjs { display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; border-radius: 11px; background: var(--v-brand-soft); margin: 0 !important; }
+  /* папка з файлами: список файлів замість дерева */
+  & .foldertree { padding: .6rem !important; }
+  & .foldertree .ygtvtable.ygtvdepth0 { display: none !important; }
+  & .foldertree .ygtvchildren { display: grid; gap: .25rem; }
+  & .foldertree .ygtvtable { width: 100%; border-collapse: separate !important; border-radius: 12px; transition: background .12s; }
+  & .foldertree .ygtvtable:hover { background: var(--v-brand-tint); }
+  & .foldertree td.ygtvcell:not(.ygtvcontent) { display: none !important; }
+  & .foldertree td.ygtvcontent { padding: .55rem .75rem !important; }
+  & .foldertree .ygtvdepth2 { margin-left: 1.5rem; } & .foldertree .ygtvdepth3 { margin-left: 3rem; } & .foldertree .ygtvdepth4 { margin-left: 4.5rem; }
+  & .foldertree .fp-filename-icon a, & .foldertree .ygtvcontent > a, & .foldertree .ygtvcontent .fp-filename-icon { display: flex !important; align-items: center; gap: .7rem; color: var(--v-ink) !important; text-decoration: none !important; font-weight: 600; font-size: .93rem; }
+  & .foldertree .fp-icon img, & .foldertree .ygtvcontent img { width: 28px !important; height: 28px !important; padding: 4px; border-radius: 8px; background: var(--v-sunk); flex: 0 0 auto; }
+  & .foldertree .ygtvtable:hover .fp-filename { color: var(--v-brand); }
+  & .foldertree + .mdl-align, & .folderbuttons { margin-top: .6rem; }
+
   /* картки подій (день, майбутні події) */
   & .calendarwrapper .event { margin-top: .7rem !important; }
   & .calendarwrapper .event > .card { border: 1px solid var(--v-line) !important; border-radius: 16px !important; overflow: hidden; box-shadow: var(--v-sh); background: var(--v-surface); position: relative; }
@@ -636,6 +656,81 @@
   & body#page-calendar-view #page-header > div, & body#page-calendar-view #page-header .card-body { padding-top: .6rem !important; padding-bottom: .4rem !important; }
   & body#page-calendar-view .calendarwrapper .header, & body#page-calendar-view .controls { margin-bottom: .4rem !important; }
   & body#page-calendar-view .calendarmonth caption, & body#page-calendar-view .calendar-controls h2, & body#page-calendar-view .current { font-size: 1.25rem !important; margin: 0 !important; }
+
+  /* текст, який викладач вставив дрібним шрифтом або Times — читабельно */
+  & #region-main .generalbox :is(p, span, li, td, div, font, a)[style*="font-size"]:not(h1 *, h2 *, h3 *, h4 *), & #region-main .no-overflow :is(p, span, li, td, div, font, a)[style*="font-size"]:not(h1 *, h2 *, h3 *, h4 *), & #region-main .no-overflow font[size] { font-size: .95rem !important; line-height: 1.55 !important; }
+  & #region-main .generalbox [style*="font-family"], & #region-main .no-overflow [style*="font-family"], & #region-main .no-overflow font[face] { font-family: inherit !important; }
+  & #region-main .no-overflow p, & #region-main .no-overflow li { line-height: 1.55; }
+  /* глосарій: записи картками з відступами, літери-розділювачі */
+  & table.glossarypost td.entry, & table.glossarypost td { padding: 1rem 1.25rem .8rem !important; border: 0 !important; background: transparent !important; }
+  & table.glossarypost tr:not(:has(td.entry)) td:empty { display: none; }
+  & .glossarypost, & table.glossarypost { width: 100% !important; border-collapse: separate !important; padding: 0 !important; overflow: hidden; margin: 0 0 .6rem !important; border: 1px solid var(--v-line) !important; border-radius: 14px !important; background: var(--v-surface) !important; box-shadow: var(--v-sh); }
+  & .glossarypost .concept, & .glossarypost h4 { font-family: var(--v-ui); font-size: 1.02rem !important; font-weight: 700; margin: 0 0 .35rem !important; color: var(--v-ink); }
+  & .glossarypost .no-overflow, & .glossarypost .entry { font-size: .93rem; color: var(--v-ink2); }
+  & .glossarypost .entrylowersection, & .glossarypost .commands { margin: .4rem 0 0 !important; padding: 0 !important; border: 0 !important; min-height: 0 !important; display: flex; justify-content: flex-end; gap: .4rem; }
+  & .glossarypost .entrylowersection hr, & .glossarypost hr { display: none; }
+  & .glossarycategoryheader h3, & .glossarycategoryheader, & .glossarypost + h3, & #region-main .glossarydisplay h3, & .mod-glossary-letter, & .glossary-letter { font-family: var(--v-display); font-weight: 600; font-size: 1.1rem !important; margin: 1.2rem 0 .5rem !important; color: var(--v-brand); text-align: left !important; }
+  & .glossaryexplain, & .glossaryalphabet { margin: .4rem 0 1rem; }
+  /* записи форуму */
+  & .forumpost { border: 1px solid var(--v-line) !important; border-radius: 16px !important; background: var(--v-surface) !important; box-shadow: var(--v-sh); padding: 1rem 1.2rem !important; margin-bottom: .8rem !important; }
+  /* сторінки з текстом (сторінка, опис, книга): зручна ширина рядка, «Остання зміна» — дрібно */
+  & body.path-mod-page #region-main .generalbox, & body.path-mod-book #region-main .book_content, & body.path-mod-label #region-main .generalbox { padding: 1.6rem clamp(1.2rem, 3vw, 2.4rem) !important; }
+  & body.path-mod-page #region-main .generalbox .no-overflow, & body.path-mod-book .book_content .no-overflow { max-width: 78ch; }
+  & #region-main .modified { margin-top: .6rem; font-size: .8rem; color: var(--v-muted); }
+  /* таблиці «Статус роботи» та подібні: ліва колонка — підписи, праворуч — значення */
+  & table.generaltable th.cell.c0, & .submissionsummarytable th, & .submissionstatustable th, & table.quizreviewsummary th { width: 13rem; background: transparent !important; color: var(--v-muted) !important; font-size: .84rem !important; font-weight: 600 !important; vertical-align: middle; }
+  & .submissionsummarytable, & .submissionstatustable .generaltable, & .submissionsummarytable table { border: 1px solid var(--v-line) !important; border-radius: 14px; overflow: hidden; border-collapse: separate !important; border-spacing: 0; }
+  & .submissionsummarytable td, & .submissionsummarytable th { border-top: 1px solid var(--v-line) !important; padding: .8rem 1rem !important; }
+  & .submissionsummarytable tr:first-child > * { border-top: 0 !important; }
+  & .submissionsummarytable td { font-weight: 600; color: var(--v-ink); vertical-align: middle; }
+  & .submissionsummarytable .submissionstatussubmitted, & .submissionsummarytable .earlysubmission, & .submissionsummarytable .submissiongraded { background: var(--v-ok-soft) !important; color: var(--v-ok) !important; box-shadow: inset 3px 0 0 var(--v-ok); }
+  & .submissionsummarytable .overdue, & .submissionsummarytable .latesubmission { background: var(--v-bad-soft) !important; color: var(--v-bad) !important; box-shadow: inset 3px 0 0 var(--v-bad); }
+  & .submissionsummarytable .submissionnotgraded, & .submissionsummarytable .submissionstatusnew { color: var(--v-ink2) !important; }
+  & .submissionsummarytable .ygtvtable, & .submissionsummarytable .fileuploadsubmission { border: 0 !important; box-shadow: none !important; }
+  /* дерево файлів (у відповідях, папках): без ліній-гілок */
+  & .ygtvtable td.ygtvcell:not(.ygtvcontent):not(.ygtvhtml) { width: 0 !important; padding: 0 !important; background: none !important; }
+  & .ygtvtable td.ygtvln, & .ygtvtable td.ygtvtn, & .ygtvtable td.ygtvlp, & .ygtvtable td.ygtvlm, & .ygtvtable td.ygtvtp, & .ygtvtable td.ygtvtm, & .ygtvtable td.ygtvdepthcell { display: none !important; }
+  & .fileuploadsubmission { display: inline-flex; align-items: center; gap: .5rem; padding: .35rem .7rem; border-radius: 10px; background: var(--v-sunk); }
+  & .fileuploadsubmission img { width: 22px; height: 22px; }
+  & .fileuploadsubmissiontime { margin-left: .6rem; font-size: .8rem; color: var(--v-muted); font-weight: 500; }
+  /* тести: питання картками, варіанти відповідей — великі рядки, навігація кружечками */
+  & .que { display: block !important; border: 1px solid var(--v-line) !important; border-radius: 16px !important; overflow: hidden; background: var(--v-surface) !important; box-shadow: var(--v-sh); margin: 0 0 1.1rem !important; }
+  & .que .info { float: none !important; width: auto !important; display: flex !important; flex-wrap: wrap; align-items: center; gap: .3rem 1rem; margin: 0 !important; padding: .75rem 1.2rem !important; background: var(--v-sunk) !important; border: 0 !important; border-bottom: 1px solid var(--v-line) !important; border-radius: 0 !important; color: var(--v-ink2); }
+  & .que .info .no { font-family: var(--v-display); font-weight: 600; font-size: .95rem; margin: 0 !important; color: var(--v-ink); }
+  & .que .info .state, & .que .info .grade { font-size: .82rem; color: var(--v-muted); margin: 0 !important; }
+  & .que .info .questionflag { margin: 0 0 0 auto !important; font-size: .82rem; }
+  & .que .content { margin: 0 !important; padding: 1.1rem 1.2rem 1.2rem !important; }
+  & .que .formulation { background: var(--v-brand-tint) !important; color: var(--v-ink) !important; border: 0 !important; border-radius: 12px !important; padding: 1rem 1.2rem !important; margin: 0 0 .8rem !important; }
+  & .que .qtext { font-size: 1rem; font-weight: 600; line-height: 1.5; margin-bottom: .9rem !important; }
+  & .que .ablock .prompt { font-size: .82rem; color: var(--v-muted); margin-bottom: .45rem; }
+  & .que .answer { display: grid; gap: .45rem; }
+  & .que .answer > div, & .que .answer > .r0, & .que .answer > .r1 { display: flex; align-items: flex-start; gap: .65rem; margin: 0 !important; padding: .65rem .85rem !important; border: 1px solid var(--v-line); border-radius: 11px; background: var(--v-surface); cursor: pointer; transition: border-color .12s, background .12s; }
+  & .que .answer > div:hover { border-color: var(--v-brand); }
+  & .que .answer > div:has(input:checked) { border-color: var(--v-brand); background: var(--v-brand-soft); }
+  & .que .answer > div.correct { border-color: var(--v-ok); background: var(--v-ok-soft); }
+  & .que .answer > div.incorrect { border-color: var(--v-bad); background: var(--v-bad-soft); }
+  & .que .answer input[type=radio], & .que .answer input[type=checkbox] { margin-top: .2rem; accent-color: var(--v-brand); width: 1.05rem; height: 1.05rem; flex: 0 0 auto; }
+  & .que .answer label, & .que .answer .d-flex { margin: 0 !important; flex: 1; cursor: pointer; }
+  & .que .answernumber { font-weight: 700; color: var(--v-brand); margin-right: .25rem; }
+  & .que .outcome, & .que .comment { border: 0 !important; border-radius: 12px !important; padding: .9rem 1.1rem !important; margin-top: .6rem !important; }
+  & .que .im-controls, & .que .submitbtns { margin-top: .8rem; }
+  & .qn_buttons { display: flex !important; flex-wrap: wrap; gap: .35rem; }
+  & .qn_buttons .qnbutton { width: 2.3rem !important; height: 2.3rem !important; min-width: 0; margin: 0 !important; border-radius: 10px !important; border: 1px solid var(--v-line) !important; background: var(--v-surface) !important; display: inline-flex !important; align-items: center; justify-content: center; font-weight: 700; font-size: .85rem; color: var(--v-ink) !important; text-decoration: none !important; overflow: hidden; position: relative; }
+  & .qn_buttons .qnbutton .thispageholder, & .qn_buttons .qnbutton .trafficlight { display: none !important; }
+  & .qn_buttons .qnbutton.answersaved, & .qn_buttons .qnbutton.complete { background: var(--v-brand-soft) !important; border-color: var(--v-brand) !important; color: var(--v-brand) !important; }
+  & .qn_buttons .qnbutton.thispage { box-shadow: 0 0 0 2px var(--v-brand) !important; }
+  & .qn_buttons .qnbutton.correct { background: var(--v-ok-soft) !important; border-color: var(--v-ok) !important; color: var(--v-ok) !important; }
+  & .qn_buttons .qnbutton.incorrect, & .qn_buttons .qnbutton.notanswered { background: var(--v-bad-soft) !important; border-color: var(--v-bad) !important; color: var(--v-bad) !important; }
+  & .qn_buttons .qnbutton.partiallycorrect { background: var(--v-warn-soft) !important; border-color: var(--v-warn) !important; color: var(--v-warn) !important; }
+  & .qn_buttons .qnbutton.flagged::after { content: ""; position: absolute; top: 3px; right: 3px; width: 6px; height: 6px; border-radius: 50%; background: var(--v-bad); }
+  & #quiz-timer, & #quiz-timer-wrapper { border-radius: 12px; padding: .5rem .9rem; background: var(--v-warn-soft); color: var(--v-warn); font-weight: 700; }
+  & .quizinfo, & .quizattempt { text-align: left; }
+  & .quizinfo p { margin: .2rem 0; color: var(--v-ink2); }
+  /* таблиця обговорень форуму */
+  & .discussion-list th, & .discussion-list td { background: transparent !important; border-color: var(--v-line) !important; }
+  & .discussion-list thead th { font-size: .8rem; font-weight: 650; color: var(--v-muted) !important; }
+  & .discussion-list tbody tr:hover > * { background: var(--v-brand-tint) !important; }
+  & .discussion-list .discussion .topic a, & .discussion-list th.topic a { color: var(--v-ink) !important; font-weight: 650; }
 
   /* шапка діяльності (дати здачі) і світлі фони Moodle */
   & .activity-header { background: var(--v-surface) !important; border: 1px solid var(--v-line) !important; border-radius: var(--v-r) !important; box-shadow: var(--v-sh); padding: .9rem 1.2rem !important; color: var(--v-ink2); }
