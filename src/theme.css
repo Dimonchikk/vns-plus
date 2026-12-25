@@ -1259,3 +1259,16 @@
   & .vns2-confirm.info .bt .yes { background: var(--v-brand); border-color: var(--v-brand); }
   & .vns2-confirm.info .bt .no { display: none; }
 }
+:root:not(.vns2-off) {
+  /* ===== стандартні вікна-повідомлення Moodle (YUI: «Помилка», «Підтвердіть», …) ===== */
+  & .moodle-dialogue-base .moodle-dialogue-wrap { border-radius: 18px !important; overflow: clip !important; border: 0 !important; background: var(--v-surface) !important; box-shadow: 0 24px 60px rgba(15,23,42,.28) !important; }
+  & .moodle-dialogue-base .moodle-dialogue-hd { display: flex !important; align-items: center; justify-content: space-between; gap: 1rem; margin: 0 !important; padding: 1rem 1.2rem .4rem !important; border: 0 !important; background: none !important; }
+  & .moodle-dialogue-base .moodle-dialogue-hd h3, & .moodle-dialogue-base .moodle-dialogue-hd .yui3-widget-hd { margin: 0 !important; font-family: var(--v-display); font-size: 1.15rem !important; line-height: 1.3 !important; }
+  & .moodle-dialogue-base .closebutton { position: static !important; flex: none; width: 2rem; height: 2rem; margin: 0 !important; display: inline-flex; align-items: center; justify-content: center; border-radius: 9px; background: var(--v-sunk) !important; border: 0 !important; opacity: 1 !important; }
+  & .moodle-dialogue-base .moodle-dialogue-bd { padding: .4rem 1.2rem 1.2rem !important; color: var(--v-ink2, var(--v-ink)); font-size: .93rem; line-height: 1.5; }
+  & .moodle-dialogue-base :is(.confirmation-dialogue, .moodle-dialogue-confirm) .moodle-dialogue-bd, & .moodle-dialogue-base .moodle-exception-message { text-align: left; }
+  & .moodle-dialogue-base :is(.confirmation-buttons, .dialogue-buttons, .moodle-dialogue-ft) { display: flex !important; justify-content: flex-end; gap: .5rem; margin-top: 1rem !important; padding: 0 !important; border: 0 !important; }
+  & .moodle-dialogue-base :is(.confirmation-buttons, .dialogue-buttons, .moodle-dialogue-ft) :is(input, button, .btn) { min-width: 6.5rem; padding: .6rem 1.1rem !important; border-radius: 11px !important; font-weight: 650; box-shadow: none !important; outline: none; }
+  & .moodle-dialogue-base :is(.confirmation-buttons, .dialogue-buttons, .moodle-dialogue-ft) :is(input, button, .btn):focus-visible { outline: 2px solid var(--v-brand) !important; outline-offset: 2px; }
+  & .moodle-dialogue-base :is(.confirmation-buttons, .dialogue-buttons) :is(input, button):not(.btn-primary):not(:first-child) { background: var(--v-surface) !important; border: 1px solid var(--v-line) !important; color: var(--v-ink) !important; }
+}
