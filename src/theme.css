@@ -189,6 +189,30 @@
   & .fdate_time_selector > .fitem, & .fdate_selector > .fitem { margin: 0 !important; }
   & .fdate_time_selector .form-select, & .fdate_selector .form-select { margin: 0 !important; padding-left: .65rem !important; }
   & .fdate_time_selector > a, & .fdate_selector > a, & .fdate_time_selector .visibleifjs, & .fdate_selector .visibleifjs { display: inline-flex; align-items: center; justify-content: center; width: 2.4rem; height: 2.4rem; border-radius: 11px; background: var(--v-brand-soft); margin: 0 !important; }
+  /* картки подій (день, майбутні події) */
+  & .calendarwrapper .event { margin-top: .7rem !important; }
+  & .calendarwrapper .event > .card { border: 1px solid var(--v-line) !important; border-radius: 16px !important; overflow: hidden; box-shadow: var(--v-sh); background: var(--v-surface); position: relative; }
+  & .calendarwrapper .event > .card::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; width: 4px; background: var(--v-brand); }
+  & .calendarwrapper .event > .card:has(.calendar_event_course)::before { background: #E8875A; }
+  & .calendarwrapper .event > .card:has(.calendar_event_site)::before { background: #4CAF6A; }
+  & .calendarwrapper .event > .card:has(.calendar_event_user)::before { background: #5A8FD8; }
+  & .calendarwrapper .event > .card:has(.calendar_event_group)::before { background: #E3B23C; }
+  & .calendarwrapper .event > .card:has(.calendar_event_category)::before { background: #9B6BC4; }
+  & .calendarwrapper .event .card-header { background: transparent !important; border: 0 !important; padding: .85rem 1.2rem .2rem 1.3rem !important; display: flex; align-items: center; gap: .55rem; }
+  & .calendarwrapper .event .card-header .commands { order: 3; margin-left: auto; }
+  & .calendarwrapper .event .card-header .icon { margin: 0 !important; }
+  & .calendarwrapper .event .card-header h3.name { font-family: var(--v-ui); font-size: 1.02rem !important; font-weight: 700; margin: 0 !important; color: var(--v-ink); }
+  & .calendarwrapper .event .description { padding: .35rem 1.2rem .3rem 1.3rem !important; display: flex; flex-wrap: wrap; gap: .35rem 1.4rem; }
+  & .calendarwrapper .event .description > .row { margin: 0 !important; display: inline-flex; flex-wrap: nowrap; align-items: center; gap: .45rem; width: auto; }
+  & .calendarwrapper .event .description > .row > .col-1 { flex: 0 0 auto !important; width: auto !important; max-width: none !important; padding: 0 !important; color: var(--v-muted); }
+  & .calendarwrapper .event .description > .row > .col-11 { flex: 0 1 auto !important; width: auto !important; max-width: none !important; padding: 0 !important; font-size: .88rem; color: var(--v-ink2); }
+  & .calendarwrapper .event .description > .row:has(.description-content), & .calendarwrapper .event .description > .row:has(.description-content) > .col-11 { flex-basis: 100% !important; width: 100% !important; }
+  & .calendarwrapper .event .description .date, & .calendarwrapper .event .description .dimmed_text { color: var(--v-ink2) !important; font-weight: 600; }
+  & .calendarwrapper .event .description a { text-decoration: none; }
+  & .calendarwrapper .event .card-footer { border: 0 !important; padding: .2rem 1.2rem .85rem 1.3rem !important; text-align: left !important; background: transparent !important; }
+  & .calendarwrapper .event .card-footer .card-link { display: inline-flex; align-items: center; padding: .38rem .85rem; border-radius: 10px; background: var(--v-brand-soft); color: var(--v-brand) !important; font-weight: 650; font-size: .86rem; text-decoration: none !important; }
+  & .calendarwrapper .event .card-footer .card-link:hover { background: var(--v-brand); color: var(--v-surface) !important; }
+
   /* вибір дати (календарик Moodle) */
   & #dateselector-calendar-panel { z-index: 1100 !important; }
   & #dateselector-calendar-panel, & #dateselector-calendar-panel .yui3-overlay-content, & #dateselector-calendar-panel .yui3-widget-bd, & #dateselector-calendar-panel .yui3-calendar { background: transparent !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
