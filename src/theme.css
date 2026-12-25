@@ -1029,3 +1029,16 @@
   & .popover-region-content-container .content-item-body { gap: 0; align-items: flex-start; }
   & .popover-region-content-container .content-item-footer { padding-left: 3.4rem !important; }
 }
+:root:not(.vns2-off) {
+  /* ===== підвал сторінки ===== */
+  & #page-footer { background: transparent !important; color: var(--v-muted) !important; border-top: 1px solid var(--v-line); margin-top: 2rem; }
+  & #page-footer .footer-dark-inner, & #page-footer > .container { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: center; gap: .5rem 1.4rem; max-width: 72rem; padding: 1.4rem 1rem 1.8rem !important; font-size: .82rem; }
+  & #page-footer :is(.pb-3, .logininfo, .homelink, .tool_dataprivacy, .footer-support-link, .tool_usertours-resettourcontainer, div:has(> .mobilelink)) { margin: 0 !important; padding: 0 !important; }
+  & #page-footer #course-footer:empty, & #page-footer .tool_usertours-resettourcontainer:empty { display: none; }
+  & #page-footer .performanceinfo, & #page-footer .pageinfo, & #page-footer .purgecaches, & #page-footer nav.d-md-none { display: none !important; }
+  & #page-footer a { color: var(--v-muted) !important; text-decoration: none !important; font-weight: 550; }
+  & #page-footer a:hover { color: var(--v-brand) !important; }
+  & #page-footer .footer-support-link a { display: inline-flex; align-items: center; gap: .35rem; padding: .4rem .8rem; border-radius: 999px; background: var(--v-surface); border: 1px solid var(--v-line); }
+  & #page-footer .logininfo { order: -1; flex-basis: 100%; text-align: center; color: var(--v-muted); }
+  & #page-footer .logininfo a { color: var(--v-ink) !important; }
+}
