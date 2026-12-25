@@ -189,7 +189,7 @@
 
   let tnObs = false;
   function tidyNotif() {
-    if (!tnObs) { tnObs = true; let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => { tidyNotif(); fmLimits(); }, 250); }).observe(document.body, { childList: true, subtree: true }); }
+    if (!tnObs) { tnObs = true; let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => { tidyNotif(); fmLimits(); footerSupport(); }, 250); }).observe(document.body, { childList: true, subtree: true }); }
     for (const el of $$('.popover-region-content-container .notification-message, .notification-area .subject-container, .notification-area .content-item-body h3, .notification-area .notification-message')) {
       if (el.dataset.v2 || !/\{\$a/.test(el.textContent)) continue; el.dataset.v2 = 1;
       el.textContent = el.textContent.replace(/:?\s*\{\$an?->[^}]*\}/g, '').replace(/\s{2,}/g, ' ').trim() || 'Нагадування про термін';
@@ -243,10 +243,19 @@
     for (const [s, t] of [['.fp-vb-icons', 'Показати плитками'], ['.fp-vb-details', 'Показати списком'], ['.fp-vb-tree', 'Показати деревом папок'], ['.fp-btn-add .btn', 'Додати файл'], ['.fp-btn-mkdir .btn', 'Створити папку'], ['.fp-btn-download .btn', 'Завантажити всі файли архівом']])
       for (const b of $$(s)) if (!b.title) b.title = t;
   }
+  const TG_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13.1l-4.9-1.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5Z"/></svg>';
+  function topSupport() {
+    const un = $('#usernavigation'); if (!un || $('.vns2-tgbtn')) return;
+    const a = document.createElement('a'); a.className = 'vns2-tgbtn'; a.href = 'https://t.me/vnsplus_support_bot?start=nav'; a.target = '_blank'; a.rel = 'noopener';
+    a.title = 'Помилка, ідея чи питання щодо ВНС+ — напиши в Telegram'; a.setAttribute('aria-label', a.title);
+    a.innerHTML = TG_SVG + '<span class="t">Підтримка</span>';
+    const s = $('.vns2-sbtn', un); s ? s.after(a) : un.prepend(a);
+  }
   function footerSupport() {
+    topSupport();
     const f = $('#page-footer .footer-dark-inner, #page-footer > .container'); if (!f || $('.vns2-tgsup', f)) return;
     const d = document.createElement('div'); d.className = 'vns2-tgsup';
-    d.innerHTML = '<a href="https://t.me/vnsplus_support_bot?start=site" target="_blank" rel="noopener">💬 Помилка чи ідея щодо ВНС+? Напиши в Telegram</a>';
+    d.innerHTML = '<a href="https://t.me/vnsplus_support_bot?start=site" target="_blank" rel="noopener">' + TG_SVG + 'Помилка чи ідея щодо ВНС+? Напиши нам у Telegram</a><a href="https://t.me/vnsplus_news" target="_blank" rel="noopener">📣 Новини ВНС+</a>';
     f.append(d);
   }
   function onlineBlock() {
