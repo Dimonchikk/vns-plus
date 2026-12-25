@@ -5,7 +5,7 @@
   if (window.__vns2) return; window.__vns2 = true;
   const root = document.documentElement;
   const hasChrome = typeof chrome !== 'undefined' && !!chrome.storage?.sync;
-  const DEF = { on: true, theme: 'light', size: 0, dash: true, search: true };
+  const DEF = { on: true, theme: 'light', size: 0, dash: true, search: true, group: '' };
   let P = { ...DEF };
 
   const apply = () => {
@@ -73,6 +73,33 @@
       past: !!(c.enddate && c.enddate < now), hidden: !!c.hiddenbycourse, last: c.timeaccess || 0 }));
     cache.set('courses', list); return list;
   })().catch(e => { coursesP = null; throw e; }));
+
+  /* ---------- академічна група студента (для розкладу) ---------- */
+  const GRX = /([А-ЯІЇЄҐA-Z]{1,6}-\d{2,3}[а-яіїєґa-z]{0,4})/;
+  const myId = () => ($('#usernavigation a[href*="/user/profile.php?id="], .usermenu a[href*="/user/profile.php?id="], a[href*="/user/profile.php?id="]')?.href.match(/id=(\d+)/) || [])[1];
+  let groupP = null;
+  const getGroup = () => groupP || (groupP = (async () => {
+    if (P.group) return P.group.trim();
+    const c = cache.get('group', 14 * 864e5); if (c) return c;
+    const uid = myId(); const cs = (await getCourses()).filter(x => !x.past).sort((a, b) => b.last - a.last).slice(0, 4);
+    const votes = {};
+    for (const co of cs) {
+      try {
+        const doc = new DOMParser().parseFromString(await (await fetch(`/user/index.php?id=${co.id}&perpage=5000`, { credentials: 'same-origin' })).text(), 'text/html');
+        const mine = uid && [...doc.querySelectorAll('tr')].find(tr => tr.querySelector(`a[href*="user/view.php?id=${uid}&"], a[href$="user/view.php?id=${uid}"], a[href*="profile.php?id=${uid}"]`));
+        const own = mine && (mine.textContent.match(GRX) || [])[1];
+        if (own) { cache.set('group', own); return own; }
+        for (const m of doc.body.textContent.matchAll(new RegExp('Група\\s+' + GRX.source, 'g'))) votes[m[1]] = (votes[m[1]] || 0) + 1;
+      } catch (e) {}
+    }
+    const best = Object.entries(votes).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
+    if (best) cache.set('group', best); return best;
+  })().catch(() => ''));
+  const scheduleUrl = g => 'https://lpnu.pp.ua/' + (g ? encodeURIComponent(g) : '');
+  function wireSchedule(a) {
+    a.href = scheduleUrl(''); a.target = '_blank'; a.rel = 'noopener';
+    getGroup().then(g => { if (g) { a.href = scheduleUrl(g); a.title = 'Розклад групи ' + g; } });
+  }
 
   function start() {
     if (!document.body) return;
@@ -190,6 +217,7 @@
       ['/message/index.php', 'Повідомлення', /^\/message\//], ['/user/files.php', 'Мої файли', /^\/user\/files/], ['/course/index.php', 'Каталог', /^\/course\/(index|search)\.php/]];
     const n = document.createElement('nav'); n.className = 'vns2-nav'; n.setAttribute('aria-label', 'Розділи ВНС');
     n.innerHTML = links.map(([h, t, rx]) => `<a href="${h}"${rx.test(location.pathname) ? ' class="on" aria-current="page"' : ''}>${t}</a>`).join('');
+    const s = document.createElement('a'); s.textContent = 'Розклад'; s.className = 'vns2-sched'; wireSchedule(s); n.append(s);
     brand.after(n);
   }
 
@@ -255,10 +283,11 @@
     box.innerHTML = `<div class="vns2-hello"><div><h2>${greet}${name ? ', ' + esc(name) : ''}</h2><p>${DOW[now.getDay()]}, ${now.getDate()} ${MONF[now.getMonth()]}</p></div></div>
       <div class="vns2-grid"><div class="vns2-card vns2-next" id="vns2Next"><span class="lbl">Найважливіше зараз</span><p class="vns2-empty">Завантажуємо…</p></div>
       <div class="vns2-card"><h3>⏰ Дедлайни <a class="more" href="/calendar/view.php?view=month">Усі в календарі</a></h3><div id="vns2Ev"><p class="vns2-empty">Завантажуємо…</p></div></div></div>
-      <div class="vns2-quick"><a href="/grade/report/overview/index.php">⭐ Мої оцінки</a><a href="/calendar/view.php?view=month">📅 Календар місяця</a><a href="/message/index.php">💬 Повідомлення</a><a href="/user/files.php">🗂️ Особисті файли</a>${P.search ? '<a href="#" data-vns2-search>🔎 Пошук по всіх курсах</a>' : ''}</div>
+      <div class="vns2-quick"><a href="/grade/report/overview/index.php">⭐ Мої оцінки</a><a href="/calendar/view.php?view=month">📅 Календар місяця</a><a href="#" data-vns2-sched>🕘 Розклад занять</a><a href="/message/index.php">💬 Повідомлення</a><a href="/user/files.php">🗂️ Особисті файли</a>${P.search ? '<a href="#" data-vns2-search>🔎 Пошук по всіх курсах</a>' : ''}</div>
       <div class="vns2-tools"><div class="vns2-sec-title">Мої курси</div><div class="vns2-seg" role="group" aria-label="Які курси показати"><button type="button" data-f="all" class="on">Усі</button><button type="button" data-f="now">Поточні</button><button type="button" data-f="past">Минулі</button></div></div>
       <div class="vns2-courses" id="vns2Courses"><p class="vns2-empty">Завантажуємо…</p></div>`;
     main.prepend(box);
+    const sl = $('[data-vns2-sched]', box); if (sl) wireSchedule(sl);
     $('[data-vns2-search]', box)?.addEventListener('click', e => { e.preventDefault(); openPalette(); });
     const evBox = $('#vns2Ev', box), nextBox = $('#vns2Next', box), cBox = $('#vns2Courses', box);
 

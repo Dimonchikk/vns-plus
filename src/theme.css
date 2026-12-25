@@ -78,6 +78,7 @@
   & .vns2-nav a { color: var(--v-ink2) !important; text-decoration: none; font-weight: 550; font-size: .93rem; padding: .5rem .8rem; border-radius: 12px; white-space: nowrap; }
   & .vns2-nav a:hover { background: var(--v-sunk); color: var(--v-ink) !important; }
   & .vns2-nav a.on { background: var(--v-brand-soft); color: var(--v-brand-ink) !important; }
+  & .vns2-nav a.vns2-sched::after { content: "↗"; margin-left: .25rem; font-size: .8em; color: var(--v-muted); }
   /* фокус: без квадратних рамок Moodle після кліку, акуратне кільце лише з клавіатури */
   & a:focus, & a.focus, & button:focus, & button.focus, & .btn:focus, & .btn.focus, & .nav-link:focus, & .nav-link.focus, & .nav-link:focus-visible, & .aabtn:focus, & .aabtn.focus, & [role="button"]:focus, & [role="button"].focus, & .vns2-chip:focus, & .vns2-seg button:focus { box-shadow: none !important; outline: none !important; }
   & [role="treeitem"].focus > :first-child, & [role="treeitem"]:focus > :first-child { box-shadow: none !important; }

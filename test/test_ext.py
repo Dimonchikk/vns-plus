@@ -40,7 +40,7 @@ with sync_playwright() as p:
     pg.goto('https://vns.lpnu.ua/my/'); pg.wait_for_timeout(1200)
     check('тема застосована (шрифт Onest)', 'Onest' in pg.evaluate("getComputedStyle(document.body).fontFamily"))
     check('шрифт завантажено з розширення', pg.evaluate("document.fonts.check('600 16px Onest')") or pg.wait_for_timeout(800) or pg.evaluate("[...document.fonts].some(f=>f.family.includes('Onest')&&f.status==='loaded')"))
-    check('навігація: 7 пунктів, «Головна» активна', pg.locator('.vns2-nav a').count() == 7 and pg.locator('.vns2-nav a.on').inner_text() == 'Головна')
+    check('навігація: 8 пунктів з «Розклад», «Головна» активна', pg.locator('.vns2-nav a').count() == 8 and pg.locator('.vns2-nav a.on').inner_text() == 'Головна' and 'lpnu.pp.ua' in pg.get_attribute('.vns2-nav a.vns2-sched', 'href'))
     check('привітання з імʼям', 'Дмитро' in pg.inner_text('.vns2-hello'))
     check('найважливіше: прострочене завдання', 'Прострочено' in pg.inner_text('#vns2Next') and 'Енергоефективні' in pg.inner_text('#vns2Next'))
     check('дедлайни: 3, позначки прострочено / скоро', pg.locator('#vns2Ev .vns2-ev').count() == 3 and pg.locator('#vns2Ev .vns2-pill.bad').count() == 1 and pg.locator('#vns2Ev .vns2-pill.warn').count() == 1)
