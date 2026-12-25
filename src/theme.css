@@ -1217,3 +1217,9 @@
   & #page-footer .footer-support-link a::before { content: "✉"; font-size: .95rem; font-family: system-ui, sans-serif; }
   & #page-footer .footer-support-link a { line-height: 1.2; height: 2rem; padding: 0 .9rem !important; }
 }
+:root:not(.vns2-off) {
+  /* усе керування — зліва: кнопки, потім «Вигляд:» з перемикачем */
+  & .filemanager .fp-viewbar { margin: 0 0 0 .4rem !important; position: relative; }
+  & .filemanager .filemanager-toolbar .fp-viewbar::before { content: "Вигляд:"; position: absolute; right: calc(100% + .45rem); top: 50%; transform: translateY(-50%); color: var(--v-muted); font-size: .8rem; font-weight: 600; white-space: nowrap; }
+  & .filemanager .fp-toolbar { padding-right: 4.2rem !important; margin-right: .4rem !important; border-right: 1px solid color-mix(in srgb, var(--v-ink) 10%, transparent); }
+}
