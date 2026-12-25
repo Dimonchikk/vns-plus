@@ -982,7 +982,7 @@
   & .vns2-sem .nav button { min-width: 2.4rem; height: 2.3rem; padding: 0 .8rem; border: 0; border-radius: 9px; background: transparent; color: var(--v-ink); font: inherit; font-weight: 650; font-size: .9rem; cursor: pointer; }
   & .vns2-sem .nav button:hover { background: var(--v-surface); box-shadow: 0 1px 3px rgba(15,23,42,.12); }
   & .vns2-sem .nav button[data-k="-1"], & .vns2-sem .nav button[data-k="1"] { font-size: 1.2rem; }
-  & .vns2-sem .months { display: grid; grid-template-columns: repeat(auto-fill, minmax(14.5rem, 1fr)); gap: .8rem; }
+  & .vns2-sem .months { display: grid; grid-template-columns: repeat(auto-fit, minmax(14.5rem, 1fr)); gap: .8rem; }
   & .vns2-sem .mm { padding: .8rem .8rem .7rem; border-radius: var(--v-r); background: var(--v-surface); border: 1px solid var(--v-line); box-shadow: var(--v-sh); }
   & .vns2-sem .mh { display: flex; align-items: center; justify-content: space-between; margin-bottom: .45rem; }
   & .vns2-sem .mh b { font-family: var(--v-display); font-size: 1rem; }

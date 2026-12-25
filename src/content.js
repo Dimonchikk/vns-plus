@@ -361,6 +361,7 @@
   const semOf = d => { const m = d.getMonth(), y = d.getFullYear(); if (m >= 6) return { y, n: 1 }; if (m === 0) return { y: y - 1, n: 1 }; return { y: y - 1, n: 2 }; };
   const semMonths = s => s.n === 1 ? [8, 9, 10, 11, 12].map(m => ({ y: s.y + (m > 11 ? 1 : 0), m: m % 12 })) : [1, 2, 3, 4, 5].map(m => ({ y: s.y + 1, m }));
   const semShift = (s, k) => { let { y, n } = s; n += k; while (n > 2) { n -= 2; y++; } while (n < 1) { n += 2; y--; } return { y, n }; };
+  const plEv = n => n % 10 === 1 && n % 100 !== 11 ? 'подія' : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? 'події' : 'подій';
   let semState = null, semFilter = '';
   /* ВНС перемальовує меню видів після кожної зміни, тому пункт «Семестр» повертаємо щоразу */
   function semMenu() {
@@ -431,7 +432,7 @@
           const dt = new Date(y, m, d), es = byDay[`${y}-${m}-${d}`] || [], isT = +dt === +today;
           const dots = es.slice(0, 3).map(e => `<i class="k-${key(e)}"></i>`).join('');
           const ts = Math.floor(dt / 1000);
-          cells += es.length ? `<a href="/calendar/view.php?view=day&time=${ts}${course !== 1 ? '&course=' + course : ''}" class="d has${isT ? ' t' : ''}${dt < today ? ' past' : ''}" title="${es.length} ${es.length === 1 ? 'подія' : 'події'}"><b>${d}</b><span>${dots}</span></a>` : `<span class="d${isT ? ' t' : ''}"><b>${d}</b></span>`;
+          cells += es.length ? `<a href="/calendar/view.php?view=day&time=${ts}${course !== 1 ? '&course=' + course : ''}" class="d has${isT ? ' t' : ''}${dt < today ? ' past' : ''}" title="${es.length} ${plEv(es.length)}"><b>${d}</b><span>${dots}</span></a>` : `<span class="d${isT ? ' t' : ''}"><b>${d}</b></span>`;
         }
         const n = list.filter(e => { const d = new Date(e.timestart * 1000); return d.getFullYear() === y && d.getMonth() === m; }).length;
         return `<div class="mm"><div class="mh"><b>${MON_N[m]}</b>${n ? `<span>${n}</span>` : ''}</div><div class="wd">${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'].map(w => `<span>${w}</span>`).join('')}</div><div class="g">${cells}</div></div>`;
@@ -443,7 +444,7 @@
         const past = d < today;
         rows += `<a class="r${past ? ' past' : ''}" href="${esc(e.url || '#')}"><span class="dt"><b>${d.getDate()}</b><small>${WD[d.getDay()]}</small></span><span class="ic">${ICON[e.modulename] || '📌'}</span><span class="tx"><b>${esc(e.name)}</b><small>${esc(e.course?.fullname || 'Особиста подія')} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}</small></span>${k !== 'other' ? `<span class="vns2-tag k-${k}">${tagName(k, e.name)}</span>` : ''}</a>`;
       }
-      box.innerHTML = `<header class="sh"><div><h2>${title}</h2><small>${range} · ${ev.length} ${ev.length % 10 === 1 && ev.length % 100 !== 11 ? 'подія' : 'подій'}</small></div><div class="nav"><button type="button" data-k="-1" aria-label="Попередній семестр">‹</button><button type="button" data-k="0">Поточний</button><button type="button" data-k="1" aria-label="Наступний семестр">›</button></div></header>
+      box.innerHTML = `<header class="sh"><div><h2>${title}</h2><small>${range} · ${ev.length} ${plEv(ev.length)}</small></div><div class="nav"><button type="button" data-k="-1" aria-label="Попередній семестр">‹</button><button type="button" data-k="0">Поточний</button><button type="button" data-k="1" aria-label="Наступний семестр">›</button></div></header>
         <div class="vns2-chips" role="group" aria-label="Показати лише">${chipsHtml(cnt, semFilter)}</div>
         <div class="months">${mini}</div>
         <div class="list">${rows || '<p class="vns2-empty">У цьому семестрі подій немає.</p>'}</div>`;
