@@ -16,7 +16,7 @@
 ![Chrome](https://img.shields.io/badge/Chrome%20%C2%B7%20Edge%20%C2%B7%20Opera%20%C2%B7%20Brave-Manifest%20V3-1A37A3?logo=googlechrome&logoColor=white)
 ![Розмір](https://img.shields.io/badge/%D0%A0%D0%BE%D0%B7%D0%BC%D1%96%D1%80-~190%20KB-667085)
 
-### [⬇️ Завантажити](https://github.com/Dimonchikk/vns-plus/releases/latest/download/vns-plus.zip) · [Встановлення](#-встановлення) · [Можливості](#-можливості) · [Сайт](https://dimonchikk.github.io/vns-plus/) · [Приватність](PRIVACY.md)
+### [🧩 Встановити з Chrome Web Store](https://chromewebstore.google.com/detail/bobdfiipbacfjbajeclpnhiemjmiigkh) · [Встановлення](#-встановлення) · [Можливості](#-можливості) · [Сайт](https://dimonchikk.github.io/vns-plus/) · [Приватність](PRIVACY.md)
 
 <br>
 
@@ -82,15 +82,11 @@
 
 ## 📥 Встановлення
 
-> Розширення готується до публікації в Chrome Web Store. Поки що його можна поставити вручну, це займає дві хвилини.
+1. Відкрийте **[ВНС+ у Chrome Web Store](https://chromewebstore.google.com/detail/bobdfiipbacfjbajeclpnhiemjmiigkh)** на компʼютері.
+2. Натисніть **«Додати в Chrome»**.
+3. Відкрийте [vns.lpnu.ua/my](https://vns.lpnu.ua/my/) і закріпіть значок ВНС+ через іконку пазла 🧩.
 
-1. Завантажте **[vns-plus.zip](https://github.com/Dimonchikk/vns-plus/releases/latest/download/vns-plus.zip)** і розпакуйте в будь-яку папку.
-2. Відкрийте `chrome://extensions` (в Edge — `edge://extensions`, в Opera — `opera://extensions`).
-3. Увімкніть **«Режим розробника»** у правому верхньому куті.
-4. Натисніть **«Завантажити розпаковане»** і виберіть розпаковану папку.
-5. Відкрийте [vns.lpnu.ua/my](https://vns.lpnu.ua/my/) і закріпіть значок ВНС+ через іконку пазла 🧩.
-
-**Оновлення:** завантажте новий архів, розпакуйте поверх старої папки й натисніть ↻ біля ВНС+ на `chrome://extensions`.
+Оновлення приходять автоматично. Якщо раніше ставили ВНС+ вручну з архіву, видаліть стару версію, інакше працюватимуть обидві.
 
 <div align="center"><img src="docs/img/popup.webp" width="300" alt="Налаштування ВНС+"></div>
 
