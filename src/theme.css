@@ -899,3 +899,25 @@
   & :is(.no-overflow, .generalbox) li { margin: .3rem 0; padding-left: .2rem; text-indent: 0 !important; margin-left: 0 !important; }
   & :is(.no-overflow, .generalbox) p:empty, & :is(.no-overflow, .generalbox) p:has(> br:only-child) { display: none; }
 }
+:root:not(.vns2-off) {
+  /* блок «Зараз на сайті» */
+  & .block_online_users .content { text-align: left !important; }
+  & .block_online_users .info { display: flex; align-items: baseline; gap: .4rem; margin: 0 0 .7rem !important; padding: .55rem .75rem; border-radius: var(--v-r-sm); background: var(--v-ok-soft); color: var(--v-ok) !important; font-size: .84rem; font-weight: 600; text-align: left !important; line-height: 1.35; }
+  & .block_online_users .info::before { content: ""; flex: none; width: .5rem; height: .5rem; border-radius: 50%; background: currentColor; box-shadow: 0 0 0 3px color-mix(in srgb, currentColor 25%, transparent); align-self: center; }
+  & .block_online_users ul.list { margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: .2rem; }
+  & .block_online_users ul.list li { display: flex; align-items: center; gap: .55rem; padding: .35rem .4rem; border-radius: var(--v-r-sm); font-size: .88rem; }
+  & .block_online_users ul.list li:hover { background: var(--v-sunk); }
+  & .block_online_users ul.list li .user { display: flex; align-items: center; gap: .55rem; flex: 1; min-width: 0; }
+  & .block_online_users ul.list li .user a { display: flex; align-items: center; gap: .55rem; min-width: 0; color: var(--v-ink) !important; font-weight: 600; text-decoration: none !important; }
+  & .block_online_users ul.list li img.userpicture, & .block_online_users ul.list li .userinitials { width: 1.8rem !important; height: 1.8rem !important; flex: none; margin: 0 !important; }
+  & .block_online_users ul.list li .uservisibility { margin-left: auto; color: var(--v-muted); opacity: .6; }
+  & .block_online_users ul.list li .uservisibility:hover { opacity: 1; }
+  & .block_online_users ul.list li:not(:has(a)) { color: var(--v-muted); font-size: .82rem; padding-left: .4rem; }
+}
+:root:not(.vns2-off) {
+  /* підвали блоків (Старі теми, Керувати особистими файлами, …) — однакові кнопки */
+  & .block .footer { margin-top: .8rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+  & .block .footer a { display: inline-flex; align-items: center; gap: .35rem; font-size: .86rem; font-weight: 600; text-decoration: none !important; padding: .45rem .8rem; border-radius: 10px; background: var(--v-brand-soft); color: var(--v-brand) !important; }
+  & .block .footer a:hover { background: var(--v-brand); color: #fff !important; }
+  & .block_private_files .footer a::before { content: "📁"; }
+}

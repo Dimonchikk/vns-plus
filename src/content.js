@@ -139,6 +139,7 @@
     calMore();
     quizCard();
     assignCard();
+    onlineBlock();
     for (const h of $$('.activity-header')) { const v = [...h.querySelectorAll('*')].some(e => !e.closest('.visually-hidden, .sr-only') && e.children.length === 0 && e.textContent.trim() && e.offsetParent !== null) || h.querySelector('img, button, a'); if (!v) h.hidden = true; }
     deadlinesBadge();
   }
@@ -182,6 +183,21 @@
     const anchor = $('#region-main .activity-header') || main.firstElementChild;
     (anchor?.parentElement || main).insertBefore(box, anchor || null);
     if (startBtn && cls === 'on') startBtn.classList.add('vns2-start');
+  }
+
+
+  function onlineBlock() {
+    for (const f of $$('.block .footer')) {
+      for (const n of [...f.childNodes]) if (n.nodeType === 3 && /^[\s.…]*$/.test(n.textContent)) n.remove();
+      for (const a of $$('a', f)) a.textContent = a.textContent.replace(/\s*(\.\.\.|…)\s*$/, '');
+    }
+    for (const i of $$('.block_online_users .info')) {
+      if (i.dataset.v2) continue; const m = i.textContent.match(/(\d+)\D+?(\d+)/); if (!m) continue;
+      i.dataset.v2 = 1; i.textContent = `${m[1]} онлайн за останні ${m[2]} хв`;
+    }
+    for (const li of $$('.block_online_users ul.list li')) {
+      if (li.querySelector('a')) continue; const m = li.textContent.match(/(\d+)/); if (m && !li.dataset.v2) { li.dataset.v2 = 1; li.textContent = `+ ще ${m[1]}`; }
+    }
   }
 
   /* ---------- сторінка завдання: картка «здано / до коли / залишилось / оцінка» ---------- */
