@@ -1355,3 +1355,8 @@
   & .vns2-tg { padding: 3px !important; }
   & .vns2-tg .vns2-tgbtn { height: calc(2.4rem - 8px) !important; }
 }
+:root:not(.vns2-off) {
+  /* група Telegram — посередині шапки, між меню і пошуком */
+  & .vns2-tg.mid { margin: 0 auto !important; flex: none; }
+  & .vns2-nav + .vns2-tg.mid { order: 0; }
+}

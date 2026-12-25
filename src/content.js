@@ -248,7 +248,7 @@
     const un = $('#usernavigation'); if (!un || $('.vns2-tg')) return;
     const g = document.createElement('div'); g.className = 'vns2-tg'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'ВНС+ у Telegram');
     g.innerHTML = `<button type="button" class="vns2-tgbtn sup" aria-haspopup="dialog" title="ВНС+ ще в розробці — помилки й ідеї пишіть у підтримку">${TG_SVG}<span class="t">Підтримка</span></button><a class="vns2-tgbtn news" href="https://t.me/vnsplus_news" target="_blank" rel="noopener" title="Що нового й що виправлено у ВНС+"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="t">Що нового</span></a>`;
-    const s = $('.vns2-sbtn', un); s ? s.after(g) : un.prepend(g);
+    const nv = $('.vns2-nav'); if (nv) { g.classList.add('mid'); nv.after(g); } else { const s = $('.vns2-sbtn', un); s ? s.after(g) : un.prepend(g); }
     $('.sup', g).addEventListener('click', e => supPop(e.currentTarget));
   }
   function editBtnToHello() {
