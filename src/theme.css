@@ -1162,3 +1162,4 @@
   & .notification-area .control-area .content-item-container:focus, & .notification-area .control-area .content-item-container:focus-within { outline: none !important; }
   & .notification-area .control-area .content-item-container > div:focus { outline: none !important; }
 }
+:root:not(.vns2-off) { & .notification-area .content-area > .content { flex: 0 0 auto !important; } & .notification-area .content-area > .footer { margin-top: 1.4rem !important; } }
