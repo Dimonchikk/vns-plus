@@ -1113,3 +1113,10 @@
   & .filemanager .fp-pathbar:not(:has(.fp-path-folder:nth-child(2))) { display: none !important; }
   & .filemanager { border: 0 !important; }
 }
+:root:not(.vns2-off) {
+  & .filemanager .filemanager-toolbar { display: flex !important; flex: 1 1 100%; width: 100%; align-items: center; justify-content: flex-start; flex-wrap: wrap; gap: .5rem; margin: 0 !important; padding: 0 !important; text-align: left !important; }
+  & .filemanager .filemanager-container { position: relative; }
+  & .filemanager .fm-empty-container { position: absolute !important; inset: .9rem !important; width: auto !important; height: auto !important; border: 0 !important; background: none !important; padding: 0 !important; margin: 0 !important; }
+  & .filemanager .fm-empty-container .dndupload-message { height: 100%; min-height: 0 !important; flex-direction: column-reverse !important; }
+  & .filemanager .dndupload-message br { display: none; }
+}
