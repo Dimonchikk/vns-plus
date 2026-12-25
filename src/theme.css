@@ -874,8 +874,8 @@
   /* тест: дані вже є в картці — дубль ховаємо */
   & body.vns2-hascard#page-mod-quiz-view .quizinfo { display: none; }
   /* посилання: «Натисніть на …» — велика кнопка */
-  & body#page-mod-url-view .urlworkaround { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--v-muted); font-size: .9rem; }
-  & body#page-mod-url-view .urlworkaround a { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.2rem; border-radius: var(--v-r-sm); background: var(--v-brand); color: #fff !important; font-weight: 650; text-decoration: none !important; }
+  & body#page-mod-url-view .urlworkaround { display: block; text-align: center; line-height: 2.8; color: var(--v-muted); font-size: .9rem; }
+  & body#page-mod-url-view .urlworkaround a { margin: 0 .3rem; line-height: 1.3; display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.2rem; border-radius: var(--v-r-sm); background: var(--v-brand); color: #fff !important; font-weight: 650; text-decoration: none !important; }
   & body#page-mod-url-view .urlworkaround a::after { content: "↗"; }
   /* глосарій: алфавіт і сторінки — чипами */
   & body#page-mod-glossary-view .glossaryexplain { color: var(--v-muted); font-size: .85rem; margin: 1rem 0 .4rem; }
@@ -884,4 +884,18 @@
   & body#page-mod-glossary-view .paging a, & body#page-mod-glossary-view .paging b, & body#page-mod-glossary-view .paging strong {
     display: inline-flex; min-width: 1.9rem; height: 1.9rem; align-items: center; justify-content: center; padding: 0 .4rem; border-radius: 8px; background: var(--v-surface); border: 1px solid var(--v-line); color: var(--v-ink) !important; text-decoration: none !important; font-weight: 600; }
   & body#page-mod-glossary-view .paging b, & body#page-mod-glossary-view .paging strong { background: var(--v-brand); border-color: var(--v-brand); color: #fff !important; }
+}
+:root:not(.vns2-off) {
+  /* таблиці, вставлені викладачами з Word (без класів) — однаковий вигляд усюди */
+  & :is(.no-overflow, .generalbox, .activity-altcontent, .summarytext, .glossarypost .concept + *, .post-content-container) table:not([class]) {
+    border-collapse: collapse !important; margin: 1rem 0; max-width: 100%; height: auto !important; background: var(--v-surface); border-radius: var(--v-r-sm); overflow: hidden; box-shadow: 0 0 0 1px var(--v-line); }
+  & :is(.no-overflow, .generalbox, .activity-altcontent, .summarytext, .post-content-container) table:not([class]) :is(td, th) {
+    border: 1px solid var(--v-line) !important; padding: .55rem .8rem !important; vertical-align: middle; height: auto !important; line-height: 1.45; }
+  & :is(.no-overflow, .generalbox, .activity-altcontent, .summarytext, .post-content-container) table:not([class]) tr:first-child :is(td, th) {
+    background: var(--v-sunk); font-weight: 650; }
+  & :is(.no-overflow, .generalbox, .activity-altcontent, .summarytext, .post-content-container) table:not([class]) :is(td, th) p { margin: 0 !important; }
+  /* абзаци й списки з Word: зайві відступи й курсив-сміття */
+  & :is(.no-overflow, .generalbox) :is(ol, ul) { padding-left: 1.6rem; }
+  & :is(.no-overflow, .generalbox) li { margin: .3rem 0; padding-left: .2rem; text-indent: 0 !important; margin-left: 0 !important; }
+  & :is(.no-overflow, .generalbox) p:empty, & :is(.no-overflow, .generalbox) p:has(> br:only-child) { display: none; }
 }
