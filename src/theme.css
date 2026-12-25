@@ -1063,3 +1063,7 @@
   & :is(.file-picker, .file-manager) .fp-iconview .fp-thumbnail { margin: 0 !important; }
   & :is(.file-picker, .file-manager) .fp-iconview .fp-thumbnail img { border: 0 !important; }
 }
+:root:not(.vns2-off) {
+  /* вікно прокручувалось усередині себе й ховало шапку — clip не дає йому зсуватися */
+  & .moodle-dialogue-base .moodle-dialogue-wrap:has(.file-picker) { overflow: clip !important; }
+}
