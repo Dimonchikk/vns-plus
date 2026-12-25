@@ -233,7 +233,8 @@
       [...r.childNodes].forEach(n => { if (n.nodeType === 3 || n.tagName === 'SPAN') n.remove?.(); });
       r.append(box);
     }
-    for (const m of $$('.filemanager .dndupload-message')) for (const n of m.childNodes) if (n.nodeType === 3 && /перетягнути/i.test(n.textContent)) n.textContent = 'Перетягніть файли сюди або натисніть «Додати файл»';
+    for (const m of $$('.filemanager .dndupload-message')) for (const n of [...m.childNodes]) if (n.nodeType === 3 && /перетягн/i.test(n.textContent)) { const s = document.createElement('div'); s.className = 'vns2-dz'; s.innerHTML = '<b>Перетягніть файли сюди</b><small>або натисніть «Додати файл» угорі</small>'; n.replaceWith(s); }
+    if (document.body.id === 'page-user-files' && !$('.vns2-fmintro')) { const f = $('#region-main .filemanager')?.closest('form'); if (f) { const d = document.createElement('div'); d.className = 'vns2-fmintro'; d.innerHTML = '<div class="ic">🗂️</div><div><b>Твоє особисте сховище у ВНС</b><span>Файли звідси видно лише тобі. Їх можна швидко прикріпити до будь-якого завдання через «Вибір файлу» → «Особисті файли». Після змін натисни «Зберегти зміни».</span></div>'; f.before(d); } }
     for (const [s, t] of [['.fp-vb-icons', 'Показати плитками'], ['.fp-vb-details', 'Показати списком'], ['.fp-vb-tree', 'Показати деревом папок'], ['.fp-btn-add .btn', 'Додати файл'], ['.fp-btn-mkdir .btn', 'Створити папку'], ['.fp-btn-download .btn', 'Завантажити всі файли архівом']])
       for (const b of $$(s)) if (!b.title) b.title = t;
   }
