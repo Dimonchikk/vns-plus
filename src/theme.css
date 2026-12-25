@@ -1366,3 +1366,7 @@
   & .vns2-tg.mid ~ #usernavigation, & .vns2-tg.mid ~ * #usernavigation { margin-left: 0 !important; }
 }
 :root:not(.vns2-off) { & .vns2-nav:has(+ .vns2-tg.mid) { flex: 0 1 auto !important; width: auto !important; max-width: none !important; } }
+:root:not(.vns2-off) {
+  /* головна: відступ від шапки до вмісту (раніше його давав прихований заголовок сторінки) */
+  & body#page-my-index #page-content { padding-top: 1.4rem !important; }
+}
