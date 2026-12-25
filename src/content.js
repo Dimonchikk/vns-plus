@@ -197,10 +197,10 @@
   }
   /* підтвердження перед видаленням у менеджері файлів (файлів і папок) */
   let delGuard = false;
-  function vConfirm(title, text, ok) {
+  function vConfirm(title, text, ok, info) {
     return new Promise(res => {
-      const d = document.createElement('div'); d.className = 'vns2-confirm';
-      d.innerHTML = `<div class="box" role="alertdialog" aria-modal="true" aria-labelledby="vns2cf-t"><div class="ic">🗑️</div><h3 id="vns2cf-t">${esc(title)}</h3><p>${esc(text)}</p><div class="bt"><button type="button" class="no">Скасувати</button><button type="button" class="yes">${esc(ok)}</button></div></div>`;
+      const d = document.createElement('div'); d.className = 'vns2-confirm' + (info ? ' info' : '');
+      d.innerHTML = `<div class="box" role="alertdialog" aria-modal="true" aria-labelledby="vns2cf-t"><div class="ic">${info ? '💡' : '🗑️'}</div><h3 id="vns2cf-t">${esc(title)}</h3><p>${esc(text)}</p><div class="bt"><button type="button" class="no">Скасувати</button><button type="button" class="yes">${esc(ok)}</button></div></div>`;
       const done = v => { d.remove(); document.removeEventListener('keydown', key, true); res(v); };
       const key = e => { if (e.key === 'Escape') { e.preventDefault(); done(false); } };
       d.addEventListener('click', e => { if (e.target === d || e.target.closest('.no')) done(false); else if (e.target.closest('.yes')) done(true); });
@@ -215,6 +215,10 @@
       if (!b || b.dataset.vns2ok) return;
       e.preventDefault(); e.stopImmediatePropagation();
       const many = b.closest('.fp-btn-delete');
+      if (many) {
+        const fm = b.closest('.filemanager'); const sel = fm ? fm.querySelectorAll('.fp-tableview input[type=checkbox]:checked, .fp-file.selected, tr.selected').length : 0;
+        if (!sel) { await vConfirm('Що видалити?', 'Натисни на файл або папку — відкриється вікно з кнопкою «Видалити». Щоб видалити кілька одразу, перейди у вигляд «Список» і познач їх галочками, потім натисни «Видалити».', 'Зрозуміло', true); return; }
+      }
       const isDir = !many && /папк|folder/i.test(b.closest('.moodle-dialogue, .fp-select')?.textContent || '') && !!b.closest('.fp-select')?.querySelector('.fp-dlg-dir, [data-type=folder]');
       const ok = await vConfirm(many ? 'Видалити вибрані файли?' : 'Видалити цей файл?', 'Якщо це папка, разом з нею зникне все, що в ній лежить. Остаточно видалиться після «Зберегти зміни».', 'Видалити');
       if (!ok) return;

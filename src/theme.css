@@ -1251,3 +1251,11 @@
   & .modal .fitem:has(.filemanager) > .col-md-9 { flex: 1 1 100% !important; max-width: 100% !important; }
   & .modal:has(.filemanager) .modal-dialog { max-width: min(46rem, 94vw); }
 }
+:root:not(.vns2-off) {
+  /* «Видалити» — завжди видно поруч з іншими діями */
+  & .filemanager .fp-btn-delete.d-none, & .filemanager .fp-btn-delete { display: flex !important; }
+  & .filemanager .fp-btn-delete .btn::after { content: "Видалити" !important; }
+  & .vns2-confirm.info .ic { background: var(--v-brand-soft); }
+  & .vns2-confirm.info .bt .yes { background: var(--v-brand); border-color: var(--v-brand); }
+  & .vns2-confirm.info .bt .no { display: none; }
+}
