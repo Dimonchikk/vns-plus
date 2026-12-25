@@ -1230,3 +1230,13 @@
   & .block_online_users ul.list li:has(a:focus-visible) { background: var(--v-brand-tint); }
   & .block_online_users ul.list li a.vns2-msg, & .block_online_users ul.list li .message a, & .block_online_users ul.list li > a[href*="message"] { color: var(--v-brand) !important; }
 }
+:root:not(.vns2-off) {
+  /* рівне вирівнювання кнопок менеджера файлів */
+  & .filemanager .fp-toolbar .btn, & .filemanager .fp-viewbar .btn { display: inline-flex !important; align-items: center !important; justify-content: center; gap: .4rem; line-height: 1 !important; vertical-align: middle; box-sizing: border-box; }
+  & .filemanager .fp-toolbar .btn { height: 2.2rem !important; padding: 0 1rem !important; }
+  & .filemanager .fp-viewbar { display: inline-flex !important; align-items: center; height: 2.2rem; box-sizing: border-box; border: 0 !important; }
+  & .filemanager .fp-viewbar .btn { height: calc(2.2rem - 4px) !important; padding: 0 .8rem !important; border: 0 !important; margin: 0 !important; }
+  & .filemanager .fp-toolbar .btn .icon, & .filemanager .fp-viewbar .btn .icon { margin: 0 !important; width: auto; height: auto; font-size: .85rem; line-height: 1; }
+  & .filemanager .fp-toolbar, & .filemanager .fp-toolbar > div { display: flex !important; align-items: center; }
+  & .filemanager .filemanager-toolbar { min-height: 2.2rem; }
+}
