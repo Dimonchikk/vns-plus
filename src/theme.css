@@ -1336,3 +1336,10 @@
   & .vns2-devbar button { width: 1.9rem; height: 1.9rem; border: 0; border-radius: 8px; background: transparent; color: var(--v-muted); font-size: 1.2rem; line-height: 1; cursor: pointer; }
   & .vns2-devbar button:hover { background: var(--v-sunk); color: var(--v-ink); }
 }
+:root:not(.vns2-off) {
+  & body#page-my-index #page-header .ms-auto { margin-left: auto !important; }
+  & body#page-my-index #page-header .d-flex.flex-wrap { justify-content: flex-end; }
+  & body#page-my-index #page-header .card, & body#page-my-index #page-header .card-body { background: none !important; border: 0 !important; box-shadow: none !important; padding: 0 !important; }
+  & body#page-my-index #page-header .col-12 { padding: 0 !important; }
+  & body#page-my-index #page-header + * { margin-top: 0 !important; }
+}
