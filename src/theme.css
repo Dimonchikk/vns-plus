@@ -921,3 +921,45 @@
   & .block .footer a:hover { background: var(--v-brand); color: #fff !important; }
   & .block_private_files .footer a::before { content: "📁"; }
 }
+:root:not(.vns2-off) {
+  /* ===== вибір файлу (file picker) і менеджер файлів ===== */
+  & .moodle-dialogue-base .moodle-dialogue-wrap:has(.file-picker), & .filepicker.moodle-dialogue .moodle-dialogue-wrap { border-radius: 18px !important; overflow: hidden; border: 0 !important; box-shadow: 0 24px 60px rgba(15,23,42,.28) !important; background: var(--v-surface) !important; }
+  & .file-picker { background: var(--v-surface); color: var(--v-ink); }
+  & .file-picker .fp-repo-area { padding: .6rem !important; border: 0 !important; border-right: 1px solid var(--v-line) !important; background: var(--v-canvas); }
+  & .file-picker .fp-repo { margin: 0 0 .2rem !important; border: 0 !important; background: none !important; }
+  & .file-picker .fp-repo a { display: flex !important; align-items: center; gap: .55rem; padding: .55rem .7rem !important; border-radius: 10px; color: var(--v-ink) !important; font-size: .9rem; font-weight: 550; text-decoration: none !important; }
+  & .file-picker .fp-repo a:hover { background: var(--v-sunk); }
+  & .file-picker .fp-repo.active a, & .file-picker .fp-repo.active { background: var(--v-brand) !important; color: #fff !important; border-radius: 10px; }
+  & .file-picker .fp-repo.active a { color: #fff !important; }
+  & .file-picker .fp-repo-icon { width: 18px; height: 18px; margin: 0 !important; }
+  & .file-picker .fp-repo-items { padding: .8rem 1rem !important; }
+  & .file-picker .fp-navbar { display: flex; align-items: center; gap: .5rem; padding: .3rem 0 .7rem !important; margin: 0 0 .8rem !important; border: 0 !important; border-bottom: 1px solid var(--v-line) !important; background: none !important; }
+  & .file-picker .fp-toolbar a, & .file-picker .fp-toolbar .btn, & .file-picker .fp-viewbar .btn, & .file-manager .fp-viewbar .btn, & .file-manager .fp-toolbar .btn {
+    display: inline-flex; align-items: center; justify-content: center; min-width: 2.3rem; height: 2.3rem; padding: 0 .6rem !important; border-radius: 10px !important; border: 1px solid var(--v-line) !important; background: var(--v-surface) !important; color: var(--v-ink) !important; box-shadow: none !important; }
+  & .file-picker .fp-viewbar, & .file-manager .fp-viewbar { display: inline-flex; gap: .25rem; padding: .2rem; border-radius: 12px; background: var(--v-sunk); }
+  & .file-picker .fp-viewbar .btn, & .file-manager .fp-viewbar .btn { border: 0 !important; background: transparent !important; }
+  & .file-picker .fp-viewbar .btn.checked, & .file-picker .fp-viewbar .btn.active, & .file-manager .fp-viewbar .btn.checked { background: var(--v-surface) !important; box-shadow: 0 1px 3px rgba(15,23,42,.12) !important; color: var(--v-brand) !important; }
+  /* плитки файлів */
+  & :is(.file-picker, .file-manager) .fp-iconview { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(7.5rem, 1fr)); gap: .7rem; }
+  & :is(.file-picker, .file-manager) .fp-iconview .fp-file { float: none !important; width: auto !important; height: auto !important; margin: 0 !important; padding: .7rem .5rem .55rem !important; border-radius: 14px; border: 1px solid var(--v-line) !important; background: var(--v-surface) !important; text-align: center; cursor: pointer; transition: border-color .12s, background .12s; }
+  & :is(.file-picker, .file-manager) .fp-iconview .fp-file:hover { border-color: var(--v-brand) !important; background: var(--v-brand-tint) !important; }
+  & :is(.file-picker, .file-manager) .fp-iconview .fp-thumbnail { width: auto !important; height: 4.2rem !important; margin: 0 auto .45rem !important; border: 0 !important; background: none !important; display: flex !important; align-items: center; justify-content: center; }
+  & :is(.file-picker, .file-manager) .fp-iconview .fp-thumbnail img { max-height: 3.6rem; }
+  & :is(.file-picker, .file-manager) .fp-iconview .fp-filename-field { width: auto !important; height: auto !important; overflow: visible !important; }
+  & :is(.file-picker, .file-manager) .fp-iconview .fp-filename { display: -webkit-box !important; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; white-space: normal !important; width: auto !important; padding: 0 !important; font-size: .8rem; line-height: 1.3; color: var(--v-ink); word-break: break-word; }
+  /* список і дерево */
+  & :is(.file-picker, .file-manager) .fp-tableview table, & :is(.file-picker, .file-manager) .fp-treeview { border: 1px solid var(--v-line); border-radius: 12px; overflow: hidden; }
+  & :is(.file-picker, .file-manager) .fp-tableview :is(th, td) { padding: .5rem .7rem !important; border-color: var(--v-line) !important; font-size: .86rem; }
+  & :is(.file-picker, .file-manager) .fp-tableview tr:hover td { background: var(--v-brand-tint) !important; }
+  /* форми завантаження / URL */
+  & .file-picker :is(.fp-upload-form, .fp-login-form, .fp-content-center) { padding: 1rem !important; }
+  & .file-picker .fp-formset .control-label, & .file-picker .fp-setlicense label, & .file-picker .fp-saveas label, & .file-picker .fp-setauthor label { font-weight: 600; font-size: .88rem; }
+  & .file-picker .fp-upload-btn, & .file-picker .fp-login-submit, & .file-picker .fp-select-confirm { background: var(--v-brand) !important; border-color: var(--v-brand) !important; color: #fff !important; border-radius: 10px !important; font-weight: 650; padding: .55rem 1.2rem !important; }
+  & .file-picker .fp-select { padding: 1rem !important; }
+  & .file-picker .fp-select .fp-thumbnail { border-radius: 12px; border: 1px solid var(--v-line); }
+  /* менеджер файлів на сторінці */
+  & .filemanager .fp-navbar, & .file-manager .fp-navbar { display: flex; align-items: center; gap: .5rem; padding: .5rem !important; border: 1px solid var(--v-line) !important; border-bottom: 0 !important; border-radius: 12px 12px 0 0; background: var(--v-canvas) !important; }
+  & .filemanager .filemanager-container, & .file-manager .filemanager-container { border: 1px solid var(--v-line) !important; border-radius: 0 0 12px 12px; background: var(--v-surface) !important; padding: .8rem !important; min-height: 8rem; }
+  & .filemanager .dndupload-message { color: var(--v-muted); font-size: .9rem; }
+  & .filemanager .dndupload-arrow { opacity: .35; }
+}
