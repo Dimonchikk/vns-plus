@@ -137,6 +137,7 @@
     institutes();
     darkFix();
     calMore();
+    semesterView();
     quizCard();
     assignCard();
     onlineBlock();
@@ -234,6 +235,83 @@
     const anchor = $('#region-main .activity-header') || ($('#region-main [role="main"]') || $('#region-main')).firstElementChild;
     anchor?.parentElement?.insertBefore(box, anchor);
     document.body.classList.add('vns2-hascard');
+  }
+
+
+  /* ---------- календар: вигляд «Семестр» (усі події семестру: міні-місяці + список) ---------- */
+  const MON_N = ['Січень', 'Лютий', 'Березень', 'Квітень', 'Травень', 'Червень', 'Липень', 'Серпень', 'Вересень', 'Жовтень', 'Листопад', 'Грудень'];
+  const WD = ['Нд', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'];
+  // 1-й семестр: вересень–січень, 2-й: лютий–червень (липень–серпень — уже наступний 1-й)
+  const semOf = d => { const m = d.getMonth(), y = d.getFullYear(); if (m >= 6) return { y, n: 1 }; if (m === 0) return { y: y - 1, n: 1 }; return { y: y - 1, n: 2 }; };
+  const semMonths = s => s.n === 1 ? [8, 9, 10, 11, 12].map(m => ({ y: s.y + (m > 11 ? 1 : 0), m: m % 12 })) : [1, 2, 3, 4, 5].map(m => ({ y: s.y + 1, m }));
+  const semShift = (s, k) => { let { y, n } = s; n += k; while (n > 2) { n -= 2; y++; } while (n < 1) { n += 2; y--; } return { y, n }; };
+  let semState = null, semFilter = '';
+  function semesterView() {
+    if (document.body.id !== 'page-calendar-view') return;
+    const sel = $('[data-region="view-selector"] .dropdown-menu');
+    if (sel && !$('[data-vns2-sem]', sel)) {
+      const li = document.createElement('li');
+      li.innerHTML = '<a class="dropdown-item" href="#semester" data-vns2-sem>Семестр</a>';
+      sel.append(li);
+      li.firstChild.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); location.hash = 'semester'; semOpen(); });
+      // вихід із семестру через звичайні види — перезавантажуємо у вибраний вид
+      sel.addEventListener('click', e => { const a = e.target.closest('a[data-view]'); if (a && document.body.classList.contains('vns2-semon')) { e.preventDefault(); e.stopPropagation(); location.href = `/calendar/view.php?view=${a.dataset.view}`; } }, true);
+    }
+    if (location.hash === '#semester' && !$('.vns2-sem')) semOpen();
+  }
+  async function semFetch(months, course) {
+    const req = months.map((x, i) => ({ index: i, methodname: 'core_calendar_get_calendar_monthly_view', args: { year: x.y, month: x.m + 1, courseid: course, categoryid: 0, includenavigation: false, mini: true, day: 1 } }));
+    const r = await fetch(`/lib/ajax/service.php?sesskey=${M.cfg.sesskey}&info=core_calendar_get_calendar_monthly_view`, { method: 'POST', body: JSON.stringify(req) }).then(r => r.json());
+    const seen = new Set(), ev = [];
+    r.forEach(x => { if (x.error) return; x.data.weeks.forEach(w => w.days.forEach(d => d.events.forEach(e => { if (seen.has(e.id)) return; seen.add(e.id); ev.push(e); }))); });
+    return ev.sort((a, b) => a.timestart - b.timestart);
+  }
+  async function semOpen(s) {
+    semState = s || semState || semOf(new Date());
+    const cal = $('[data-region="calendar"]') || $('.maincalendar'); if (!cal) return;
+    document.body.classList.add('vns2-semon');
+    $('[data-region="view-selector"] [data-active-item-text]')?.replaceChildren('Семестр');
+    let box = $('.vns2-sem');
+    if (!box) { box = document.createElement('section'); box.className = 'vns2-sem'; cal.parentElement.insertBefore(box, cal.nextSibling); }
+    const months = semMonths(semState), course = +(new URLSearchParams(location.search).get('course') || 1);
+    const title = `${semState.n}-й семестр ${semState.y}/${String(semState.y + 1).slice(2)}`;
+    const range = `${MON_N[months[0].m].toLowerCase()} – ${MON_N[months.at(-1).m].toLowerCase()} ${months.at(-1).y}`;
+    box.innerHTML = `<header class="sh"><div><h2>${title}</h2><small>${range}</small></div><div class="nav"><button type="button" data-k="-1" aria-label="Попередній семестр">‹</button><button type="button" data-k="0">Поточний</button><button type="button" data-k="1" aria-label="Наступний семестр">›</button></div></header><p class="vns2-empty">Збираємо події семестру…</p>`;
+    box.querySelector('.nav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = +b.dataset.k; semOpen(k ? semShift(semState, k) : semOf(new Date())); });
+    let ev; try { ev = await semFetch(months, course); } catch { box.querySelector('.vns2-empty').textContent = 'Не вдалося завантажити події. Оновіть сторінку.'; return; }
+    const key = e => catOf(e.modulename, e.name) || 'other';
+    const draw = () => {
+      const list = ev.filter(e => !semFilter || key(e) === semFilter);
+      const cnt = {}; ev.forEach(e => { const k = key(e); if (k !== 'other') cnt[k] = (cnt[k] || 0) + 1; });
+      const byDay = {}; list.forEach(e => { const d = new Date(e.timestart * 1000); const k = `${d.getFullYear()}-${d.getMonth()}-${d.getDate()}`; (byDay[k] = byDay[k] || []).push(e); });
+      const today = new Date(); today.setHours(0, 0, 0, 0);
+      const mini = months.map(({ y, m }) => {
+        const first = new Date(y, m, 1), days = new Date(y, m + 1, 0).getDate(), lead = (first.getDay() + 6) % 7;
+        let cells = '<span class="e"></span>'.repeat(lead);
+        for (let d = 1; d <= days; d++) {
+          const dt = new Date(y, m, d), es = byDay[`${y}-${m}-${d}`] || [], isT = +dt === +today;
+          const dots = es.slice(0, 3).map(e => `<i class="k-${key(e)}"></i>`).join('');
+          const ts = Math.floor(dt / 1000);
+          cells += es.length ? `<a href="/calendar/view.php?view=day&time=${ts}${course !== 1 ? '&course=' + course : ''}" class="d has${isT ? ' t' : ''}${dt < today ? ' past' : ''}" title="${es.length} ${es.length === 1 ? 'подія' : 'події'}"><b>${d}</b><span>${dots}</span></a>` : `<span class="d${isT ? ' t' : ''}"><b>${d}</b></span>`;
+        }
+        const n = list.filter(e => { const d = new Date(e.timestart * 1000); return d.getFullYear() === y && d.getMonth() === m; }).length;
+        return `<div class="mm"><div class="mh"><b>${MON_N[m]}</b>${n ? `<span>${n}</span>` : ''}</div><div class="wd">${['Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб', 'Нд'].map(w => `<span>${w}</span>`).join('')}</div><div class="g">${cells}</div></div>`;
+      }).join('');
+      let rows = '', lastM = -1;
+      for (const e of list) {
+        const d = new Date(e.timestart * 1000), k = key(e);
+        if (d.getMonth() !== lastM) { lastM = d.getMonth(); rows += `<h3>${MON_N[lastM]} ${d.getFullYear()}</h3>`; }
+        const past = d < today;
+        rows += `<a class="r${past ? ' past' : ''}" href="${esc(e.url || '#')}"><span class="dt"><b>${d.getDate()}</b><small>${WD[d.getDay()]}</small></span><span class="ic">${ICON[e.modulename] || '📌'}</span><span class="tx"><b>${esc(e.name)}</b><small>${esc(e.course?.fullname || 'Особиста подія')} · ${String(d.getHours()).padStart(2, '0')}:${String(d.getMinutes()).padStart(2, '0')}</small></span>${k !== 'other' ? `<span class="vns2-tag k-${k}">${tagName(k, e.name)}</span>` : ''}</a>`;
+      }
+      box.innerHTML = `<header class="sh"><div><h2>${title}</h2><small>${range} · ${ev.length} ${ev.length % 10 === 1 && ev.length % 100 !== 11 ? 'подія' : 'подій'}</small></div><div class="nav"><button type="button" data-k="-1" aria-label="Попередній семестр">‹</button><button type="button" data-k="0">Поточний</button><button type="button" data-k="1" aria-label="Наступний семестр">›</button></div></header>
+        <div class="vns2-chips" role="group" aria-label="Показати лише">${chipsHtml(cnt, semFilter)}</div>
+        <div class="months">${mini}</div>
+        <div class="list">${rows || '<p class="vns2-empty">У цьому семестрі подій немає.</p>'}</div>`;
+      box.querySelector('.nav').addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; const k = +b.dataset.k; semOpen(k ? semShift(semState, k) : semOf(new Date())); });
+      box.querySelector('.vns2-chips').addEventListener('click', e => { const b = e.target.closest('.vns2-chip'); if (!b) return; semFilter = semFilter === b.dataset.c ? '' : b.dataset.c; draw(); });
+    };
+    draw();
   }
 
   /* ---------- календар місяця: клітинки однакової висоти, а прихованим подіям — значок «+N» ---------- */
