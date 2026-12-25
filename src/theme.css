@@ -1120,3 +1120,7 @@
   & .filemanager .fm-empty-container .dndupload-message { height: 100%; min-height: 0 !important; flex-direction: column-reverse !important; }
   & .filemanager .dndupload-message br { display: none; }
 }
+:root:not(.vns2-off) {
+  & .block .footer a { background: var(--v-brand-soft) !important; }
+  & .block .footer a:hover, & .block .footer a:focus-visible { background: var(--v-brand) !important; color: #fff !important; text-decoration: none !important; }
+}
