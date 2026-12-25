@@ -1300,3 +1300,16 @@
   & body#page-my-index #page-header > div, & body#page-my-index #page-header .d-flex { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
   & body#page-my-index #page-header .header-actions-container, & body#page-my-index #page-header .page-header-headings + * { position: absolute; right: 0; top: .9rem; z-index: 2; }
 }
+:root:not(.vns2-off) {
+  /* Підтримка + Що нового — сегмент у шапці */
+  & .vns2-tg { display: inline-flex; align-items: center; gap: 2px; margin-right: .5rem; padding: 2px; border-radius: 12px; background: var(--v-sunk); border: 1px solid var(--v-line); }
+  & .vns2-tg .vns2-tgbtn { width: auto !important; height: 2rem !important; padding: 0 .65rem !important; margin: 0 !important; gap: .38rem; border-radius: 9px; background: transparent !important; color: var(--v-ink2, var(--v-ink)) !important; font-size: .82rem; font-weight: 600; }
+  & .vns2-tg .vns2-tgbtn .t { display: inline !important; }
+  & .vns2-tg .vns2-tgbtn svg { color: #229ED9; flex: none; }
+  & .vns2-tg .vns2-tgbtn.news svg { color: var(--v-brand); }
+  & .vns2-tg .vns2-tgbtn:hover { background: var(--v-surface) !important; color: var(--v-ink) !important; box-shadow: 0 1px 2px rgba(15,23,42,.1), 0 2px 6px rgba(15,23,42,.06); }
+  @media (max-width: 1250px) { & .vns2-tg .vns2-tgbtn .t { display: none !important; } & .vns2-tg .vns2-tgbtn { padding: 0 .5rem !important; } }
+  /* «Редагувати цю сторінку» — праворуч над привітанням */
+  & body#page-my-index #page-header { width: 100%; }
+  & body#page-my-index #page-header .header-actions-container { left: auto !important; right: 0 !important; }
+}

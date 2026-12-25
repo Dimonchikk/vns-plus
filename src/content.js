@@ -245,11 +245,10 @@
   }
   const TG_SVG = '<svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.3 18.7 19.4c-.2 1-.9 1.3-1.8.8l-4.9-3.6-2.4 2.3c-.3.3-.5.5-1 .5l.3-5 9.2-8.3c.4-.4-.1-.6-.6-.2L6.1 13.1l-4.9-1.5c-1-.3-1-1 .2-1.5L20.6 2.8c.9-.3 1.6.2 1.3 1.5Z"/></svg>';
   function topSupport() {
-    const un = $('#usernavigation'); if (!un || $('.vns2-tgbtn')) return;
-    const a = document.createElement('a'); a.className = 'vns2-tgbtn'; a.href = 'https://t.me/vnsplus_support_bot?start=nav'; a.target = '_blank'; a.rel = 'noopener';
-    a.title = 'Помилка, ідея чи питання щодо ВНС+ — напиши в Telegram'; a.setAttribute('aria-label', a.title);
-    a.innerHTML = TG_SVG + '<span class="t">Підтримка</span>';
-    const s = $('.vns2-sbtn', un); s ? s.after(a) : un.prepend(a);
+    const un = $('#usernavigation'); if (!un || $('.vns2-tg')) return;
+    const g = document.createElement('div'); g.className = 'vns2-tg'; g.setAttribute('role', 'group'); g.setAttribute('aria-label', 'ВНС+ у Telegram');
+    g.innerHTML = `<a class="vns2-tgbtn" href="https://t.me/vnsplus_support_bot?start=nav" target="_blank" rel="noopener" title="Помилка, ідея чи питання — напиши в Telegram">${TG_SVG}<span class="t">Підтримка</span></a><a class="vns2-tgbtn news" href="https://t.me/vnsplus_news" target="_blank" rel="noopener" title="Що нового й що виправлено у ВНС+"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="t">Що нового</span></a>`;
+    const s = $('.vns2-sbtn', un); s ? s.after(g) : un.prepend(g);
   }
   function footerSupport() {
     topSupport();
