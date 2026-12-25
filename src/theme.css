@@ -1042,3 +1042,10 @@
   & #page-footer .logininfo { order: -1; flex-basis: 100%; text-align: center; color: var(--v-muted); }
   & #page-footer .logininfo a { color: var(--v-ink) !important; }
 }
+:root:not(.vns2-off) {
+  /* сповіщення: тонка лінія між пунктами */
+  & .popover-region-content-container .content-item-container { margin: 0 !important; border-radius: 10px; }
+  & .popover-region-content-container .content-item-container + .content-item-container { margin-top: 1px !important; }
+  & .popover-region-content-container .content-item-container + .content-item-container::before { content: ""; position: absolute; left: .75rem; right: .75rem; top: -1px; height: 1px; background: var(--v-line); }
+  & .notification-area .content-item-container { border-bottom: 1px solid var(--v-line) !important; }
+}
