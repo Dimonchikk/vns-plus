@@ -250,6 +250,17 @@
     g.innerHTML = `<button type="button" class="vns2-tgbtn sup" aria-haspopup="dialog" title="ВНС+ ще в розробці — помилки й ідеї пишіть у підтримку">${TG_SVG}<span class="t">Підтримка</span></button><a class="vns2-tgbtn news" href="https://t.me/vnsplus_news" target="_blank" rel="noopener" title="Що нового й що виправлено у ВНС+"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 11v2a1 1 0 0 0 1 1h2l5 4V6L6 10H4a1 1 0 0 0-1 1Z"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg><span class="t">Що нового</span></a>`;
     const nv = $('.vns2-nav'); if (nv) { g.classList.add('mid'); nv.after(g); } else { const s = $('.vns2-sbtn', un); s ? s.after(g) : un.prepend(g); }
     $('.sup', g).addEventListener('click', e => supPop(e.currentTarget));
+    navFit(); let t; const again = () => { clearTimeout(t); t = setTimeout(navFit, 80); };
+    window.addEventListener('resize', again); document.fonts?.ready.then(navFit); window.addEventListener('load', again);
+    if (hasChrome) chrome.storage.onChanged.addListener(() => setTimeout(navFit, 200));
+  }
+  /* меню важливіше за підписи: коли тісно, по черзі ховаємо підписи Telegram-кнопок, пошуку та імені */
+  function navFit() {
+    const nav = $('.vns2-nav'), g = $('.vns2-tg'), h = document.documentElement; if (!nav || !g) return;
+    const steps = ['vns2-f1', 'vns2-f2', 'vns2-f3']; h.classList.remove(...steps);
+    const last = $$('a', nav).pop(); if (!last) return;
+    const tight = () => nav.scrollWidth > nav.clientWidth + 1 || last.getBoundingClientRect().right > g.getBoundingClientRect().left - 6;
+    for (const s of steps) { if (!tight()) break; h.classList.add(s); }
   }
   function editBtnToHello() {
     if (document.body.id !== 'page-my-index') return;

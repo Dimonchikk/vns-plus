@@ -1369,3 +1369,11 @@
   /* головна: відступ від шапки до вмісту (раніше його давав прихований заголовок сторінки) */
   & body#page-my-index #page-content { padding-top: 1.4rem !important; }
 }
+:root:not(.vns2-off) {
+  /* шапка, коли тісно (див. navFit) */
+  & nav.navbar .navbar-brand { flex-shrink: 0; }
+  &.vns2-f1 .vns2-tg .vns2-tgbtn .t { display: none !important; }
+  &.vns2-f1 .vns2-tg .vns2-tgbtn { padding: 0 .6rem !important; }
+  &.vns2-f2 .vns2-sbtn :is(.t, kbd) { display: none; }
+  &.vns2-f3 #usernavigation .usertext { display: none; }
+}
