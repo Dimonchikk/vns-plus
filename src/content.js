@@ -362,18 +362,40 @@
   const semMonths = s => s.n === 1 ? [8, 9, 10, 11, 12].map(m => ({ y: s.y + (m > 11 ? 1 : 0), m: m % 12 })) : [1, 2, 3, 4, 5].map(m => ({ y: s.y + 1, m }));
   const semShift = (s, k) => { let { y, n } = s; n += k; while (n > 2) { n -= 2; y++; } while (n < 1) { n += 2; y--; } return { y, n }; };
   let semState = null, semFilter = '';
-  function semesterView() {
-    if (document.body.id !== 'page-calendar-view') return;
-    const sel = $('[data-region="view-selector"] .dropdown-menu');
-    if (sel && !$('[data-vns2-sem]', sel)) {
+  /* ВНС перемальовує меню видів після кожної зміни, тому пункт «Семестр» повертаємо щоразу */
+  function semMenu() {
+    const root = $('[data-region="view-selector"]'), sel = $('.dropdown-menu', root || document.createElement('i')); if (!sel) return;
+    const on = document.body.classList.contains('vns2-semon');
+    if (!$('[data-vns2-sem]', sel)) {
       const li = document.createElement('li');
       li.innerHTML = '<a class="dropdown-item" href="#semester" data-vns2-sem>Семестр</a>';
       sel.append(li);
-      li.firstChild.addEventListener('click', e => { e.preventDefault(); e.stopPropagation(); location.hash = 'semester'; semOpen(); });
-      // вихід із семестру через звичайні види — перезавантажуємо у вибраний вид
-      sel.addEventListener('click', e => { const a = e.target.closest('a[data-view]'); if (a && document.body.classList.contains('vns2-semon')) { e.preventDefault(); e.stopPropagation(); location.href = `/calendar/view.php?view=${a.dataset.view}`; } }, true);
+      li.firstChild.addEventListener('click', e => {
+        e.preventDefault(); e.stopPropagation();
+        [sel, $('.dropdown-toggle', root)].forEach(x => x?.classList.remove('show')); $('.dropdown-toggle', root)?.setAttribute('aria-expanded', 'false');
+        if (location.hash !== '#semester') history.replaceState(null, '', location.pathname + location.search + '#semester');
+        semOpen();
+      });
+      // вихід із семестру через звичайні види — відкриваємо вибраний вид
+      sel.addEventListener('click', e => {
+        const a = e.target.closest('a[data-view]'); if (!a || !document.body.classList.contains('vns2-semon')) return;
+        e.preventDefault(); e.stopPropagation();
+        const cid = $('select.cal_courses_flt')?.value; location.href = `/calendar/view.php?view=${a.dataset.view}${cid && cid !== '1' ? '&course=' + cid : ''}`;
+      }, true);
     }
-    if (!semesterView.on) { semesterView.on = true; document.addEventListener('change', e => { if (e.target.matches?.('select.cal_courses_flt') && document.body.classList.contains('vns2-semon')) setTimeout(() => semOpen(), 600); }, true); }
+    if (on) {
+      const lb = $('[data-active-item-text]', root); if (lb && lb.textContent.trim() !== 'Семестр') lb.textContent = 'Семестр';
+      for (const x of $$('.dropdown-item', sel)) { const m = x.hasAttribute('data-vns2-sem'); if (x.classList.contains('active') !== m) x.classList.toggle('active', m); }
+    }
+  }
+  function semesterView() {
+    if (document.body.id !== 'page-calendar-view') return;
+    semMenu();
+    if (!semesterView.on) {
+      semesterView.on = true;
+      new MutationObserver(semMenu).observe($('#region-main') || document.body, { childList: true, subtree: true });
+      document.addEventListener('change', e => { if (e.target.matches?.('select.cal_courses_flt') && document.body.classList.contains('vns2-semon')) setTimeout(() => semOpen(), 600); }, true);
+    }
     if (location.hash === '#semester' && !$('.vns2-sem')) semOpen();
   }
   async function semFetch(months, course) {
@@ -387,7 +409,7 @@
     semState = s || semState || semOf(new Date());
     const cal = $('[data-region="calendar"]') || $('.maincalendar'); if (!cal) return;
     document.body.classList.add('vns2-semon');
-    $('[data-region="view-selector"] [data-active-item-text]')?.replaceChildren('Семестр');
+    semMenu();
     let box = $('.vns2-sem');
     if (!box) { box = document.createElement('section'); box.className = 'vns2-sem'; cal.parentElement.insertBefore(box, cal.nextSibling); }
     const months = semMonths(semState), course = +($('select.cal_courses_flt')?.value || new URLSearchParams(location.search).get('course') || 1);
