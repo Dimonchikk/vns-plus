@@ -1,6 +1,6 @@
 {
   "name": "vns-plus",
-  "version": "1.0.1",
+  "version": "1.4.0",
   "private": true,
   "description": "ВНС+ — зручна ВНС Львівської політехніки",
   "scripts": { "build": "sh build.sh" },
