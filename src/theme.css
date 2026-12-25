@@ -890,7 +890,7 @@
   & :is(.no-overflow, .generalbox, .activity-altcontent, .summarytext, .glossarypost .concept + *, .post-content-container) table:not([class]) {
     border-collapse: collapse !important; margin: 1rem 0; max-width: 100%; height: auto !important; background: var(--v-surface); border-radius: var(--v-r-sm); overflow: hidden; box-shadow: 0 0 0 1px var(--v-line); }
   & :is(.no-overflow, .generalbox, .activity-altcontent, .summarytext, .post-content-container) table:not([class]) :is(td, th) {
-    border: 1px solid var(--v-line) !important; padding: .55rem .8rem !important; vertical-align: middle; height: auto !important; line-height: 1.45; }
+    border: 1px solid color-mix(in srgb, var(--v-ink) 18%, transparent) !important; padding: .55rem .8rem !important; vertical-align: middle; height: auto !important; line-height: 1.45; }
   & :is(.no-overflow, .generalbox, .activity-altcontent, .summarytext, .post-content-container) table:not([class]) tr:first-child :is(td, th) {
     background: var(--v-sunk); font-weight: 650; }
   & :is(.no-overflow, .generalbox, .activity-altcontent, .summarytext, .post-content-container) table:not([class]) :is(td, th) p { margin: 0 !important; }
