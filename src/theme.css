@@ -1067,3 +1067,32 @@
   /* вікно прокручувалось усередині себе й ховало шапку — clip не дає йому зсуватися */
   & .moodle-dialogue-base .moodle-dialogue-wrap:has(.file-picker) { overflow: clip !important; }
 }
+:root:not(.vns2-off) {
+  /* ===== менеджер файлів (Особисті файли, здача робіт) — новий вигляд ===== */
+  & body#page-user-files #region-main .fitem:has(.filemanager) > .col-md-3 { display: none !important; }
+  & body#page-user-files #region-main .fitem:has(.filemanager) > .col-md-9, & body#page-user-files #region-main .fitem:has(.filemanager) ~ .fitem > .col-md-9 { flex: 1 1 100% !important; max-width: 100% !important; }
+  & body#page-user-files #region-main .fitem ~ .fitem > .col-md-3 { display: none !important; }
+  & .filemanager { display: grid; grid-template-columns: 1fr auto; gap: 0; border: 0 !important; }
+  & .filemanager .fp-restrictions { grid-column: 1 / -1; order: 3; margin: .55rem 0 0 !important; text-align: left !important; font-size: .78rem; color: var(--v-muted); }
+  & .filemanager .fp-navbar { grid-column: 1 / -1; display: flex !important; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .6rem; padding: .6rem .7rem !important; border: 1px solid var(--v-line) !important; border-bottom: 0 !important; border-radius: 14px 14px 0 0 !important; background: var(--v-canvas) !important; }
+  & .filemanager .filemanager-toolbar { display: contents !important; }
+  & .filemanager .fp-toolbar { display: flex !important; gap: .4rem; float: none !important; margin: 0 !important; }
+  & .filemanager .fp-toolbar > div { margin: 0 !important; }
+  & .filemanager .fp-toolbar .btn { width: auto !important; gap: .4rem; padding: 0 .85rem !important; font-weight: 650; font-size: .86rem; }
+  & .filemanager .fp-btn-add .btn { background: var(--v-brand) !important; border-color: var(--v-brand) !important; color: #fff !important; }
+  & .filemanager .fp-btn-add .btn::after { content: "Додати файл"; }
+  & .filemanager .fp-btn-mkdir .btn::after { content: "Нова папка"; }
+  & .filemanager .fp-btn-download .btn::after { content: "Завантажити все"; }
+  & .filemanager .fp-btn-add .btn .icon { color: #fff !important; }
+  & .filemanager .fp-viewbar { float: none !important; margin: 0 0 0 auto !important; }
+  & .filemanager .fp-pathbar { order: 5; flex-basis: 100%; display: flex !important; align-items: center; gap: .35rem; margin: 0 !important; padding: .1rem .2rem 0 !important; font-size: .85rem; text-align: left !important; }
+  & .filemanager .fp-pathbar .fp-path-folder-name { color: var(--v-ink) !important; font-weight: 650; text-decoration: none !important; }
+  & .filemanager .fp-pathbar .fp-path-folder + .fp-path-folder::before { content: "›"; margin: 0 .3rem; color: var(--v-muted); }
+  & .filemanager .filemanager-container { grid-column: 1 / -1; border-radius: 0 0 14px 14px !important; padding: .9rem !important; min-height: 13rem; }
+  & .filemanager .dndupload-message { display: flex !important; flex-direction: column; align-items: center; justify-content: center; gap: .6rem; min-height: 11rem; margin: 0 !important; border: 2px dashed var(--v-line) !important; border-radius: 12px; background: var(--v-canvas); color: var(--v-muted) !important; font-size: .92rem; text-align: center; transition: border-color .15s, background .15s; }
+  & .filemanager .dndupload-message .dndupload-arrow { width: 3.2rem !important; height: 3.2rem !important; opacity: 1 !important; border-radius: 50%; background: var(--v-brand-soft) !important; display: flex; align-items: center; justify-content: center; margin: 0 !important; position: static !important; }
+  & .filemanager .dndupload-message .dndupload-arrow .icon, & .filemanager .dndupload-message .dndupload-arrow i { color: var(--v-brand) !important; font-size: 1.3rem; margin: 0 !important; }
+  & .filemanager.dndupload-over .dndupload-message, & .filemanager .filemanager-container:hover .dndupload-message { border-color: var(--v-brand) !important; background: var(--v-brand-tint); color: var(--v-brand-ink) !important; }
+  & .filemanager .fp-content:not(:empty) + .dndupload-message, & .filemanager.fm-loaded:not(.fm-noitems) .dndupload-message { min-height: 4.5rem; flex-direction: row; font-size: .84rem; margin-top: .8rem !important; }
+  & .filemanager.fm-noitems .fp-content { display: none; }
+}
