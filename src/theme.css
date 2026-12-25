@@ -1015,3 +1015,12 @@
   & .vns2-sem .r .tx small { color: var(--v-muted); font-size: .8rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   & .vns2-sem .r .vns2-tag { flex: none; }
 }
+:root:not(.vns2-off) {
+  /* сповіщення: «Переглянути повне сповіщення» налазило на час — весь пункт і так клікається */
+  & .popover-region-content-container .content-item-container .view-more { display: none !important; }
+  & .popover-region-content-container .content-item-footer { position: static !important; padding-left: 0; margin-top: .25rem; }
+  & .popover-region-content-container .content-item-footer .timestamp { position: static !important; font-size: .76rem; color: var(--v-muted); }
+  & .popover-region-content-container .content-item-body { min-width: 0; }
+  & .popover-region-header-actions :is(a, button):focus { outline: none !important; box-shadow: none !important; }
+  & .popover-region-header-actions :is(a, button):focus-visible { outline: 2px solid var(--v-brand) !important; outline-offset: 2px; }
+}

@@ -187,7 +187,16 @@
   }
 
 
+  let tnObs = false;
+  function tidyNotif() {
+    if (!tnObs) { tnObs = true; let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(tidyNotif, 250); }).observe(document.body, { childList: true, subtree: true }); }
+    for (const el of $$('.popover-region-content-container .notification-message, .notification-area .content-item-body h3, .notification-area .notification-message')) {
+      if (el.dataset.v2 || !/\{\$a/.test(el.textContent)) continue; el.dataset.v2 = 1;
+      el.textContent = el.textContent.replace(/:?\s*\{\$an?->[^}]*\}/g, '').replace(/\s{2,}/g, ' ').trim() || 'Нагадування про термін';
+    }
+  }
   function onlineBlock() {
+    tidyNotif();
     for (const f of $$('.block .footer')) {
       for (const n of [...f.childNodes]) if (n.nodeType === 3 && /^[\s.…]*$/.test(n.textContent)) n.remove();
       for (const a of $$('a', f)) a.textContent = a.textContent.replace(/\s*(\.\.\.|…)\s*$/, '');
