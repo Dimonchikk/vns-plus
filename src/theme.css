@@ -1213,7 +1213,8 @@
   & .vns2-fmintro b { display: block; font-size: .95rem; letter-spacing: -.01em; }
   & .vns2-fmintro span { color: var(--v-muted); font-size: .85rem; line-height: 1.45; }
   /* підвал: кнопка підтримки рівно в ряд */
-  & #page-footer .footer-dark-inner > *, & #page-footer > .container > * { display: flex; align-items: center; }
+  & #page-footer :is(.pb-3, .homelink, .tool_dataprivacy, div:has(> .mobilelink)) { display: inline-flex; align-items: center; min-height: 2rem; }
+  & #page-footer script { display: none !important; }
   & #page-footer .footer-support-link a::before { content: "✉"; font-size: .95rem; font-family: system-ui, sans-serif; }
   & #page-footer .footer-support-link a { line-height: 1.2; height: 2rem; padding: 0 .9rem !important; }
 }
