@@ -963,3 +963,11 @@
   & .filemanager .dndupload-message { color: var(--v-muted); font-size: .9rem; }
   & .filemanager .dndupload-arrow { opacity: .35; }
 }
+:root:not(.vns2-off) {
+  & .file-picker :is(.fp-repo-items, .fp-content, .file-picker-content, .fp-iconview, [tabindex]):focus { outline: none !important; box-shadow: none !important; }
+  & .file-picker .fp-repo-items, & .file-picker .fp-content { border: 0 !important; }
+  & :is(.file-picker, .file-manager) .fp-iconview .fp-thumbnail { box-shadow: none !important; }
+  & input[type="file"]::file-selector-button { margin-right: .7rem; padding: .5rem .9rem; border: 1px solid var(--v-line); border-radius: 10px; background: var(--v-brand-soft); color: var(--v-brand); font: inherit; font-weight: 600; cursor: pointer; }
+  & input[type="file"]::file-selector-button:hover { background: var(--v-brand); color: #fff; }
+  & input[type="file"] { font-size: .88rem; color: var(--v-muted); }
+}
