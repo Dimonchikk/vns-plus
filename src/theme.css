@@ -1293,3 +1293,10 @@
   & #page-footer .vns2-tgsup a { padding: .3rem .7rem !important; font-size: .78rem !important; }
   & #page-footer .footer-dark-inner, & #page-footer > .container { gap: .4rem 1.1rem !important; padding: 1rem 1rem 1.2rem !important; }
 }
+:root:not(.vns2-off) {
+  /* головна: прибрати «Ласкаво просимо…» Moodle (є наше привітання) і зайве місце над ним */
+  & body#page-my-index #page-header :is(h1, h2, .h2, .page-context-header), & body#page-my-index #page-header .welcome, & body#page-my-index [data-region="welcome-message"], & body#page-my-index #region-main > h2:first-child { display: none !important; }
+  & body#page-my-index #page-header { position: relative; margin: 0 !important; padding: 0 !important; min-height: 0 !important; }
+  & body#page-my-index #page-header > div, & body#page-my-index #page-header .d-flex { padding: 0 !important; margin: 0 !important; min-height: 0 !important; }
+  & body#page-my-index #page-header .header-actions-container, & body#page-my-index #page-header .page-header-headings + * { position: absolute; right: 0; top: .9rem; z-index: 2; }
+}
