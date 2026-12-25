@@ -271,7 +271,7 @@
   }
   async function semFetch(months, course) {
     const req = months.map((x, i) => ({ index: i, methodname: 'core_calendar_get_calendar_monthly_view', args: { year: x.y, month: x.m + 1, courseid: course, categoryid: 0, includenavigation: false, mini: true, day: 1 } }));
-    const r = await fetch(`/lib/ajax/service.php?sesskey=${M.cfg.sesskey}&info=core_calendar_get_calendar_monthly_view`, { method: 'POST', body: JSON.stringify(req) }).then(r => r.json());
+    const r = await fetch(`/lib/ajax/service.php?sesskey=${encodeURIComponent(sesskey())}&info=core_calendar_get_calendar_monthly_view`, { method: 'POST', body: JSON.stringify(req) }).then(r => r.json());
     const seen = new Set(), ev = [];
     r.forEach(x => { if (x.error) return; x.data.weeks.forEach(w => w.days.forEach(d => d.events.forEach(e => { if (seen.has(e.id)) return; seen.add(e.id); ev.push(e); }))); });
     return ev.sort((a, b) => a.timestart - b.timestart);

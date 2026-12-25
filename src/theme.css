@@ -1024,3 +1024,8 @@
   & .popover-region-header-actions :is(a, button):focus { outline: none !important; box-shadow: none !important; }
   & .popover-region-header-actions :is(a, button):focus-visible { outline: 2px solid var(--v-brand) !important; outline-offset: 2px; }
 }
+:root:not(.vns2-off) {
+  & .popover-region-content-container .notification-image { width: auto !important; flex: none !important; margin-right: .65rem !important; }
+  & .popover-region-content-container .content-item-body { gap: 0; align-items: flex-start; }
+  & .popover-region-content-container .content-item-footer { padding-left: 3.4rem !important; }
+}
