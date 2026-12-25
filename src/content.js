@@ -251,6 +251,15 @@
     const s = $('.vns2-sbtn', un); s ? s.after(g) : un.prepend(g);
     $('.sup', g).addEventListener('click', e => supPop(e.currentTarget));
   }
+  function devBanner() {
+    if (document.body.id !== 'page-my-index' || $('.vns2-devbar')) return;
+    try { if (localStorage.getItem('vns2:devbar') === '1') return; } catch {}
+    const host = $('.vns2-dash') || $('#region-main'); if (!host) return;
+    const b = document.createElement('div'); b.className = 'vns2-devbar'; b.setAttribute('role', 'note');
+    b.innerHTML = `<span class="ic">🚧</span><span class="tx"><b>ВНС+ ще в розробці.</b> Помітили помилку чи маєте ідею? Напишіть у підтримку — виправимо.</span><a href="https://t.me/vnsplus_support_bot?start=banner" target="_blank" rel="noopener">${TG_SVG}Написати</a><a class="n" href="https://t.me/vnsplus_news" target="_blank" rel="noopener">Що нового</a><button type="button" aria-label="Сховати">×</button>`;
+    b.querySelector('button').addEventListener('click', () => { b.remove(); try { localStorage.setItem('vns2:devbar', '1'); } catch {} });
+    host.prepend(b);
+  }
   function supPop(anchor) {
     let p = $('.vns2-tgpop'); if (p) { p.remove(); return; }
     p = document.createElement('div'); p.className = 'vns2-schedpop vns2-tgpop'; p.setAttribute('role', 'dialog'); p.setAttribute('aria-label', 'Підтримка ВНС+');
@@ -268,7 +277,7 @@
     setTimeout(() => document.addEventListener('click', function off(e) { if (!p.contains(e.target) && !anchor.contains(e.target)) { p.remove(); document.removeEventListener('click', off); } }), 0);
   }
   function footerSupport() {
-    topSupport();
+    topSupport(); devBanner();
     const f = $('#page-footer .footer-dark-inner, #page-footer > .container'); if (!f || $('.vns2-tgsup', f)) return;
     const d = document.createElement('div'); d.className = 'vns2-tgsup';
     d.innerHTML = '<a href="https://t.me/vnsplus_support_bot?start=site" target="_blank" rel="noopener">' + TG_SVG + 'Помилка чи ідея щодо ВНС+? Напиши нам у Telegram</a><a href="https://t.me/vnsplus_news" target="_blank" rel="noopener">📣 Новини ВНС+</a>';
