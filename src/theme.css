@@ -1151,3 +1151,14 @@
   & .notification-area .content-area .toggle-mode { display: none; }
   @media (max-width: 767px) { & body#page-message-output-popup-notifications .notification-area { flex-direction: column; } & .notification-area .control-area { flex: none; max-width: none; } }
 }
+:root:not(.vns2-off) {
+  & .notification-area .content-area .content:not(:empty) ~ .empty-text, & .notification-area .content-area .header:not(:empty) ~ .empty-text { display: none !important; }
+  & .notification-area .content-area .header:empty { display: none; }
+  & .notification-area .content-area .header { display: grid; grid-template-columns: auto 1fr; column-gap: .8rem; align-items: center; }
+  & .notification-area .content-area .header .image-container { grid-row: span 2; width: 2.8rem; height: 2.8rem; display: flex; align-items: center; justify-content: center; border-radius: 12px; background: var(--v-brand-soft); color: var(--v-brand); }
+  & .notification-area .content-area .header .subject-container { font-family: var(--v-display); font-size: 1.2rem; font-weight: 700; color: var(--v-ink); line-height: 1.3; }
+  & .notification-area .content-area .header .timestamp { font-size: .8rem; color: var(--v-muted); }
+  & .notification-area .content-area .footer { align-self: flex-start; }
+  & .notification-area .control-area .content-item-container:focus, & .notification-area .control-area .content-item-container:focus-within { outline: none !important; }
+  & .notification-area .control-area .content-item-container > div:focus { outline: none !important; }
+}

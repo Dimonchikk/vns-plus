@@ -190,7 +190,7 @@
   let tnObs = false;
   function tidyNotif() {
     if (!tnObs) { tnObs = true; let t; new MutationObserver(() => { clearTimeout(t); t = setTimeout(() => { tidyNotif(); fmLimits(); }, 250); }).observe(document.body, { childList: true, subtree: true }); }
-    for (const el of $$('.popover-region-content-container .notification-message, .notification-area .content-item-body h3, .notification-area .notification-message')) {
+    for (const el of $$('.popover-region-content-container .notification-message, .notification-area .subject-container, .notification-area .content-item-body h3, .notification-area .notification-message')) {
       if (el.dataset.v2 || !/\{\$a/.test(el.textContent)) continue; el.dataset.v2 = 1;
       el.textContent = el.textContent.replace(/:?\s*\{\$an?->[^}]*\}/g, '').replace(/\s{2,}/g, ' ').trim() || 'Нагадування про термін';
     }
