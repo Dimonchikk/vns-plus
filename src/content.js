@@ -266,6 +266,7 @@
       // вихід із семестру через звичайні види — перезавантажуємо у вибраний вид
       sel.addEventListener('click', e => { const a = e.target.closest('a[data-view]'); if (a && document.body.classList.contains('vns2-semon')) { e.preventDefault(); e.stopPropagation(); location.href = `/calendar/view.php?view=${a.dataset.view}`; } }, true);
     }
+    if (!semesterView.on) { semesterView.on = true; document.addEventListener('change', e => { if (e.target.matches?.('select.cal_courses_flt') && document.body.classList.contains('vns2-semon')) setTimeout(() => semOpen(), 600); }, true); }
     if (location.hash === '#semester' && !$('.vns2-sem')) semOpen();
   }
   async function semFetch(months, course) {
@@ -282,7 +283,7 @@
     $('[data-region="view-selector"] [data-active-item-text]')?.replaceChildren('Семестр');
     let box = $('.vns2-sem');
     if (!box) { box = document.createElement('section'); box.className = 'vns2-sem'; cal.parentElement.insertBefore(box, cal.nextSibling); }
-    const months = semMonths(semState), course = +(new URLSearchParams(location.search).get('course') || 1);
+    const months = semMonths(semState), course = +($('select.cal_courses_flt')?.value || new URLSearchParams(location.search).get('course') || 1);
     const title = `${semState.n}-й семестр ${semState.y}/${String(semState.y + 1).slice(2)}`;
     const range = `${MON_N[months[0].m].toLowerCase()} – ${MON_N[months.at(-1).m].toLowerCase()} ${months.at(-1).y}`;
     box.innerHTML = `<header class="sh"><div><h2>${title}</h2><small>${range}</small></div><div class="nav"><button type="button" data-k="-1" aria-label="Попередній семестр">‹</button><button type="button" data-k="0">Поточний</button><button type="button" data-k="1" aria-label="Наступний семестр">›</button></div></header><p class="vns2-empty">Збираємо події семестру…</p>`;
