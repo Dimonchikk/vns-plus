@@ -1049,3 +1049,17 @@
   & .popover-region-content-container .content-item-container + .content-item-container::before { content: ""; position: absolute; left: .75rem; right: .75rem; top: -1px; height: 1px; background: var(--v-line); }
   & .notification-area .content-item-container { border-bottom: 1px solid var(--v-line) !important; }
 }
+:root:not(.vns2-off) {
+  /* вибір файлу: шапка не обрізається, назви файлів усередині плиток */
+  & .filepicker.moodle-dialogue .moodle-dialogue-hd, & .moodle-dialogue-base .moodle-dialogue-wrap:has(.file-picker) .moodle-dialogue-hd {
+    display: flex !important; align-items: center; justify-content: space-between; gap: 1rem; min-height: 3.6rem; margin: 0 !important; padding: .9rem 1.2rem !important; border-bottom: 1px solid var(--v-line) !important; background: var(--v-surface) !important; position: relative; }
+  & :is(.filepicker.moodle-dialogue, .moodle-dialogue-wrap:has(.file-picker)) .moodle-dialogue-hd h3, & :is(.filepicker.moodle-dialogue, .moodle-dialogue-wrap:has(.file-picker)) .moodle-dialogue-hd .yui3-widget-hd { margin: 0 !important; padding: 0 !important; font-family: var(--v-display); font-size: 1.2rem !important; line-height: 1.3 !important; overflow: visible !important; white-space: nowrap; }
+  & :is(.filepicker.moodle-dialogue, .moodle-dialogue-wrap:has(.file-picker)) .closebutton { position: static !important; flex: none; width: 2.2rem; height: 2.2rem; margin: 0 !important; display: inline-flex; align-items: center; justify-content: center; border-radius: 10px; background: var(--v-sunk) !important; border: 0 !important; opacity: 1 !important; }
+  & :is(.filepicker.moodle-dialogue, .moodle-dialogue-wrap:has(.file-picker)) .closebutton:hover { background: var(--v-line) !important; }
+  & :is(.filepicker.moodle-dialogue, .moodle-dialogue-wrap:has(.file-picker)) .moodle-dialogue-bd { padding: 0 !important; }
+  & :is(.file-picker, .file-manager) .fp-iconview .fp-file { display: flex !important; flex-direction: column; align-items: center; gap: .4rem; }
+  & :is(.file-picker, .file-manager) .fp-iconview .fp-file > * { position: static !important; }
+  & :is(.file-picker, .file-manager) .fp-iconview .fp-filename-field { position: static !important; margin: 0 !important; width: 100% !important; text-align: center; }
+  & :is(.file-picker, .file-manager) .fp-iconview .fp-thumbnail { margin: 0 !important; }
+  & :is(.file-picker, .file-manager) .fp-iconview .fp-thumbnail img { border: 0 !important; }
+}
