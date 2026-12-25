@@ -1096,3 +1096,13 @@
   & .filemanager .fp-content:not(:empty) + .dndupload-message, & .filemanager.fm-loaded:not(.fm-noitems) .dndupload-message { min-height: 4.5rem; flex-direction: row; font-size: .84rem; margin-top: .8rem !important; }
   & .filemanager.fm-noitems .fp-content { display: none; }
 }
+:root:not(.vns2-off) {
+  /* підписи до кнопок виду (плитки / список / дерево) */
+  & :is(.filemanager, .file-picker) .fp-viewbar .btn { gap: .35rem; font-size: .8rem; font-weight: 600; width: auto !important; padding: 0 .7rem !important; }
+  & :is(.filemanager, .file-picker) .fp-viewbar .fp-vb-icons::after { content: "Плитки"; }
+  & :is(.filemanager, .file-picker) .fp-viewbar .fp-vb-details::after { content: "Список"; }
+  & :is(.filemanager, .file-picker) .fp-viewbar .fp-vb-tree::after { content: "Папки"; }
+  /* обмеження розміру — чипами */
+  & .filemanager .fp-restrictions .vns2-lim { display: flex; flex-wrap: wrap; gap: .4rem; }
+  & .filemanager .fp-restrictions .vns2-lim span { display: inline-flex; align-items: center; gap: .35rem; padding: .3rem .7rem; border-radius: 999px; background: var(--v-sunk); color: var(--v-ink2, var(--v-ink)); font-size: .78rem; font-weight: 600; }
+}

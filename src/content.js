@@ -195,7 +195,21 @@
       el.textContent = el.textContent.replace(/:?\s*\{\$an?->[^}]*\}/g, '').replace(/\s{2,}/g, ' ').trim() || 'Нагадування про термін';
     }
   }
+  function fmLimits() {
+    for (const r of $$('.filemanager .fp-restrictions')) {
+      if (r.querySelector('.vns2-lim')) continue;
+      const t = r.textContent, one = t.match(/нових файлів:\s*([^,]+)/i)?.[1]?.trim(), all = t.match(/загальне обмеження:\s*(.+)$/i)?.[1]?.trim(), cnt = t.match(/кількість[^:]*:\s*(\d+)/i)?.[1];
+      if (!one && !all) continue;
+      const box = document.createElement('div'); box.className = 'vns2-lim';
+      box.innerHTML = [one && `<span>📄 Один файл — до ${esc(one)}</span>`, all && `<span>📦 Разом — до ${esc(all)}</span>`, cnt && `<span>🔢 Не більше ${esc(cnt)} файлів</span>`].filter(Boolean).join('');
+      [...r.childNodes].forEach(n => { if (n.nodeType === 3 || n.tagName === 'SPAN') n.remove?.(); });
+      r.append(box);
+    }
+    for (const [s, t] of [['.fp-vb-icons', 'Показати плитками'], ['.fp-vb-details', 'Показати списком'], ['.fp-vb-tree', 'Показати деревом папок'], ['.fp-btn-add .btn', 'Додати файл'], ['.fp-btn-mkdir .btn', 'Створити папку'], ['.fp-btn-download .btn', 'Завантажити всі файли архівом']])
+      for (const b of $$(s)) if (!b.title) b.title = t;
+  }
   function onlineBlock() {
+    fmLimits();
     tidyNotif();
     for (const f of $$('.block .footer')) {
       for (const n of [...f.childNodes]) if (n.nodeType === 3 && /^[\s.…]*$/.test(n.textContent)) n.remove();
