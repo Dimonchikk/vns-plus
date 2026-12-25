@@ -510,13 +510,15 @@
 
   /* кольори типів робіт: матеріали, завдання, лабораторні, тести, обговорення */
   --k-mat: #2B5FD9; --k-mat-soft: #E7EEFB; --k-task: #C26A00; --k-task-soft: #FCEFD9; --k-lab: #0B8576; --k-lab-soft: #DDF4F0;
-  --k-test: #7A3BD1; --k-test-soft: #EFE6FB; --k-talk: #5F6B7E; --k-talk-soft: #ECEEF2;
-  &[data-vns-theme="dark"] { --k-mat: #8BA8FF; --k-mat-soft: #1C2843; --k-task: #F2B35B; --k-task-soft: #3A2A12; --k-lab: #4FD1BD; --k-lab-soft: #11332F; --k-test: #C49BFF; --k-test-soft: #2C1F45; --k-talk: #AAB4C3; --k-talk-soft: #232C3B; }
+  --k-test: #7A3BD1; --k-test-soft: #EFE6FB; --k-exam: #C2362F; --k-exam-soft: #FBE6E4; --k-talk: #5F6B7E; --k-talk-soft: #ECEEF2;
+  &[data-vns-theme="dark"] { --k-mat: #8BA8FF; --k-mat-soft: #1C2843; --k-task: #F2B35B; --k-task-soft: #3A2A12; --k-lab: #4FD1BD; --k-lab-soft: #11332F; --k-test: #C49BFF; --k-test-soft: #2C1F45; --k-exam: #FF8A7E; --k-exam-soft: #3D1C1A; --k-talk: #AAB4C3; --k-talk-soft: #232C3B; }
   & li.activity[class*="vns2-c-"] .activity-item { box-shadow: inset 3px 0 0 var(--kc); border-radius: 4px 13px 13px 4px; }
   & li.activity[class*="vns2-c-"] .activityiconcontainer { background-color: var(--kcs) !important; }
   & li.vns2-c-mat { --kc: var(--k-mat); --kcs: var(--k-mat-soft); } & li.vns2-c-task { --kc: var(--k-task); --kcs: var(--k-task-soft); }
   & li.vns2-c-lab { --kc: var(--k-lab); --kcs: var(--k-lab-soft); } & li.vns2-c-test { --kc: var(--k-test); --kcs: var(--k-test-soft); }
   & li.vns2-c-talk { --kc: var(--k-talk); --kcs: var(--k-talk-soft); }
+  & li.vns2-c-exam { --kc: var(--k-exam); --kcs: var(--k-exam-soft); }
+  & .vns2-tag.k-exam, & .vns2-chip.k-exam { --kc: var(--k-exam); --kcs: var(--k-exam-soft); }
   & .vns2-tag { display: inline-flex; align-items: center; margin-left: .55rem; padding: .1rem .55rem; border-radius: 999px; font-size: .74rem; font-weight: 650; line-height: 1.5; vertical-align: .1em; white-space: nowrap; background: var(--kcs); color: var(--kc); }
   & .vns2-tag.k-mat, & .vns2-chip.k-mat { --kc: var(--k-mat); --kcs: var(--k-mat-soft); } & .vns2-tag.k-task, & .vns2-chip.k-task { --kc: var(--k-task); --kcs: var(--k-task-soft); }
   & .vns2-tag.k-lab, & .vns2-chip.k-lab { --kc: var(--k-lab); --kcs: var(--k-lab-soft); } & .vns2-tag.k-test, & .vns2-chip.k-test { --kc: var(--k-test); --kcs: var(--k-test-soft); }
@@ -726,6 +728,25 @@
   & #quiz-timer, & #quiz-timer-wrapper { border-radius: 12px; padding: .5rem .9rem; background: var(--v-warn-soft); color: var(--v-warn); font-weight: 700; }
   & .quizinfo, & .quizattempt { text-align: left; }
   & .quizinfo p { margin: .2rem 0; color: var(--v-ink2); }
+  & .vns2-state { display: inline-flex; margin-left: .4rem; padding: .1rem .5rem; border-radius: 999px; font-size: .72rem; font-weight: 650; vertical-align: .1em; white-space: nowrap; }
+  & .vns2-state.off { background: var(--v-sunk); color: var(--v-muted); }
+  & .vns2-state.on { background: var(--v-warn-soft); color: var(--v-warn); }
+  /* картка тесту */
+  & .vns2-quizcard { display: flex; flex-wrap: wrap; align-items: center; gap: .8rem 1.6rem; padding: 1.1rem 1.3rem; margin: 0 0 1rem; background: var(--v-surface); border: 1px solid var(--v-line); border-radius: 16px; box-shadow: var(--v-sh); }
+  & .vns2-quizcard .st { display: inline-flex; align-items: center; gap: .5rem; padding: .45rem .9rem; border-radius: 999px; font-weight: 700; font-size: .92rem; }
+  & .vns2-quizcard .st i { width: .6rem; height: .6rem; border-radius: 50%; background: currentColor; }
+  & .vns2-quizcard .st.on { background: var(--v-ok-soft); color: var(--v-ok); }
+  & .vns2-quizcard .st.off { background: var(--v-sunk); color: var(--v-muted); }
+  & .vns2-quizcard .st.wait { background: var(--v-warn-soft); color: var(--v-warn); }
+  & .vns2-quizcard .facts { display: flex; flex-wrap: wrap; gap: .6rem 1.8rem; }
+  & .vns2-quizcard .facts div { display: flex; flex-direction: column; }
+  & .vns2-quizcard .facts small { font-size: .74rem; color: var(--v-muted); font-weight: 600; }
+  & .vns2-quizcard .facts b { font-size: .98rem; color: var(--v-ink); }
+  & .vns2-quizcard .facts .gr b { font-family: var(--v-display); font-size: 1.15rem; color: var(--v-brand); }
+  & body.vns2-hascard #region-main .activity-header { display: none !important; }
+  & .vns2-quizcard .st.bad { background: var(--v-bad-soft); color: var(--v-bad); }
+  & body#page-mod-quiz-view .quizinfo { padding: .2rem 0 !important; background: none !important; border: 0 !important; box-shadow: none !important; }
+  & .vns2-start { font-size: 1rem !important; padding: .7rem 1.6rem !important; border-radius: 12px !important; }
   /* таблиця обговорень форуму */
   & .discussion-list th, & .discussion-list td { background: transparent !important; border-color: var(--v-line) !important; }
   & .discussion-list thead th { font-size: .8rem; font-weight: 650; color: var(--v-muted) !important; }

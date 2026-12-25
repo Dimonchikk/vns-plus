@@ -36,16 +36,19 @@
     return ms >= 0 ? `через ${t}` : `${t} тому`;
   }
   /* категорії: однаковий колір для одного типу роботи */
-  const CATS = { mat: 'Матеріали', task: 'Завдання', lab: 'Лабораторні', test: 'Тести', talk: 'Обговорення' };
-  const ONE = { mat: 'Матеріал', task: 'Завдання', lab: 'Лабораторна', test: 'Тест', talk: 'Обговорення' };
+  const CATS = { mat: 'Матеріали', task: 'Завдання', lab: 'Лабораторні', test: 'Тести', exam: 'Іспити', talk: 'Обговорення' };
+  const ONE = { mat: 'Матеріал', task: 'Завдання', lab: 'Лабораторна', test: 'Тест', exam: 'Іспит', talk: 'Обговорення' };
   const catOf = (mod, name) => {
     if (!mod || mod === 'label' || mod === 'subsection') return '';
+    if (/іспит|екзамен|залік|комісі|білет/i.test(name || '') && ['quiz', 'assign', 'bigbluebuttonbn', 'zoom', 'page', 'label'].includes(mod)) return mod === 'label' ? '' : 'exam';
     if (mod === 'quiz') return 'test';
     if (/лаб(оратор)?/i.test(name || '')) return 'lab';
     if (mod === 'assign' || mod === 'workshop') return 'task';
     if (['forum', 'glossary', 'wiki', 'choice', 'feedback', 'chat', 'data', 'survey', 'questionnaire'].includes(mod)) return 'talk';
     return 'mat';
   };
+  /* точніша мітка: тест, у назві якого «іспит/екзамен/залік/комісія», підписуємо так, як його назвав викладач */
+  const tagName = (k, name) => { const n = name || ''; if (k === 'exam') return /залік/i.test(n) ? 'Залік' : /комісі/i.test(n) ? 'Комісія' : 'Іспит'; if (k === 'test' && /контрольн|мкр/i.test(n)) return 'Контрольна'; return ONE[k]; };
   const chipsHtml = (counts, sel) => `<button type="button" data-c="" class="vns2-chip${!sel ? ' on' : ''}" aria-pressed="${!sel}">Усе <b>${Object.values(counts).reduce((a, b) => a + b, 0)}</b></button>` +
     Object.keys(CATS).filter(k => counts[k]).map(k => `<button type="button" data-c="${k}" class="vns2-chip k-${k}${sel === k ? ' on' : ''}" aria-pressed="${sel === k}"><i></i>${CATS[k]} <b>${counts[k]}</b></button>`).join('');
   const norm = s => String(s || '').toLowerCase().replace(/[ʼ’'`]/g, "'").replace(/\s+/g, ' ').trim();
@@ -133,8 +136,87 @@
     institutes();
     darkFix();
     calMore();
+    quizCard();
+    assignCard();
     for (const h of $$('.activity-header')) if (!h.innerText.trim()) h.hidden = true;
     deadlinesBadge();
+  }
+
+  /* ---------- сторінка тесту: зрозуміла картка «стан / до коли / спроби / час / оцінка» ---------- */
+  function parseUaDate(t) {
+    const m = (t || '').match(/(\d{1,2})\s+([а-яіїєґʼ']+)\s+(\d{4})(?:[^\d]+(\d{1,2}):(\d{2})\s*(AM|PM)?)?/i); if (!m) return null;
+    const mi = MONF.findIndex(x => x === m[2].toLowerCase()); if (mi < 0) return null;
+    let h = +(m[4] || 0); if (m[6] && /PM/i.test(m[6]) && h < 12) h += 12; if (m[6] && /AM/i.test(m[6]) && h === 12) h = 0;
+    return new Date(+m[3], mi, +m[1], h, +(m[5] || 0));
+  }
+  function quizCard() {
+    if (document.body.id !== 'page-mod-quiz-view' || $('.vns2-quizcard')) return;
+    document.body.classList.add('vns2-hascard');
+    const main = $('#region-main [role="main"]') || $('#region-main'); if (!main) return;
+    const txt = main.innerText;
+    const dates = $('.activity-dates, [data-region="activity-dates"]');
+    let open = null, close = null;
+    if (dates) for (const d of dates.querySelectorAll('div')) { const t = d.textContent; if (/Відкрито|Розпочато|Opens|Opened/i.test(t) && !open) open = parseUaDate(t); if (/Завершення|Закрито|Closes|Closed|Термін/i.test(t)) close = parseUaDate(t); }
+    const now = new Date();
+    const att = (txt.match(/Кількість дозволених спроб:\s*([^\n]+)/) || [])[1];
+    const lim = (txt.match(/Обмеження в часі:\s*([^\n]+)/) || [])[1];
+    const grade = (txt.match(/Ваша підсумкова оцінка за цей тест:\s*([^\n]+)/) || [])[1];
+    const noMore = /більше немає спроб|No more attempts/i.test(txt), done = $$('.quizattemptsummary, .generaltable.quizattemptsummary').length || /Спроба\s+\d/.test(txt);
+    const startBtn = $$('#region-main .quizstartbuttondiv button, #region-main .quizstartbuttondiv input[type=submit], #region-main form button[type=submit]').find(b => /почати|спроб|продовж|attempt/i.test(b.textContent || b.value));
+    let st, cls;
+    if (close && now > close) { st = 'Тест закрито'; cls = 'off'; }
+    else if (open && now < open) { st = 'Ще не відкрито'; cls = 'wait'; }
+    else if (noMore) { st = 'Спроби вичерпано'; cls = 'off'; }
+    else { st = 'Відкрито'; cls = 'on'; }
+    const fmt = d => d ? fmtDT(d) + (d.getFullYear() !== now.getFullYear() ? ' ' + d.getFullYear() : '') : '';
+    const box = document.createElement('section'); box.className = 'vns2-quizcard';
+    box.innerHTML = `<div class="st ${cls}"><i></i>${st}</div>
+      <div class="facts">
+        ${close ? `<div><small>${now > close ? 'Закрився' : 'Закриється'}</small><b>${esc(fmt(close))}</b></div>` : ''}
+        ${open && now < open ? `<div><small>Відкриється</small><b>${esc(fmt(open))}</b></div>` : ''}
+        ${att ? `<div><small>Спроб</small><b>${esc(att.trim())}</b></div>` : ''}
+        ${lim ? `<div><small>Час на спробу</small><b>${esc(lim.trim())}</b></div>` : ''}
+        ${grade ? `<div class="gr"><small>Твоя оцінка</small><b>${esc(grade.trim())}</b></div>` : (done ? '' : '')}
+      </div>`;
+    const anchor = $('#region-main .activity-header') || main.firstElementChild;
+    (anchor?.parentElement || main).insertBefore(box, anchor || null);
+    if (startBtn && cls === 'on') startBtn.classList.add('vns2-start');
+  }
+
+  /* ---------- сторінка завдання: картка «здано / до коли / залишилось / оцінка» ---------- */
+  function assignCard() {
+    if (document.body.id !== 'page-mod-assign-view' || $('.vns2-quizcard')) return;
+    const table = $('.submissionstatustable table, .submissionsummarytable table, .submissionsummarytable'); if (!table) return;
+    const row = rx => { const tr = [...table.querySelectorAll('tr')].find(r => rx.test(r.querySelector('th')?.textContent || '')); const td = tr?.querySelector('td'); return td ? { t: td.innerText.trim(), c: td.className } : null; };
+    const sub = row(/Статус роботи|Статус відповіді|Submission status/i), gr = row(/Статус оцін|Grading status/i), left = row(/Залишилося|Time remaining/i);
+    const dates = $('.activity-dates, [data-region="activity-dates"]'); let due = null;
+    if (dates) for (const d of dates.querySelectorAll('div')) if (/Термін|Due/i.test(d.textContent)) due = parseUaDate(d.textContent);
+    const grade = (($('.feedback .generaltable, .feedbacktable') || {}).innerText || '').match(/Оцінка\s*([^\n]+)/)?.[1];
+    const submitted = /submitted|graded/.test(sub?.c || '') || /Здано|Submitted/i.test(sub?.t || '');
+    const graded = /Оцінено|Graded/i.test(gr?.t || '') && !/Не оцін/i.test(gr?.t || '');
+    const late = /overdue|latesubmission/.test(left?.c || '') || /простроч|пізніше/i.test(left?.t || '');
+    let st, cls;
+    if (graded) { st = 'Оцінено'; cls = 'on'; }
+    else if (submitted) { st = late ? 'Здано із запізненням' : 'Здано, чекає оцінки'; cls = late ? 'wait' : 'on'; }
+    else if (late || (due && due < new Date())) { st = 'Не здано — термін минув'; cls = 'bad'; }
+    else { st = 'Ще не здано'; cls = 'wait'; }
+    const now = new Date(), fmt = d => fmtDT(d) + (d.getFullYear() !== now.getFullYear() ? ' ' + d.getFullYear() : '');
+    let leftHtml = '';
+    if (left?.t && left.t !== '-') {
+      let lab = submitted ? 'Здано' : 'Залишилось', v = left.t;
+      const m1 = v.match(/здано\s+(.+)/i), m2 = v.match(/прострочено на:?\s*(.+)/i);
+      if (m1) { lab = 'Здано'; v = m1[1]; } else if (m2) { lab = 'Прострочено на'; v = m2[1]; }
+      leftHtml = `<div><small>${lab}</small><b>${esc(v.charAt(0).toUpperCase() + v.slice(1))}</b></div>`;
+    }
+    const box = document.createElement('section'); box.className = 'vns2-quizcard';
+    box.innerHTML = `<div class="st ${cls}"><i></i>${esc(st)}</div><div class="facts">
+      ${due ? `<div><small>Термін здачі</small><b>${esc(fmt(due))}</b></div>` : ''}
+      ${leftHtml}
+      ${grade ? `<div class="gr"><small>Оцінка</small><b>${esc(grade.trim())}</b></div>` : (gr?.t ? `<div><small>Оцінювання</small><b>${esc(gr.t)}</b></div>` : '')}
+    </div>`;
+    const anchor = $('#region-main .activity-header') || ($('#region-main [role="main"]') || $('#region-main')).firstElementChild;
+    anchor?.parentElement?.insertBefore(box, anchor);
+    document.body.classList.add('vns2-hascard');
   }
 
   /* ---------- календар місяця: клітинки однакової висоти, а прихованим подіям — значок «+N» ---------- */
@@ -263,7 +345,13 @@
       const k = catOf(mod, name);
       if (k) {
         li.classList.add('vns2-c-' + k);
-        const t = li.querySelector('.activityname'); if (t && !t.querySelector('.vns2-tag')) t.insertAdjacentHTML('beforeend', `<span class="vns2-tag k-${k}">${ONE[k]}</span>`);
+        const t = li.querySelector('.activityname'); if (t && !t.querySelector('.vns2-tag')) t.insertAdjacentHTML('beforeend', `<span class="vns2-tag k-${k}">${tagName(k, name)}</span>`);
+        /* стан за датами під елементом: «закрито» / «до …» */
+        const dd = li.querySelector('.activity-dates, [data-region="activity-dates"]');
+        if (dd && t && !t.querySelector('.vns2-state')) {
+          let cl = null; for (const d of dd.querySelectorAll('div')) if (/Завершення|Закрито|Термін|Closes|Due/i.test(d.textContent)) cl = parseUaDate(d.textContent);
+          if (cl) { const past = cl < new Date(); t.insertAdjacentHTML('beforeend', `<span class="vns2-state ${past ? 'off' : 'on'}">${past ? 'закрито' : 'до ' + fmtDT(cl)}</span>`); li.classList.toggle('vns2-closed', past); }
+        }
       }
       return { li, k, text: norm(li.querySelector('.activityname, .instancename, .activity-altcontent')?.textContent || li.textContent) };
     });
@@ -414,7 +502,7 @@
           if (!index) html += `<p class="vns2-empty" style="padding:.3rem .8rem">Збираємо список із ваших курсів. Це потрібно лише раз і триває кілька секунд…</p>`;
           else {
             const hits = index.filter(x => (!pcat || catOf(x.m, x.t) === pcat) && words.every(w => norm(x.t + ' ' + x.c + ' ' + x.s).includes(w))).slice(0, pcat ? 80 : 30);
-            html += hits.map(x => { const k = catOf(x.m, x.t); return `<a href="${esc(x.u)}" role="option"><span class="ic">${ICON[x.m] || '📄'}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.c)}${x.s ? ' · ' + esc(x.s) : ''}</small></span>${k ? `<span class="vns2-tag k-${k}">${ONE[k]}</span>` : ''}</a>`; }).join('')
+            html += hits.map(x => { const k = catOf(x.m, x.t); return `<a href="${esc(x.u)}" role="option"><span class="ic">${ICON[x.m] || '📄'}</span><span class="tx"><b>${esc(x.t)}</b><small>${esc(x.c)}${x.s ? ' · ' + esc(x.s) : ''}</small></span>${k ? `<span class="vns2-tag k-${k}">${tagName(k, x.t)}</span>` : ''}</a>`; }).join('')
               || '<p class="vns2-empty" style="padding:.3rem .8rem">Нічого не знайдено. Спробуйте інше слово.</p>';
           }
         } else if (!cm.length) html = '<p class="vns2-empty" style="padding:.8rem">Почніть вводити назву.</p>';
