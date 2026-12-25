@@ -870,3 +870,18 @@
   /* посилання (url) */
   & body#page-mod-url-view .urlworkaround { padding: 1.2rem; background: var(--v-surface); border: 1px solid var(--v-line); border-radius: var(--v-r); }
 }
+:root:not(.vns2-off) {
+  /* тест: дані вже є в картці — дубль ховаємо */
+  & body.vns2-hascard#page-mod-quiz-view .quizinfo { display: none; }
+  /* посилання: «Натисніть на …» — велика кнопка */
+  & body#page-mod-url-view .urlworkaround { display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap; color: var(--v-muted); font-size: .9rem; }
+  & body#page-mod-url-view .urlworkaround a { display: inline-flex; align-items: center; gap: .5rem; padding: .7rem 1.2rem; border-radius: var(--v-r-sm); background: var(--v-brand); color: #fff !important; font-weight: 650; text-decoration: none !important; }
+  & body#page-mod-url-view .urlworkaround a::after { content: "↗"; }
+  /* глосарій: алфавіт і сторінки — чипами */
+  & body#page-mod-glossary-view .glossaryexplain { color: var(--v-muted); font-size: .85rem; margin: 1rem 0 .4rem; }
+  & body#page-mod-glossary-view .entrybox, & body#page-mod-glossary-view .glossarycontrols + * { }
+  & body#page-mod-glossary-view .paging, & body#page-mod-glossary-view .entrybox .paging { display: flex; flex-wrap: wrap; justify-content: center; gap: .25rem; margin: .6rem 0; font-size: .85rem; }
+  & body#page-mod-glossary-view .paging a, & body#page-mod-glossary-view .paging b, & body#page-mod-glossary-view .paging strong {
+    display: inline-flex; min-width: 1.9rem; height: 1.9rem; align-items: center; justify-content: center; padding: 0 .4rem; border-radius: 8px; background: var(--v-surface); border: 1px solid var(--v-line); color: var(--v-ink) !important; text-decoration: none !important; font-weight: 600; }
+  & body#page-mod-glossary-view .paging b, & body#page-mod-glossary-view .paging strong { background: var(--v-brand); border-color: var(--v-brand); color: #fff !important; }
+}
