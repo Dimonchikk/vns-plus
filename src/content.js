@@ -251,7 +251,13 @@
     const s = $('.vns2-sbtn', un); s ? s.after(g) : un.prepend(g);
     $('.sup', g).addEventListener('click', e => supPop(e.currentTarget));
   }
+  function editBtnToHello() {
+    if (document.body.id !== 'page-my-index') return;
+    const hello = $('.vns2-hello'); const f = $('#page-header .singlebutton'); if (!hello || !f || hello.contains(f)) return;
+    f.classList.add('vns2-editbtn'); hello.append(f);
+  }
   function devBanner() {
+    editBtnToHello();
     if (document.body.id !== 'page-my-index' || $('.vns2-devbar')) return;
     try { if (localStorage.getItem('vns2:devbar') === '1') return; } catch {}
     const host = $('.vns2-dash') || $('#region-main'); if (!host) return;
