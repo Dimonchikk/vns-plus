@@ -1365,3 +1365,4 @@
   & .vns2-tg.mid { margin-left: auto !important; margin-right: auto !important; }
   & .vns2-tg.mid ~ #usernavigation, & .vns2-tg.mid ~ * #usernavigation { margin-left: 0 !important; }
 }
+:root:not(.vns2-off) { & .vns2-nav:has(+ .vns2-tg.mid) { flex: 0 1 auto !important; width: auto !important; max-width: none !important; } }
