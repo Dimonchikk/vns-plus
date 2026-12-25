@@ -1349,11 +1349,10 @@
   & .vns2-hello .vns2-editbtn { position: static !important; margin: 0 0 0 auto !important; }
   & .vns2-hello .vns2-editbtn .btn { padding: .45rem .9rem !important; border-radius: 10px !important; font-size: .82rem !important; background: var(--v-surface) !important; border: 1px solid var(--v-line) !important; color: var(--v-ink2, var(--v-ink)) !important; }
   & body#page-my-index:has(.vns2-hello .vns2-editbtn) #page-header { display: none !important; }
-  /* шапка: пошук і група Telegram однієї висоти */
-  & .vns2-sbtn, & .vns2-tg { height: 2.4rem; box-sizing: border-box; }
-  & .vns2-sbtn { padding-top: 0 !important; padding-bottom: 0 !important; }
-  & .vns2-tg { padding: 3px !important; }
-  & .vns2-tg .vns2-tgbtn { height: calc(2.4rem - 8px) !important; }
+  /* шапка: пошук на повну висоту, як було; група Telegram такої ж висоти */
+  & .vns2-sbtn { height: auto !important; align-self: stretch; padding: .42rem .7rem !important; }
+  & .vns2-tg { height: 49px !important; box-sizing: border-box; padding: 4px !important; align-self: center; }
+  & .vns2-tg .vns2-tgbtn { height: 100% !important; }
 }
 :root:not(.vns2-off) {
   /* група Telegram — посередині шапки, між меню і пошуком */
