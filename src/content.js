@@ -17,6 +17,7 @@
   const load = () => new Promise(res => hasChrome ? chrome.storage.sync.get(DEF, v => res({ ...DEF, ...v })) : res({ ...DEF, ...(window.__vns2prefs || {}) }));
   const whenReady = fn => document.readyState === 'loading' ? document.addEventListener('DOMContentLoaded', fn, { once: true }) : fn();
   load().then(p => { P = p; apply(); whenReady(start); });
+  if (hasChrome) chrome.storage.sync.get({ gv: 0 }, v => { if (v.gv < 2) chrome.storage.sync.set({ gv: 2, group: '' }); });
   if (hasChrome) chrome.storage.onChanged.addListener(() => load().then(p => { const was = P; P = p; apply(); if (P.on && (!was.on || P.dash !== was.dash || P.search !== was.search)) location.reload(); }));
   matchMedia('(prefers-color-scheme: dark)').addEventListener?.('change', apply);
 
@@ -83,7 +84,7 @@
   let groupP = null;
   const getGroup = () => groupP || (groupP = (async () => {
     if (P.group) return P.group.trim();
-    const c = cache.get('group', 14 * 864e5); if (c) return c;
+    const c = cache.get('group2', 14 * 864e5); if (c) return c;
     const uid = myId(); const cs = (await getCourses()).filter(x => !x.past).sort((a, b) => b.last - a.last).slice(0, 4);
     const votes = {};
     for (const co of cs) {
@@ -92,12 +93,12 @@
         const mine = uid && [...doc.querySelectorAll('tr')].find(tr => tr.querySelector(`a[href*="user/view.php?id=${uid}&"], a[href$="user/view.php?id=${uid}"], a[href*="profile.php?id=${uid}"]`));
         const cell = mine && [...mine.querySelectorAll('*')].filter(e => !e.children.length).map(e => e.textContent.trim()).map(t => (t.match(new RegExp('^(?:Група\\s+)?' + GRX.source + '$')) || [])[1]).find(Boolean);
         const own = cell || '';
-        if (own) { cache.set('group', own); return own; }
+        if (own) { cache.set('group2', own); return own; }
         for (const e of doc.querySelectorAll('td *, td')) { if (e.children.length) continue; const m = e.textContent.trim().match(new RegExp('^Група\\s+' + GRX.source + '$')); if (m) votes[m[1]] = (votes[m[1]] || 0) + 1; }
       } catch (e) {}
     }
     const best = Object.entries(votes).sort((a, b) => b[1] - a[1])[0]?.[0] || '';
-    if (best) cache.set('group', best); return best;
+    if (best) cache.set('group2', best); return best;
   })().catch(() => ''));
   const scheduleUrl = g => 'https://lpnu.pp.ua/' + (g ? encodeURIComponent(g) : '');
   /* віконце біля «Розклад»: група (визначена сама, можна виправити) і кнопка «Відкрити» */
@@ -114,7 +115,7 @@
     getGroup().then(g => { if (!inp.value) inp.value = g || ''; hint.textContent = g ? (P.group ? 'Збережена група. Можна змінити.' : 'Визначили з ВНС. Якщо не так — виправ.') : 'Не вдалося визначити. Впиши свою групу.'; if (!g) inp.focus(); });
     const open = () => {
       const g = inp.value.trim(); if (!g) { inp.focus(); return; }
-      if (g !== (P.group || '')) { P.group = g; cache.set('group', g); groupP = Promise.resolve(g); if (hasChrome) chrome.storage.sync.set({ group: g }); }
+      if (g !== (P.group || '')) { P.group = g; cache.set('group2', g); groupP = Promise.resolve(g); if (hasChrome) chrome.storage.sync.set({ group: g }); }
       window.open(scheduleUrl(g), '_blank', 'noopener'); p.remove();
     };
     go.addEventListener('click', open);
