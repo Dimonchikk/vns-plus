@@ -40,3 +40,5 @@ input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(-
 .quick a span{font-size:17px;line-height:1}
 .quick a:hover{box-shadow:0 0 0 1px var(--brand),0 4px 10px rgba(35,70,199,.12)}.quick a:active{transform:scale(.97)}
 .note{color:var(--muted);font-size:10.5px;line-height:1.4;margin:12px 4px 0;text-align:center}
+.card.tg{margin-top:12px}.card.tg a.row{color:var(--ink);text-decoration:none}.card.tg a.row:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}
+.go{flex:none;color:var(--muted);font-size:20px;line-height:1;opacity:.6}

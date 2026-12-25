@@ -243,7 +243,14 @@
     for (const [s, t] of [['.fp-vb-icons', 'Показати плитками'], ['.fp-vb-details', 'Показати списком'], ['.fp-vb-tree', 'Показати деревом папок'], ['.fp-btn-add .btn', 'Додати файл'], ['.fp-btn-mkdir .btn', 'Створити папку'], ['.fp-btn-download .btn', 'Завантажити всі файли архівом']])
       for (const b of $$(s)) if (!b.title) b.title = t;
   }
+  function footerSupport() {
+    const f = $('#page-footer .footer-dark-inner, #page-footer > .container'); if (!f || $('.vns2-tgsup', f)) return;
+    const d = document.createElement('div'); d.className = 'vns2-tgsup';
+    d.innerHTML = '<a href="https://t.me/vnsplus_support_bot?start=site" target="_blank" rel="noopener">💬 Помилка чи ідея щодо ВНС+? Напиши в Telegram</a>';
+    f.append(d);
+  }
   function onlineBlock() {
+    footerSupport();
     fmLimits();
     tidyNotif();
     for (const f of $$('.block .footer')) {

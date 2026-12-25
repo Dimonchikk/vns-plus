@@ -1272,3 +1272,8 @@
   & .moodle-dialogue-base :is(.confirmation-buttons, .dialogue-buttons, .moodle-dialogue-ft) :is(input, button, .btn):focus-visible { outline: 2px solid var(--v-brand) !important; outline-offset: 2px; }
   & .moodle-dialogue-base :is(.confirmation-buttons, .dialogue-buttons) :is(input, button):not(.btn-primary):not(:first-child) { background: var(--v-surface) !important; border: 1px solid var(--v-line) !important; color: var(--v-ink) !important; }
 }
+:root:not(.vns2-off) {
+  & #page-footer .vns2-tgsup { flex-basis: 100%; display: flex; justify-content: center; margin-top: .2rem; }
+  & #page-footer .vns2-tgsup a { display: inline-flex; align-items: center; gap: .4rem; padding: .45rem .9rem; border-radius: 999px; background: color-mix(in srgb, #2AABEE 12%, var(--v-surface)); color: #1B87C9 !important; font-weight: 650; font-size: .82rem; }
+  & #page-footer .vns2-tgsup a:hover { background: #2AABEE; color: #fff !important; }
+}
