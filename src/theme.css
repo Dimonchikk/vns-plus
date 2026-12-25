@@ -1240,3 +1240,14 @@
   & .filemanager .fp-toolbar, & .filemanager .fp-toolbar > div { display: flex !important; align-items: center; }
   & .filemanager .filemanager-toolbar { min-height: 2.2rem; }
 }
+:root:not(.vns2-off) {
+  & .filemanager .filemanager-toolbar { padding-left: 0 !important; row-gap: .5rem; }
+  & .filemanager .filemanager-toolbar::before { content: none !important; }
+  & .filemanager .vns2-vlabel { order: 0; color: var(--v-muted); font-size: .82rem; font-weight: 600; white-space: nowrap; margin-right: -.1rem; }
+  & .filemanager .fp-viewbar { order: 0; }
+  & .filemanager .fp-toolbar { order: 1; padding: 0 !important; border: 0 !important; }
+  /* у вікні «Керувати особистими файлами» і на сторінці — без лівої колонки «Файли» */
+  & .modal .fitem:has(.filemanager) > .col-md-3, & .modal .fitem:has(.filemanager) ~ .fitem > .col-md-3 { display: none !important; }
+  & .modal .fitem:has(.filemanager) > .col-md-9 { flex: 1 1 100% !important; max-width: 100% !important; }
+  & .modal:has(.filemanager) .modal-dialog { max-width: min(46rem, 94vw); }
+}

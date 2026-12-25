@@ -223,6 +223,7 @@
   }
   function fmLimits() {
     fmDeleteGuard();
+    for (const v of $$('.filemanager .fp-viewbar')) if (!v.previousElementSibling?.classList.contains('vns2-vlabel')) { const s = document.createElement('span'); s.className = 'vns2-vlabel'; s.textContent = 'Вигляд:'; v.before(s); }
     for (const b of $$('.filemanager .fp-btn-delete .btn')) if (!b.title) b.title = 'Видалити вибрані';
     for (const r of $$('.filemanager .fp-restrictions')) {
       if (r.querySelector('.vns2-lim')) continue;
