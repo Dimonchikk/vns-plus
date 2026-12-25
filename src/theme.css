@@ -1225,3 +1225,8 @@
   & .filemanager .fp-viewbar { order: 0; margin: 0 !important; }
   & .filemanager .fp-toolbar { order: 1; margin: 0 0 0 auto !important; }
 }
+:root:not(.vns2-off) {
+  & .block_online_users ul.list li a:focus, & .block_online_users ul.list li a:focus-visible, & .block_online_users ul.list li .user:focus-within { outline: none !important; box-shadow: none !important; }
+  & .block_online_users ul.list li:has(a:focus-visible) { background: var(--v-brand-tint); }
+  & .block_online_users ul.list li a.vns2-msg, & .block_online_users ul.list li .message a, & .block_online_users ul.list li > a[href*="message"] { color: var(--v-brand) !important; }
+}
