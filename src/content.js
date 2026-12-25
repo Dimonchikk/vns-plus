@@ -138,7 +138,7 @@
     calMore();
     quizCard();
     assignCard();
-    for (const h of $$('.activity-header')) if (!h.innerText.trim()) h.hidden = true;
+    for (const h of $$('.activity-header')) { const v = [...h.querySelectorAll('*')].some(e => !e.closest('.visually-hidden, .sr-only') && e.children.length === 0 && e.textContent.trim() && e.offsetParent !== null) || h.querySelector('img, button, a'); if (!v) h.hidden = true; }
     deadlinesBadge();
   }
 

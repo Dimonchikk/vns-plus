@@ -819,3 +819,54 @@
 
   @media (prefers-reduced-motion: reduce) { & * { transition: none !important; } }
 }
+
+/* ===== 1.7.1: загальне для всіх сторінок активностей ===== */
+:root:not(.vns2-off) {
+  /* навігація внизу: попередня / перейти / наступна */
+  & .activity-navigation { margin-top: 1.6rem; padding-top: 1.2rem; border-top: 1px solid var(--v-line); }
+  & .activity-navigation .row { align-items: center; row-gap: .7rem; }
+  & .activity-navigation a#prev-activity-link, & .activity-navigation a#next-activity-link {
+    display: inline-flex; align-items: center; gap: .4rem; max-width: 100%; padding: .55rem .9rem; border-radius: var(--v-r-sm);
+    background: var(--v-surface); border: 1px solid var(--v-line); color: var(--v-ink) !important; font-size: .88rem; font-weight: 600;
+    text-decoration: none !important; line-height: 1.3; white-space: normal; text-align: left; }
+  & .activity-navigation a#next-activity-link { text-align: right; }
+  & .activity-navigation a#prev-activity-link:hover, & .activity-navigation a#next-activity-link:hover { border-color: var(--v-brand); color: var(--v-brand) !important; }
+  & .activity-navigation .urlselect select, & .activity-navigation .jumpmenu select { max-width: 22rem; }
+
+  /* дати активності — чипами */
+  & .activity-header .activity-dates > div, & [data-region="activity-dates"] > div {
+    display: inline-flex; gap: .35rem; padding: .3rem .7rem; border-radius: 999px; background: var(--v-sunk); font-size: .82rem; }
+
+  /* форум: панель дій, група, порожньо */
+  & #page-mod-forum-view [role="main"] > .d-flex, & body#page-mod-forum-view .forum-tools, & .discussion-list-toolbar { gap: .6rem; align-items: center; flex-wrap: wrap; }
+  & body#page-mod-forum-view .groupselector, & body#page-mod-forum-view .groupinfo { display: inline-flex; align-items: center; gap: .4rem; margin: .6rem 0; padding: .35rem .8rem; border-radius: 999px; background: var(--v-brand-tint); color: var(--v-brand-ink); font-size: .85rem; font-weight: 600; }
+  & body#page-mod-forum-view .alert-info, & body#page-mod-forum-view .forumnodiscuss {
+    padding: 2rem 1rem !important; text-align: center; background: var(--v-surface) !important; border: 1px dashed var(--v-line) !important; color: var(--v-muted) !important; border-radius: var(--v-r) !important; }
+  & .discussion-list { background: var(--v-surface); border: 1px solid var(--v-line); border-radius: var(--v-r); overflow: hidden; }
+  & .discussion-list thead th { white-space: nowrap; }
+  & .discussion-list td.author-info, & .discussion-list td .author-info { font-size: .85rem; }
+  & .discussion-list .badge { font-weight: 600; }
+
+  /* опитування (choice): варіанти карточками */
+  & body#page-mod-choice-view .choices, & body#page-mod-choice-view ul.choices { display: grid !important; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: .6rem; padding: 0; margin: 1rem 0; list-style: none; }
+  & body#page-mod-choice-view .choices li.option { margin: 0 !important; }
+  & body#page-mod-choice-view .choices li.option label { display: flex; align-items: center; gap: .6rem; height: 100%; padding: .85rem 1rem; border-radius: var(--v-r-sm); background: var(--v-surface); border: 1.5px solid var(--v-line); cursor: pointer; font-weight: 550; }
+  & body#page-mod-choice-view .choices li.option:has(input:checked) label { border-color: var(--v-brand); background: var(--v-brand-tint); color: var(--v-brand-ink); }
+  & body#page-mod-choice-view .choices li.option input { accent-color: var(--v-brand); }
+  & body#page-mod-choice-view .choices li.option:has(input) { display: flex; }
+  & body#page-mod-choice-view .choices li.option:has(input) > input { position: absolute; opacity: 0; }
+
+  /* загальні форми Moodle (вікі, налаштування, тощо) */
+  & #region-main .mform fieldset { padding: 1rem 1.2rem; margin-bottom: 1rem; background: var(--v-surface); border: 1px solid var(--v-line) !important; border-radius: var(--v-r); }
+  & #region-main .mform .fitem { margin-bottom: .9rem; }
+  & #region-main .mform .col-form-label { font-weight: 600; font-size: .9rem; color: var(--v-ink); }
+  & #region-main .mform .form-check { display: flex; align-items: center; gap: .5rem; padding: .2rem 0; }
+  & #region-main .mform .form-check-input { position: static; margin: 0; accent-color: var(--v-brand); }
+  & #region-main .mform .text-danger .icon, & #region-main .mform .fa-exclamation-circle { color: var(--v-bad) !important; font-size: .7rem; opacity: .75; }
+
+  /* відгук (feedback) і подібні: кнопка-дія по центру картки */
+  & body#page-mod-feedback-view [role="main"] .singlebutton, & body#page-mod-feedback-view [role="main"] .continuebutton { text-align: center; margin: 1rem 0; }
+
+  /* посилання (url) */
+  & body#page-mod-url-view .urlworkaround { padding: 1.2rem; background: var(--v-surface); border: 1px solid var(--v-line); border-radius: var(--v-r); }
+}
