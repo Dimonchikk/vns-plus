@@ -1179,3 +1179,9 @@
   & .vns2-confirm .bt .yes { background: var(--v-bad); border-color: var(--v-bad); color: #fff; }
   & .vns2-confirm .bt button:focus-visible { outline: 2px solid var(--v-brand); outline-offset: 2px; }
 }
+:root:not(.vns2-off) {
+  & #page-footer .footer-support-link a { gap: .45rem; padding: .45rem .9rem; background: var(--v-brand-soft) !important; border-color: transparent !important; color: var(--v-brand) !important; font-weight: 650; }
+  & #page-footer .footer-support-link a .icon { display: none !important; }
+  & #page-footer .footer-support-link a::before { content: "✉️"; font-size: .9rem; line-height: 1; }
+  & #page-footer .footer-support-link a:hover { background: var(--v-brand) !important; color: #fff !important; }
+}
